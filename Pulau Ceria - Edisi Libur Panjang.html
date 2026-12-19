@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pulau Ceria — Edisi Libur Panjang</title>
+  <style>
+    :root {
+      --cream: #FFFBF2;
+      --sky: #E0F4FF;
+      --teal: #14B8A6;
+      --teal-dark: #0F766E;
+      --sun: #FBBF24;
+      --coral: #FB7185;
+      --purple: #A78BFA;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --line: #E6DFD3;
+      --card: #FFFFFF;
+      --mint-bg: #E6F8F5;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, var(--sky) 0%, #FEF6E4 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+    }
+    @media (min-width: 500px) {
+      body { padding: 12px 0; }
+      #app {
+        min-height: calc(100vh - 24px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 4px solid #fff;
+      }
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, textarea { font-family: inherit; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .g5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .ctr { text-align: center; }
+    .b { font-weight: 800; }
+    .mut { color: var(--muted); }
+    .sm { font-size: 13px; }
+    .xs { font-size: 11px; }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-full { width: 100%; }
+    .btn-teal { background: linear-gradient(135deg, #14B8A6, #0D9488); color: #fff; }
+    .btn-sun { background: linear-gradient(135deg, #FCD34D, #F59E0B); color: #1E293B; }
+    .btn-coral { background: linear-gradient(135deg, #FB7185, #F43F5E); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #A78BFA, #7C3AED); color: #fff; }
+    .btn-sky { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #fff; }
+    .btn-soft { background: var(--mint-bg); color: var(--ink); border: 2px solid #CCFBF1; }
+    .btn-white { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+
+    /* Header & Bottom Nav */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 242, 0.96);
+      border-bottom: 2px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .coin-chip {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FCD34D;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .ico-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 20;
+      background: #fff;
+      border-top: 2px solid var(--line);
+      padding: 7px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nbtn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 7px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .nbtn.active { background: var(--mint-bg); color: var(--teal-dark); }
+
+    /* Pet Stage */
+    .stage {
+      position: relative;
+      border-radius: 26px;
+      padding: 12px;
+      border: 3px solid #fff;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.14);
+    }
+    .stage-mini { min-height: 215px; }
+    .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .stage-top, .stage-bot, .bubble, .pet-btn, .trybar { position: relative; z-index: 2; }
+    .stage-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .bubble {
+      background: rgba(255,255,255,0.94);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      max-width: 94%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .pet-btn { background: transparent; border: none; padding: 0; cursor: pointer; }
+    .stage-bot { width: 100%; max-width: 300px; }
+    .xp-bar { height: 11px; background: rgba(255,255,255,0.75); border-radius: 999px; overflow: hidden; }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #FBBF24, #14B8A6); border-radius: 999px; transition: width 0.35s ease; }
+    .trybar {
+      width: 100%;
+      margin-top: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      border-radius: 14px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Segmented & Scrollable Pills */
+    .seg2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .seg4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .sbtn {
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      padding: 8px 4px;
+      font-weight: 800;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .sbtn.active { background: #fff; color: var(--teal-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .prow { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .prow::-webkit-scrollbar { display: none; }
+    .cpill {
+      flex-shrink: 0;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: #475569;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cpill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* Rarity Badges & Shop Items */
+    .r-common { background: #F1F5F9; color: #475569; }
+    .r-rare { background: #E0F2FE; color: #0369A1; }
+    .r-epic { background: #EDE9FE; color: #6D28D9; }
+    .r-legendary { background: #FEF3C7; color: #B45309; }
+    .r-limited { background: linear-gradient(90deg, #FB7185, #F59E0B, #8B5CF6); color: #fff; }
+    .icard {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .icard.eq { border-color: var(--teal); background: var(--mint-bg); }
+    .icard.tr { border-color: var(--coral); background: #FFE4E6; }
+    .icard.lk { opacity: 0.72; background: #F8FAFC; }
+
+    /* Bingo 4x4 */
+    .bcell {
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 5px 3px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+    }
+    .bcell.done { background: #DCFCE7; border-color: #22C55E; }
+    .bcell.win { background: linear-gradient(135deg, #FEF08A, #BBF7D0); border-color: #EAB308; }
+    .btick { position: absolute; top: 2px; right: 5px; font-size: 11px; font-weight: 900; color: #15803D; }
+
+    /* Inputs, Modals, Toast, Confetti */
+    .inp {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: var(--cream);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .inp:focus { border-color: var(--teal); background: #fff; }
+    .mbg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .mbox {
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    #toasts {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 92%;
+      max-width: 420px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .sil svg { filter: brightness(0) opacity(0.8); }
+
+    /* Animations */
+    @keyframes flt { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes wob { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+    @keyframes spn { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes zzz { 0%{opacity:0;transform:translate(0,4px)} 45%{opacity:1} 100%{opacity:0;transform:translate(14px,-24px)} }
+    @keyframes pls { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+    .a-flt { animation: flt 3s ease-in-out infinite; }
+    .a-wob { animation: wob 1s ease-in-out infinite; transform-origin: center bottom; }
+    .a-pls { animation: pls 1.3s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div id="app">
+    <div style="padding:44px 24px;text-align:center;margin:auto;">
+      <div style="font-size:46px;">&#127965;</div>
+      <h1 style="color:#0F766E;margin-top:8px;">Pulau Ceria</h1>
+      <p style="color:#64748B;margin-top:6px;font-weight:700;">Menyiapkan pet &amp; pulau liburanmu...</p>
+    </div>
+  </div>
+  <div id="modals"></div>
+  <div id="toasts"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =============== SAFE STORAGE & AUDIO =============== */
+      var STORE_KEY = "pulau_ceria_v4_final";
+      var memStore = null;
+
+      function storeGet(k) {
+        try { if (window.localStorage) return window.localStorage.getItem(k); } catch (e) {}
+        return memStore;
+      }
+      function storeSet(k, v) {
+        memStore = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
+      }
+      function storeDel(k) {
+        memStore = null;
+        try { if (window.localStorage) window.localStorage.removeItem(k); } catch (e) {}
+      }
+
+      var audioCtx = null;
+      function beep(freq, dur, delay) {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime + (delay || 0);
+          var o = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.05, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.12));
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(t);
+          o.stop(t + (dur || 0.12));
+        } catch (e) {}
+      }
+      function sPop() { beep(560, 0.08, 0); }
+      function sGood() { beep(523, 0.09, 0); beep(659, 0.09, 0.07); beep(784, 0.14, 0.14); }
+      function sWin() { beep(523, 0.1, 0); beep(659, 0.1, 0.08); beep(784, 0.1, 0.16); beep(1046, 0.22, 0.24); }
+      function sSoft() { beep(320, 0.1, 0); beep(270, 0.12, 0.07); }
+
+      /* Confetti */
+      var cParts = [];
+      var cRunning = false;
+      function burst(n) {
+        try {
+          var c = document.getElementById("confetti");
+          if (!c) return;
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+          var cols = ["#14B8A6", "#FBBF24", "#FB7185", "#A78BFA", "#38BDF8"];
+          var count = n || 48;
+          for (var i = 0; i < count; i++) {
+            var ang = Math.random() * Math.PI * 2;
+            var spd = 4 + Math.random() * 6;
+            cParts.push({
+              x: c.width / 2, y: c.height * 0.35,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 4,
+              sz: 7, col: cols[i % cols.length], life: 1
+            });
+          }
+          if (!cRunning) { cRunning = true; drawConfetti(); }
+        } catch (e) {}
+      }
+      function drawConfetti() {
+        try {
+          var c = document.getElementById("confetti");
+          var ctx = c.getContext("2d");
+          ctx.clearRect(0, 0, c.width, c.height);
+          var next = [];
+          for (var i = 0; i < cParts.length; i++) {
+            var p = cParts[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life -= 0.018;
+            if (p.life > 0) {
+              ctx.globalAlpha = p.life;
+              ctx.fillStyle = p.col;
+              ctx.fillRect(p.x, p.y, p.sz, p.sz * 0.7);
+              next.push(p);
+            }
+          }
+          cParts = next;
+          if (cParts.length > 0) requestAnimationFrame(drawConfetti);
+          else { cRunning = false; ctx.clearRect(0, 0, c.width, c.height); }
+        } catch (e) { cRunning = false; }
+      }
+
+      /* HTML escaper */
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =============== GAME DATA =============== */
+      var MAX_ENERGY = 4;
+      var DAILY_XP_CAP = 100;
+
+      var SPECIES = {
+        kucing: { id: "kucing", name: "Kucing Awan", legend: "Kucing Astral", def: "Mochi", egg: "#FFFBEB", dot: "#FDA4AF", desc: "Putih krem lembut, suka santai dan menjelajah." },
+        naga: { id: "naga", name: "Naga Mini", legend: "Naga Aurora", def: "Bara", egg: "#ECFDF5", dot: "#34D399", desc: "Toska ceria, bersayap mungil dan penuh semangat." },
+        kapibara: { id: "kapibara", name: "Kapibara Santai", legend: "Kapibara Maharaja Nusantara", def: "Yuzu", egg: "#FEF3C7", dot: "#F59E0B", desc: "Cokelat hangat, kalem dan selalu ramah." }
+      };
+
+      var STAGES = [
+        { id: 0, name: "Telur Misteri", min: 0, max: 60, clue: "Kumpulkan 60 XP lalu ketuk telurnya untuk menetas!" },
+        { id: 1, name: "Bayi", min: 60, max: 200, clue: "Baru menetas, mungil dan sangat menggemaskan." },
+        { id: 2, name: "Remaja", min: 200, max: 400, clue: "Makin lincah dan siap tampil penuh gaya!" },
+        { id: 3, name: "Dewasa", min: 400, max: 700, clue: "Energi penuh menjelang evolusi puncak..." },
+        { id: 4, name: "Legendaris", min: 700, max: 700, clue: "Wujud paling keren dengan sayap, mahkota & aura!" }
+      ];
+
+      var CARE_ITEMS = [
+        { id: "apel", name: "Apel Segar", icon: "🍎", cost: 15, xp: 25, msg: "Kriuk! Segar banget!" },
+        { id: "susu", name: "Susu Hangat", icon: "🥛", cost: 15, xp: 25, msg: "Mmm... hangat & nyaman!" },
+        { id: "nasgor", name: "Nasi Goreng Mini", icon: "🍳", cost: 30, xp: 50, msg: "Enak sekali! Tambah kuat!" },
+        { id: "bola", name: "Main Bola", icon: "⚽", cost: 30, xp: 50, msg: "Yey! Bermain bersama seru!" }
+      ];
+
+      var RARITY = {
+        common: { label: "Common", cls: "r-common" },
+        rare: { label: "Rare", cls: "r-rare" },
+        epic: { label: "Epic", cls: "r-epic" },
+        legendary: { label: "Legendary", cls: "r-legendary" },
+        limited: { label: "Limited", cls: "r-limited" }
+      };
+
+      var SLOTS = [
+        { id: "kepala", label: "Kepala" },
+        { id: "wajah", label: "Wajah" },
+        { id: "punggung", label: "Punggung" },
+        { id: "teman", label: "Teman Pet" },
+        { id: "samping", label: "Samping" },
+        { id: "aura", label: "Aura" }
+      ];
+
+      /* 50 Aksesoris Pet ala Roblox (6 Slot Mix-and-Match) */
+      var ACC = [
+        /* Kepala (13) */
+        { id: "tudung_tanduk", n: "Tudung Misteri Tanduk", s: "kepala", r: "limited", p: 170, c1: "#312E81", c2: "#818CF8", t: "hood" },
+        { id: "helm_es", n: "Helm Bersayap Es", s: "kepala", r: "legendary", p: 150, c1: "#38BDF8", c2: "#E0F2FE", t: "valk" },
+        { id: "bucket_kodok", n: "Bucket Hat Kodok", s: "kepala", r: "common", p: 30, c1: "#4ADE80", c2: "#16A34A", t: "frog" },
+        { id: "beanie_kucing", n: "Beanie Telinga Kucing", s: "kepala", r: "rare", p: 45, c1: "#F472B6", c2: "#FCE7F3", t: "beanie" },
+        { id: "cap_neon", n: "Cap Terbalik Neon", s: "kepala", r: "common", p: 25, c1: "#06B6D4", c2: "#22D3EE", t: "cap" },
+        { id: "pita_pastel", n: "Pita Besar Pastel", s: "kepala", r: "common", p: 25, c1: "#FDA4AF", c2: "#FECDD3", t: "bow" },
+        { id: "baret_pelukis", n: "Baret Pelukis", s: "kepala", r: "rare", p: 45, c1: "#FB7185", c2: "#BE123C", t: "beret" },
+        { id: "topi_detektif", n: "Topi Detektif", s: "kepala", r: "rare", p: 50, c1: "#D97706", c2: "#92400E", t: "det" },
+        { id: "helm_astro", n: "Helm Astronaut", s: "kepala", r: "epic", p: 90, c1: "#E2E8F0", c2: "#38BDF8", t: "astro" },
+        { id: "mahkota_bunga", n: "Mahkota Bunga", s: "kepala", r: "rare", p: 40, c1: "#F9A8D4", c2: "#FDE047", t: "flw" },
+        { id: "mahkota_api", n: "Mahkota Api", s: "kepala", r: "epic", p: 95, c1: "#F97316", c2: "#FDE047", t: "crown" },
+        { id: "mahkota_berlian", n: "Mahkota Berlian", s: "kepala", r: "legendary", p: 155, c1: "#FBBF24", c2: "#67E8F9", t: "crown" },
+        { id: "baret_mtk", n: "Baret Matematika Emas", s: "kepala", r: "limited", p: 0, secret: "Buka 15/30 Kartu Kuadrat", c1: "#F59E0B", c2: "#FEF08A", t: "beret" },
+        /* Wajah (8) */
+        { id: "visor_neon", n: "Kacamata Visor Neon", s: "wajah", r: "limited", p: 160, c1: "#22D3EE", c2: "#A855F7", t: "visor" },
+        { id: "kacamata_pixel", n: "Kacamata Hitam Pixel", s: "wajah", r: "rare", p: 45, c1: "#0F172A", c2: "#94A3B8", t: "pixel" },
+        { id: "kacamata_clout", n: "Kacamata Clout Putih", s: "wajah", r: "rare", p: 40, c1: "#FFFFFF", c2: "#1E293B", t: "clout" },
+        { id: "goggles_sains", n: "Goggles Ilmuwan", s: "wajah", r: "rare", p: 50, c1: "#0EA5E9", c2: "#BAE6FD", t: "goggles" },
+        { id: "kacamata_bintang", n: "Kacamata Bintang", s: "wajah", r: "epic", p: 80, c1: "#FACC15", c2: "#FEF08A", t: "star" },
+        { id: "topeng_rubah", n: "Topeng Rubah Mini", s: "wajah", r: "legendary", p: 135, c1: "#FB923C", c2: "#FFF7ED", t: "fox" },
+        { id: "plester_lucu", n: "Plester Pipi Lucu", s: "wajah", r: "common", p: 20, c1: "#FDBA74", c2: "#FED7AA", t: "band" },
+        { id: "kacamata_cahaya", n: "Kacamata Cahaya Neon", s: "wajah", r: "limited", p: 0, secret: "Selesaikan 2 ronde Lab Sains", c1: "#38BDF8", c2: "#FDE047", t: "visor" },
+        /* Punggung (8) */
+        { id: "sayap_malaikat", n: "Sayap Malaikat Putih", s: "punggung", r: "legendary", p: 145, c1: "#FFFFFF", c2: "#CBD5E1", t: "wing" },
+        { id: "sayap_kristal", n: "Sayap Naga Kristal", s: "punggung", r: "limited", p: 180, c1: "#67E8F9", c2: "#0284C7", t: "dwing" },
+        { id: "sayap_kelelawar", n: "Sayap Kelelawar Neon", s: "punggung", r: "epic", p: 95, c1: "#4C1D95", c2: "#A78BFA", t: "bwing" },
+        { id: "jetpack_mini", n: "Jetpack Roket Mini", s: "punggung", r: "epic", p: 90, c1: "#94A3B8", c2: "#F97316", t: "jet" },
+        { id: "ransel_katak", n: "Ransel Katak", s: "punggung", r: "common", p: 30, c1: "#22C55E", c2: "#86EFAC", t: "bag" },
+        { id: "pedang_silang", n: "Pedang Silang Punggung", s: "punggung", r: "legendary", p: 150, c1: "#E2E8F0", c2: "#64748B", t: "xsword" },
+        { id: "jubah_merah", n: "Jubah Pahlawan Merah", s: "punggung", r: "rare", p: 55, c1: "#EF4444", c2: "#FACC15", t: "cape" },
+        { id: "jubah_galaksi", n: "Jubah Galaksi", s: "punggung", r: "epic", p: 105, c1: "#312E81", c2: "#C084FC", t: "cape" },
+        /* Teman Pet (6) */
+        { id: "bebek_kuning", n: "Bebek Kuning", s: "teman", r: "common", p: 30, c1: "#FACC15", c2: "#F97316", t: "duck" },
+        { id: "slime_hijau", n: "Slime Hijau Kenyal", s: "teman", r: "rare", p: 45, c1: "#4ADE80", c2: "#BBF7D0", t: "slime" },
+        { id: "burung_api", n: "Burung Api Mini", s: "teman", r: "epic", p: 85, c1: "#F97316", c2: "#FDE047", t: "bird" },
+        { id: "kupu_cahaya", n: "Kupu-kupu Cahaya", s: "teman", r: "common", p: 30, c1: "#F472B6", c2: "#FDE047", t: "bfly" },
+        { id: "bintang_melayang", n: "Bintang Kecil Melayang", s: "teman", r: "rare", p: 50, c1: "#FDE047", c2: "#F59E0B", t: "pstar" },
+        { id: "robot_mini", n: "Robot Mini", s: "teman", r: "legendary", p: 140, c1: "#94A3B8", c2: "#38BDF8", t: "bot" },
+        /* Samping / Pegangan (7) */
+        { id: "pedang_pelangi", n: "Pedang Pelangi Mini", s: "samping", r: "limited", p: 165, c1: "#FB7185", c2: "#38BDF8", t: "sword" },
+        { id: "tongkat_bintang", n: "Tongkat Bintang", s: "samping", r: "epic", p: 85, c1: "#F472B6", c2: "#FDE047", t: "wand" },
+        { id: "boba_jumbo", n: "Boba Jumbo", s: "samping", r: "common", p: 25, c1: "#FDE68A", c2: "#78350F", t: "boba" },
+        { id: "gitar_akustik", n: "Gitar Akustik", s: "samping", r: "rare", p: 50, c1: "#D97706", c2: "#FEF3C7", t: "guitar" },
+        { id: "kamera_mini", n: "Kamera Polaroid", s: "samping", r: "rare", p: 45, c1: "#F8FAFC", c2: "#FB7185", t: "cam" },
+        { id: "bola_basket", n: "Bola Basket", s: "samping", r: "common", p: 25, c1: "#EA580C", c2: "#431407", t: "ball" },
+        { id: "buku_sihir", n: "Buku Sihir", s: "samping", r: "epic", p: 80, c1: "#6D28D9", c2: "#FDE047", t: "book" },
+        /* Aura & Efek (8) */
+        { id: "kilau_sparkles", n: "Kilau Sparkles", s: "aura", r: "common", p: 25, c1: "#FDE047", c2: "#FFFFFF", t: "spark" },
+        { id: "aura_apibiru", n: "Aura Api Biru", s: "aura", r: "limited", p: 165, c1: "#38BDF8", c2: "#1D4ED8", t: "flame" },
+        { id: "petir_ungu", n: "Petir Ungu", s: "aura", r: "epic", p: 85, c1: "#A78BFA", c2: "#FDE047", t: "bolt" },
+        { id: "glitch_hijau", n: "Efek Glitch Hijau", s: "aura", r: "legendary", p: 135, c1: "#22C55E", c2: "#86EFAC", t: "glitch" },
+        { id: "kelopak_sakura", n: "Kelopak Sakura", s: "aura", r: "rare", p: 45, c1: "#F9A8D4", c2: "#FBCFE8", t: "sakura" },
+        { id: "gelembung_pelangi", n: "Gelembung Pelangi", s: "aura", r: "rare", p: 45, c1: "#BAE6FD", c2: "#FBCFE8", t: "bubble" },
+        { id: "not_musik", n: "Not Musik", s: "aura", r: "common", p: 30, c1: "#A855F7", c2: "#EC4899", t: "note" },
+        { id: "aura_juara", n: "Aura Juara Liburan", s: "aura", r: "limited", p: 0, secret: "1 Garis Bingo Pekan 2", c1: "#FACC15", c2: "#14B8A6", t: "ring" }
+      ];
+
+      var SKINS = [
+        { id: "alami", n: "Alami", p: 0, f: "none", bg: "linear-gradient(90deg,#FEF3C7,#A7F3D0)" },
+        { id: "pastel", n: "Pastel", p: 45, f: "saturate(0.82) brightness(1.06) hue-rotate(16deg)", bg: "linear-gradient(90deg,#FBCFE8,#BAE6FD)" },
+        { id: "es", n: "Es", p: 65, f: "hue-rotate(180deg) saturate(1.2)", bg: "linear-gradient(90deg,#BAE6FD,#38BDF8)" },
+        { id: "neon", n: "Neon", p: 75, f: "saturate(1.65) contrast(1.08)", bg: "linear-gradient(90deg,#BEF264,#22D3EE)" },
+        { id: "galaksi", n: "Galaksi", p: 110, f: "hue-rotate(245deg) saturate(1.3)", bg: "linear-gradient(90deg,#6366F1,#A855F7)" },
+        { id: "emas", n: "Emas", p: 140, f: "sepia(0.85) saturate(2) brightness(1.06)", bg: "linear-gradient(90deg,#FDE047,#F59E0B)" }
+      ];
+
+      var BGS = [
+        { id: "pantai", n: "Pantai Ceria", p: 0, dark: false },
+        { id: "taman", n: "Taman Bunga", p: 35, dark: false },
+        { id: "kamar", n: "Kamar Cozy", p: 45, dark: false },
+        { id: "hutan", n: "Hutan Ajaib", p: 65, dark: false },
+        { id: "kota", n: "Kota Malam", p: 80, dark: true },
+        { id: "angkasa", n: "Luar Angkasa", p: 110, dark: true }
+      ];
+
+      var CODES = {
+        LIBUR2026: { coins: 60, acc: "tudung_tanduk", txt: "+60 Koin & Tudung Misteri Tanduk!" },
+        TAHUNBARU: { coins: 80, acc: "sayap_kristal", txt: "+80 Koin & Sayap Naga Kristal!" },
+        JUARA30: { coins: 100, acc: "aura_apibiru", txt: "+100 Koin & Aura Api Biru!" },
+        PULAUCERIA: { coins: 50, acc: null, txt: "+50 Koin Bonus!" }
+      };
+
+      /* Lab Sains Mini (HANYA Cahaya, Cermin, Mata, Bunyi, Telinga, Ekosistem) */
+      var SAINS_BANK = [
+        { q: "Pensil di dalam gelas berisi air terlihat patah atau bengkok. Ini membuktikan cahaya mengalami...", o: ["Pembiasan", "Pemantulan", "Penguapan", "Penyerapan"], a: 0, h: "Cahaya berbelok saat berpindah dari udara ke air.", f: "Coba celupkan sendok ke gelas bening berisi air di rumah!" },
+        { q: "Sinar senter yang melewati lubang sejajar membuktikan bahwa cahaya...", o: ["Merambat lurus", "Berbelok sendiri", "Diam di tempat", "Membeku"], a: 0, h: "Perhatikan arah sorot lampu senter di ruangan gelap.", f: "Cahaya matahari yang masuk lewat celah jendela juga tampak lurus." },
+        { q: "Spion motor dan mobil memakai jenis cermin...", o: ["Cembung", "Cekung", "Datar", "Buram"], a: 0, h: "Cermin ini membuat area jalan di belakang terlihat lebih luas.", f: "Bagian belakang sendok besi bekerja seperti cermin cembung!" },
+        { q: "Cermin yang biasa dipakai di rumah untuk berkaca dan menghasilkan bayangan sama besar adalah cermin...", o: ["Datar", "Cembung", "Cekung", "Prisma"], a: 0, h: "Permukaannya rata sempurna.", f: "Jarak bayangan di cermin datar sama dengan jarakmu ke cermin." },
+        { q: "Pelangi muncul sesudah hujan karena cahaya matahari mengalami...", o: ["Penguraian (dispersi)", "Pembekuan", "Pengeringan", "Penyerapan"], a: 0, h: "Cahaya putih terpecah menjadi banyak warna.", f: "Tetes air hujan berfungsi seperti prisma kecil." },
+        { q: "Bagian mata yang mengecil saat melihat cahaya silau agar tidak menyakitkan mata adalah...", o: ["Pupil", "Retina", "Saraf mata", "Alis"], a: 0, h: "Lubang hitam bulat di tengah mata.", f: "Gunakan aturan 20-20-20 supaya matamu tidak cepat lelah menatap layar!" },
+        { q: "Bagian mata yang memfokuskan cahaya agar jatuh tepat di retina adalah...", o: ["Lensa mata", "Kelopak mata", "Bulu mata", "Kornea luar"], a: 0, h: "Mirip kaca pembesar atau lensa kamera.", f: "Membaca di tempat terang membantu lensa mata bekerja nyaman." },
+        { q: "Mengapa benda kaca bening membuat ruangan tetap terang?", o: ["Menembus benda bening", "Menghilangkan cahaya", "Membuat bayangan gelap", "Membelokkan bunyi"], a: 0, h: "Cahaya bisa lewat dengan mudah melalui kaca jernih.", f: "Sebaliknya, kayu dan tembok adalah benda gelap." },
+        { q: "Semua bunyi berasal dari benda yang...", o: ["Bergetar", "Membeku", "Mencair", "Berwarna"], a: 0, h: "Pegang tenggorokanmu saat bersuara!", f: "Senar gitar menghasilkan bunyi saat dipetik dan bergetar." },
+        { q: "Bunyi merambat PALING CEPAT melalui zat...", o: ["Padat (seperti kayu/besi)", "Cair (air)", "Gas (udara)", "Ruang hampa"], a: 0, h: "Partikel benda ini paling rapat.", f: "Tempelkan telingamu di meja kayu lalu ketuk pelan dari ujung meja." },
+        { q: "Mengapa astronot di luar angkasa perlu radio untuk mengobrol?", o: ["Tidak ada udara (ruang hampa)", "Terlalu gelap", "Helmnya kecil", "Sangat dingin"], a: 0, h: "Bunyi butuh medium untuk merambat.", f: "Cahaya bisa menembus ruang hampa, tetapi bunyi tidak bisa." },
+        { q: "Bunyi pantul yang terdengar jelas setelah bunyi asli selesai disebut...", o: ["Gema", "Gaung", "Nada", "Desah"], a: 0, h: "Sering terdengar saat berteriak di lembah atau bukit.", f: "Gaung terdengar hampir bersamaan dengan bunyi asli di aula besar." },
+        { q: "Bahan yang cocok untuk meredam bunyi di studio musik adalah...", o: ["Busa dan karpet", "Kaca tipis", "Pelat besi", "Keramik licin"], a: 0, h: "Pilih bahan yang lunak dan berpori.", f: "Ruangan berkarpet terasa lebih tenang dan tidak bergaung." },
+        { q: "Bagian telinga yang bergetar pertama kali saat gelombang bunyi masuk adalah...", o: ["Gendang telinga", "Koklea", "Daun telinga", "Saluran luar"], a: 0, h: "Berbentuk selaput tipis setelah lubang telinga.", f: "Jaga telinga dengan menghindari suara terlalu keras terlalu lama." },
+        { q: "Pada rantai makanan Padi -> Belalang -> Katak -> Ular, yang berperan sebagai produsen adalah...", o: ["Padi", "Belalang", "Katak", "Ular"], a: 0, h: "Tumbuhan hijau yang membuat makanannya sendiri.", f: "Semua rantai makanan di darat selalu dimulai dari produsen." },
+        { q: "Jika populasi katak di sawah berkurang drastis, apa yang mungkin terjadi pada belalang?", o: ["Belalang bertambah banyak", "Belalang langsung habis", "Padi tumbuh subur", "Ular bertambah banyak"], a: 0, h: "Pemangsa utama belalang menjadi sedikit.", f: "Keseimbangan ekosistem sangat penting agar tidak ada hama berlebih." }
+      ];
+
+      /* Matematika Semester 2 (12 soal) */
+      var MTK2_BANK = [
+        { q: "Sudut yang besarnya kurang dari 90 derajat disebut sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 0, h: "Bentuknya runcing seperti potongan pizza kecil." },
+        { q: "Besar sudut siku-siku tepat adalah...", o: ["45 derajat", "90 derajat", "120 derajat", "180 derajat"], a: 1, h: "Sama seperti pojok buku tulismu." },
+        { q: "Sudut 135 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 2, h: "Besarnya di antara 90 dan 180 derajat." },
+        { q: "Sudut 220 derajat (lebih dari 180 dan kurang dari 360) disebut sudut...", o: ["Lancip", "Tumpul", "Refleks", "Siku-siku"], a: 2, h: "Lebih besar dari garis lurus." },
+        { q: "Segitiga yang ketiga sisinya sama panjang disebut segitiga...", o: ["Siku-siku", "Sama kaki", "Sama sisi", "Sembarang"], a: 2, h: "Semua sisinya sama persis." },
+        { q: "Bangun datar yang memiliki tepat sepasang sisi sejajar adalah...", o: ["Trapesium", "Persegi", "Belah ketupat", "Persegi panjang"], a: 0, h: "Bentuknya mirip atap rumah datar." },
+        { q: "Volume kubus dengan panjang rusuk 4 cm adalah...", o: ["16 cm kubik", "32 cm kubik", "64 cm kubik", "48 cm kubik"], a: 2, h: "Rumus kubus: r x r x r = 4 x 4 x 4." },
+        { q: "Volume kubus dengan rusuk 5 cm adalah...", o: ["25 cm kubik", "75 cm kubik", "100 cm kubik", "125 cm kubik"], a: 3, h: "Hitung 5 x 5 x 5." },
+        { q: "Volume balok dengan p = 6 cm, l = 4 cm, t = 3 cm adalah...", o: ["13 cm kubik", "24 cm kubik", "48 cm kubik", "72 cm kubik"], a: 3, h: "Rumus balok: p x l x t." },
+        { q: "Diagram batang: Apel 10, Jeruk 15, Mangga 5. Total semua buah adalah...", o: ["25 buah", "30 buah", "35 buah", "40 buah"], a: 1, h: "Jumlahkan 10 + 15 + 5." },
+        { q: "Piktogram: 1 gambar bintang mewakili 5 buku. Ada 4 bintang berarti ada...", o: ["9 buku", "15 buku", "20 buku", "25 buku"], a: 2, h: "Kalikan 4 x 5." },
+        { q: "Nilai tempat angka 7 pada bilangan 47.250 adalah...", o: ["Puluhan", "Ratusan", "Ribuan", "Puluh ribuan"], a: 2, h: "Hitung dari kanan: satuan, puluhan, ratusan, ribuan." }
+      ];
+
+      /* Detektif Kata — Bahasa Indonesia Kelas 5 (12 soal) */
+      var BINDO_BANK = [
+        { q: "Ide pokok: Membaca 15 menit saat liburan menambah kosakata dan melatih imajinasi.", o: ["Harga buku baru", "Manfaat membaca saat liburan", "Jadwal tidur malam", "Aturan sekolah"], a: 1, h: "Fokus pada inti manfaat kalimat." },
+        { q: "Manakah kalimat yang merupakan FAKTA?", o: ["Es krim cokelat paling enak.", "Indonesia merdeka 17 Agustus 1945.", "Film itu membosankan.", "Besok mungkin hujan."], a: 1, h: "Bisa dibuktikan kebenarannya oleh semua orang." },
+        { q: "Manakah kalimat yang merupakan OPINI (pendapat)?", o: ["Seminggu ada 7 hari.", "Air mendidih 100 derajat C.", "Komik lebih seru dari novel.", "Matahari terbit di timur."], a: 2, h: "Pendapat setiap orang bisa berbeda." },
+        { q: "Imbuhan ber- yang bermakna memakai terdapat pada kalimat...", o: ["Adik bermain bola.", "Rani berbaju merah.", "Kami berdiskusi.", "Mereka berlari cepat."], a: 1, h: "Cari yang berkaitan dengan pakaian." },
+        { q: "Kata dasar dari menyapu adalah...", o: ["Nyapu", "Sapu", "Asapu", "Mapu"], a: 1, h: "Huruf awal s luluh saat diberi imbuhan me-." },
+        { q: "Kalimat majemuk setara biasanya memakai kata hubung...", o: ["dan, tetapi, atau", "karena, agar, jika", "ketika, sambil", "supaya, sehingga"], a: 0, h: "Kedudukan kedua kalimat sejajar." },
+        { q: "Budi rajin belajar sehingga ia mudah memahami materi. Kata hubungnya adalah...", o: ["rajin", "sehingga", "mudah", "materi"], a: 1, h: "Menunjukkan hubungan sebab-akibat." },
+        { q: "Sinonim (persamaan kata) dari kata tekun adalah...", o: ["Malas", "Rajin", "Lambat", "Santai"], a: 1, h: "Bersungguh-sungguh melakukan sesuatu." },
+        { q: "Antonim (lawan kata) dari kata hemat adalah...", o: ["Boros", "Irit", "Rapi", "Cermat"], a: 0, h: "Suka memakai uang secara berlebihan." },
+        { q: "Bagian yang khas di awal surat pribadi adalah...", o: ["Kop surat resmi", "Nomor surat", "Tempat dan tanggal surat", "Stempel instansi"], a: 2, h: "Menunjukkan kapan dan di mana surat ditulis." },
+        { q: "Penulisan kata baku yang benar adalah...", o: ["Apotik", "Apotek", "Kreatip", "Aktifitas"], a: 1, h: "Gunakan huruf e di bagian akhir." },
+        { q: "Arti ungkapan ringan tangan adalah...", o: ["Suka menolong", "Cepat marah", "Tangan kurus", "Suka menulis"], a: 0, h: "Sifat baik yang patut dicontoh." }
+      ];
+
+      /* Bingo Liburan — 32 Aktivitas Kemandirian & Kebiasaan Sehat */
+      var BINGO = {
+        1: {
+          title: "Pekan 1: Kebiasaan Hebat & Sehat",
+          items: [
+            { id: "b1_0", i: "🎮", t: "Gak main game 1 jam penuh" },
+            { id: "b1_1", i: "🌙", t: "Tidur tepat waktu sblm 21.00" },
+            { id: "b1_2", i: "🚫", t: "Gak begadang malam ini" },
+            { id: "b1_3", i: "🛏️", t: "Rapikan tempat tidur sendiri" },
+            { id: "b1_4", i: "⏰", t: "Bangun pagi tepat waktu" },
+            { id: "b1_5", i: "🚿", t: "Mandi tanpa disuruh" },
+            { id: "b1_6", i: "🦷", t: "Gosok gigi pagi & malam" },
+            { id: "b1_7", i: "💧", t: "Minum air putih cukup" },
+            { id: "b1_8", i: "🏃", t: "Olahraga / berjemur 15m" },
+            { id: "b1_9", i: "📖", t: "Baca buku bebas 15 menit" },
+            { id: "b1_10", i: "👀", t: "Istirahat mata 20-20-20" },
+            { id: "b1_11", i: "🥦", t: "Makan sayur/buah hari ini" },
+            { id: "b1_12", i: "📵", t: "Makan tanpa lihat HP" },
+            { id: "b1_13", i: "💬", t: "Ngobrol 10m tanpa HP" },
+            { id: "b1_14", i: "💡", t: "Matikan lampu tak terpakai" },
+            { id: "b1_15", i: "🙏", t: "Ucap tolong, maaf, makasih" }
+          ]
+        },
+        2: {
+          title: "Pekan 2: Anak Mandiri di Rumah",
+          items: [
+            { id: "b2_0", i: "🍽️", t: "Cuci piring/gelas sendiri" },
+            { id: "b2_1", i: "👕", t: "Siapkan baju & barang sendiri" },
+            { id: "b2_2", i: "🧹", t: "Sapu/pel sudut kamar" },
+            { id: "b2_3", i: "🌱", t: "Siram tanaman di rumah" },
+            { id: "b2_4", i: "🛒", t: "Bantu belanja & cek kembalian" },
+            { id: "b2_5", i: "👔", t: "Lipat baju sendiri" },
+            { id: "b2_6", i: "📚", t: "Bersihkan meja belajar" },
+            { id: "b2_7", i: "👟", t: "Taruh sepatu di rak" },
+            { id: "b2_8", i: "🧺", t: "Jemur handuk di tempatnya" },
+            { id: "b2_9", i: "♻️", t: "Buang sampah pada tempatnya" },
+            { id: "b2_10", i: "🥪", t: "Bikin camilan/minum sendiri" },
+            { id: "b2_11", i: "🧽", t: "Lap meja makan setelah makan" },
+            { id: "b2_12", i: "📦", t: "Rapikan mainan setelah main" },
+            { id: "b2_13", i: "🎒", t: "Cek & rapikan tas sekolah" },
+            { id: "b2_14", i: "🛏️", t: "Rapikan bantal & selimut" },
+            { id: "b2_15", i: "✨", t: "Tulis 1 target Semester 2" }
+          ]
+        }
+      };
+
+      var BLINES = [
+        [0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],
+        [0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],
+        [0,5,10,15],[3,6,9,12]
+      ];
+
+      var STICKERS = [
+        { id: "mulai", n: "Penjelajah Baru", i: "🏝️", d: "Mulai petualangan" },
+        { id: "tetas", n: "Penetas Telur", i: "🐣", d: "Menetaskan pet pertama" },
+        { id: "kali", n: "Ahli Perkalian", i: "⚡", d: "Tuntaskan Arena Perkalian" },
+        { id: "kuad15", n: "Pemburu Kuadrat", i: "📘", d: "Buka 15/30 Kartu Kuadrat" },
+        { id: "kuad30", n: "Master 30x30", i: "👑", d: "Buka semua 30 Kartu Kuadrat" },
+        { id: "sains", n: "Peneliti Cilik", i: "🔬", d: "Selesaikan Lab Sains" },
+        { id: "kata", n: "Detektif Kata", i: "🕵️", d: "Selesaikan Detektif Kata" },
+        { id: "mtk2", n: "Arsitek Sudut", i: "📐", d: "Selesaikan MTK Semester 2" },
+        { id: "mandiri", n: "Anak Mandiri", i: "🧹", d: "Centang 5 kotak Bingo" },
+        { id: "bingo1", n: "Bintang Bingo", i: "🌟", d: "Selesaikan 1 garis lurus" },
+        { id: "gaya", n: "Kolektor Gaya", i: "🛍️", d: "Miliki 5 aksesoris pet" },
+        { id: "legend", n: "Juara Liburan", i: "🏆", d: "Capai wujud Legendaris" }
+      ];
+
+      /* =============== STATE =============== */
+      function todayKey(offset) {
+        var d = new Date();
+        if (offset) d.setDate(d.getDate() + offset);
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function holidayDay() {
+        var d = new Date();
+        if (state && state.dayOffset) d.setDate(d.getDate() + state.dayOffset);
+        var cur = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var start = new Date(2026, 11, 24);
+        var end = new Date(2027, 0, 10);
+        if (cur < start) return 1;
+        if (cur > end) return 18;
+        return Math.round((cur - start) / 86400000) + 1;
+      }
+      function makeDefaultState() {
+        return {
+          onb: false, user: "", species: "kucing", pet: "Mochi",
+          coins: 50, xp: 0, hatched: false,
+          energy: MAX_ENERGY, dailyXp: 0, lastDate: todayKey(0), dayOffset: 0, forceSleep: false,
+          mysteryDone: false, sainsRounds: 0,
+          ownedAcc: [], eq: { kepala: null, wajah: null, punggung: null, teman: null, samping: null, aura: null },
+          ownedSkins: ["alami"], skin: "alami",
+          ownedBg: ["pantai"], bg: "pantai",
+          redeemed: [], squares: [], bingo: [], bingoLines: [],
+          stickers: ["mulai"]
+        };
+      }
+      var state = makeDefaultState();
+      function loadState() {
+        try {
+          var raw = storeGet(STORE_KEY);
+          if (!raw) return makeDefaultState();
+          var p = JSON.parse(raw);
+          var def = makeDefaultState();
+          var s = Object.assign({}, def, p, { eq: Object.assign({}, def.eq, p.eq || {}) });
+          var tk = todayKey(s.dayOffset);
+          if (s.lastDate !== tk) {
+            s.lastDate = tk;
+            s.energy = MAX_ENERGY;
+            s.dailyXp = 0;
+            s.mysteryDone = false;
+            s.forceSleep = false;
+          }
+          return s;
+        } catch (e) { return makeDefaultState(); }
+      }
+      function save() {
+        try { storeSet(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      /* UI State */
+      var tab = "pet";
+      var tokoSub = "beli";
+      var shopSlot = "sorotan";
+      var bingoWeek = 1;
+      var game = null;
+      var tryItem = null;
+      var petBubble = "";
+      var resetConfirm = false;
+      var draft = { user: "", species: "kucing", pet: "Mochi" };
+
+      function getStage() {
+        if (!state.hatched) return STAGES[0];
+        if (state.xp >= 700) return STAGES[4];
+        if (state.xp >= 400) return STAGES[3];
+        if (state.xp >= 200) return STAGES[2];
+        return STAGES[1];
+      }
+      function canHatch() { return !state.hatched && state.xp >= 60; }
+      function isSleeping() { return state.hatched && (state.forceSleep || state.energy <= 0 || state.dailyXp >= DAILY_XP_CAP); }
+
+      function toast(msg) {
+        var box = document.getElementById("toasts");
+        if (!box) return;
+        var el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
+      }
+
+      function unlockSticker(id) {
+        if (state.stickers.indexOf(id) === -1) {
+          state.stickers.push(id);
+          var st = STICKERS.find(function (x) { return x.id === id; });
+          if (st) toast("Stiker Baru: " + st.n + "!");
+        }
+      }
+      function unlockAcc(id, label) {
+        if (state.ownedAcc.indexOf(id) === -1) {
+          state.ownedAcc.push(id);
+          burst(55);
+          sWin();
+          toast("Aksesoris Rahasia Terbuka: " + label + "!");
+        }
+      }
+      function getAccById(id) {
+        return ACC.find(function (a) { return a.id === id; }) || null;
+      }
+
+      function squareHint(n) {
+        if (n <= 10) return "Hitung " + n + " kelompok masing-masing berisi " + n + ".";
+        if (n % 10 === 5) {
+          var d = Math.floor(n / 10);
+          return "Trik akhiran 5: kalikan " + d + " x " + (d + 1) + " = " + (d * (d + 1)) + ", lalu tempel 25 di belakangnya!";
+        }
+        var p = Math.floor(n / 10) * 10;
+        var r = n - p;
+        return "Pecah angka: (" + p + " x " + n + ") + (" + r + " x " + n + ").";
+      }
+      function makeNumOpts(ans) {
+        var out = [ans];
+        var deltas = [10, -10, 1, -1, 20, -20, 2, -2, 3, -3, 12];
+        while (out.length < 4) {
+          var c = ans + deltas[Math.floor(Math.random() * deltas.length)];
+          if (c > 0 && out.indexOf(c) === -1) out.push(c);
+        }
+        return out.sort(function () { return Math.random() - 0.5; });
+      }
+      function getFeatured() {
+        var key = todayKey(state.dayOffset);
+        var seed = 0;
+        for (var i = 0; i < key.length; i++) seed = Math.abs((seed * 31 + key.charCodeAt(i)) | 0);
+        var pool = ACC.filter(function (a) { return !a.secret; });
+        var picks = [];
+        for (var k = 0; k < 3; k++) {
+          var item = pool[(seed + k * 13) % pool.length];
+          if (picks.indexOf(item) === -1) picks.push(item);
+        }
+        return picks;
+      }
+
+      /* =============== INLINE SVG ARTWORK =============== */
+      function bgSVG(id, sleep) {
+        if (sleep) {
+          return '<svg class="stage-bg" viewBox="0 0 400 280" preserveAspectRatio="none">' +
+            '<rect width="400" height="280" fill="#1E1B4B"/>' +
+            '<circle cx="330" cy="48" r="24" fill="#FEF08A"/><circle cx="340" cy="42" r="20" fill="#1E1B4B"/>' +
+            '<circle cx="56" cy="44" r="2" fill="#FFF"/><circle cx="132" cy="30" r="2.2" fill="#FDE047"/><circle cx="220" cy="52" r="1.8" fill="#FFF"/>' +
+            '<ellipse cx="200" cy="274" rx="240" ry="62" fill="#0F172A"/>' +
+            '<rect x="26" y="190" width="16" height="44" rx="4" fill="#78350F"/><circle cx="34" cy="186" r="14" fill="#FBBF24" opacity="0.9"/>' +
+            '</svg>';
+        }
+        var scenes = {
+          pantai: '<rect width="400" height="280" fill="#BAE6FD"/><circle cx="328" cy="54" r="28" fill="#FDE047"/><path d="M0 202 Q200 184 400 202 L400 280 L0 280 Z" fill="#38BDF8" opacity="0.55"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#FDE68A"/>',
+          taman: '<rect width="400" height="280" fill="#FCE7F3"/><ellipse cx="200" cy="274" rx="240" ry="62" fill="#86EFAC"/><circle cx="56" cy="230" r="9" fill="#FB7185"/><circle cx="84" cy="238" r="7" fill="#FDE047"/><circle cx="338" cy="230" r="9" fill="#F472B6"/>',
+          kamar: '<rect width="400" height="280" fill="#FEF3C7"/><rect x="30" y="28" width="84" height="74" rx="12" fill="#BAE6FD" stroke="#F59E0B" stroke-width="5"/><rect x="0" y="208" width="400" height="72" fill="#FDE68A"/>',
+          hutan: '<rect width="400" height="280" fill="#CCFBF1"/><polygon points="50,210 80,100 110,210" fill="#10B981"/><polygon points="300,210 330,90 360,210" fill="#059669"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#34D399"/>',
+          kota: '<rect width="400" height="280" fill="#312E81"/><rect x="28" y="110" width="46" height="120" fill="#1E293B"/><rect x="86" y="138" width="38" height="92" fill="#0F172A"/><rect x="296" y="100" width="54" height="130" fill="#1E293B"/><circle cx="44" cy="134" r="3" fill="#FDE047"/><circle cx="316" cy="128" r="3" fill="#FDE047"/><ellipse cx="200" cy="276" rx="240" ry="56" fill="#0F172A"/>',
+          angkasa: '<rect width="400" height="280" fill="#0F172A"/><circle cx="322" cy="58" r="24" fill="#38BDF8"/><circle cx="72" cy="48" r="2.2" fill="#FFF"/><circle cx="170" cy="36" r="2" fill="#FDE047"/><ellipse cx="200" cy="276" rx="240" ry="58" fill="#312E81"/>'
+        };
+        return '<svg class="stage-bg" viewBox="0 0 400 280" preserveAspectRatio="none">' + (scenes[id] || scenes.pantai) + '</svg>';
+      }
+
+      function renderAccLayer(it, sleep) {
+        if (!it) return "";
+        if (it.s === "kepala" && sleep) return "";
+        var c1 = it.c1 || "#F59E0B", c2 = it.c2 || "#FEF08A";
+        switch (it.t) {
+          case "hood": return '<path d="M98 112 Q150 32 202 112 L192 94 Q150 56 108 94 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><polygon points="106,68 92,34 126,56" fill="' + c2 + '"/><polygon points="194,68 208,34 174,56" fill="' + c2 + '"/>';
+          case "valk": return '<path d="M108 86 Q150 48 192 86 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M106 78 L68 50 L92 82 Z" fill="' + c2 + '"/><path d="M194 78 L232 50 L208 82 Z" fill="' + c2 + '"/>';
+          case "frog": return '<ellipse cx="150" cy="78" rx="54" ry="12" fill="' + c2 + '"/><path d="M108 78 Q150 34 192 78 Z" fill="' + c1 + '"/><circle cx="130" cy="54" r="9" fill="' + c1 + '"/><circle cx="130" cy="54" r="3" fill="#0F172A"/><circle cx="170" cy="54" r="9" fill="' + c1 + '"/><circle cx="170" cy="54" r="3" fill="#0F172A"/>';
+          case "beanie": return '<path d="M104 82 Q150 34 196 82 Z" fill="' + c1 + '"/><polygon points="116,58 106,36 132,48" fill="' + c1 + '"/><polygon points="184,58 194,36 168,48" fill="' + c1 + '"/><rect x="104" y="72" width="92" height="14" rx="7" fill="' + c2 + '"/>';
+          case "cap": return '<path d="M108 78 Q150 36 192 78 Z" fill="' + c1 + '"/><rect x="150" y="68" width="54" height="12" rx="6" fill="' + c2 + '"/>';
+          case "bow": return '<polygon points="150,62 118,44 122,74" fill="' + c1 + '"/><polygon points="150,62 182,44 178,74" fill="' + c1 + '"/><circle cx="150" cy="60" r="9" fill="' + c2 + '"/>';
+          case "beret": return '<ellipse cx="148" cy="66" rx="44" ry="16" transform="rotate(-10 148 66)" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="144" cy="48" r="5" fill="' + c2 + '"/>';
+          case "det": return '<ellipse cx="150" cy="78" rx="52" ry="10" fill="' + c2 + '"/><path d="M114 78 L124 44 L176 44 L186 78 Z" fill="' + c1 + '"/><rect x="118" y="66" width="64" height="8" fill="' + c2 + '"/>';
+          case "astro": return '<circle cx="150" cy="116" r="64" fill="none" stroke="' + c1 + '" stroke-width="6"/><path d="M104 92 Q150 56 196 92" fill="' + c2 + '" opacity="0.22"/>';
+          case "flw": return '<circle cx="118" cy="68" r="9" fill="' + c1 + '"/><circle cx="150" cy="60" r="10" fill="' + c2 + '"/><circle cx="182" cy="68" r="9" fill="' + c1 + '"/>';
+          case "crown": return '<polygon points="116,74 112,42 134,58 150,34 166,58 188,42 184,74" fill="' + c1 + '" stroke="#B45309" stroke-width="2.5"/><circle cx="150" cy="60" r="5" fill="' + c2 + '"/>';
+          case "visor": return '<rect x="108" y="102" width="84" height="22" rx="11" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/><line x1="116" y1="110" x2="180" y2="110" stroke="#FFF" stroke-width="2" opacity="0.7"/>';
+          case "pixel": return '<rect x="110" y="104" width="32" height="18" fill="' + c1 + '"/><rect x="158" y="104" width="32" height="18" fill="' + c1 + '"/><rect x="142" y="108" width="16" height="6" fill="' + c1 + '"/><rect x="116" y="108" width="6" height="6" fill="' + c2 + '"/>';
+          case "clout": return '<ellipse cx="128" cy="114" rx="19" ry="12" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><ellipse cx="172" cy="114" rx="19" ry="12" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/>';
+          case "goggles": return '<circle cx="128" cy="114" r="16" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><circle cx="172" cy="114" r="16" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><line x1="144" y1="114" x2="156" y2="114" stroke="' + c1 + '" stroke-width="4"/>';
+          case "star": return '<polygon points="128,98 133,110 146,110 135,118 139,130 128,122 117,130 121,118 110,110 123,110" fill="' + c1 + '" stroke="#B45309" stroke-width="1.5"/><polygon points="172,98 177,110 190,110 179,118 183,130 172,122 161,130 165,118 154,110 167,110" fill="' + c1 + '" stroke="#B45309" stroke-width="1.5"/>';
+          case "fox": return '<path d="M104 96 L150 132 L196 96 L186 122 L150 146 L114 122 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="3"/>';
+          case "band": return '<rect x="166" y="128" width="22" height="9" rx="4" transform="rotate(-14 177 132)" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+          case "wing": return '<path d="M102 162 C44 124 38 78 86 106 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M198 162 C256 124 262 78 214 106 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "dwing": return '<path d="M104 162 L38 88 L74 126 L56 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/><path d="M196 162 L262 88 L226 126 L244 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/>';
+          case "bwing": return '<path d="M104 162 L40 108 L72 150 L54 176 L104 184 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><path d="M196 162 L260 108 L228 150 L246 176 L196 184 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/>';
+          case "jet": return '<rect x="74" y="146" width="22" height="44" rx="8" fill="' + c1 + '"/><rect x="204" y="146" width="22" height="44" rx="8" fill="' + c1 + '"/><polygon points="78,190 92,190 85,212" fill="' + c2 + '"/><polygon points="208,190 222,190 215,212" fill="' + c2 + '"/>';
+          case "bag": return '<rect x="70" y="148" width="28" height="40" rx="10" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "xsword": return '<line x1="78" y1="78" x2="222" y2="210" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round"/><line x1="222" y1="78" x2="78" y2="210" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round"/>';
+          case "cape": return '<path d="M100 150 L62 222 Q150 236 238 222 L200 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "duck": return '<g transform="translate(212,56)" style="animation:flt 2.4s ease-in-out infinite"><ellipse cx="18" cy="22" rx="16" ry="12" fill="' + c1 + '"/><circle cx="24" cy="10" r="9" fill="' + c1 + '"/><polygon points="32,8 40,11 32,14" fill="' + c2 + '"/><circle cx="27" cy="8" r="2" fill="#0F172A"/></g>';
+          case "slime": return '<path d="M210 86 Q210 60 228 60 Q246 60 246 86 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="222" cy="76" r="2" fill="#0F172A"/><circle cx="234" cy="76" r="2" fill="#0F172A"/>';
+          case "bird": return '<circle cx="226" cy="72" r="13" fill="' + c1 + '"/><path d="M214 66 L202 58 L216 74 Z" fill="' + c2 + '"/><polygon points="238,70 246,74 238,78" fill="#FEF08A"/>';
+          case "bfly": return '<ellipse cx="220" cy="68" rx="10" ry="7" fill="' + c1 + '"/><ellipse cx="236" cy="68" rx="10" ry="7" fill="' + c2 + '"/>';
+          case "pstar": return '<polygon points="228,50 233,64 248,64 236,72 240,86 228,78 216,86 220,72 208,64 223,64" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+          case "bot": return '<rect x="212" y="60" width="28" height="24" rx="6" fill="' + c1 + '"/><rect x="217" y="66" width="18" height="9" rx="3" fill="' + c2 + '"/><line x1="226" y1="60" x2="226" y2="50" stroke="' + c1 + '" stroke-width="3"/>';
+          case "sword": return '<rect x="228" y="132" width="10" height="58" rx="4" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><rect x="220" y="176" width="26" height="7" rx="3" fill="#FBBF24"/>';
+          case "wand": return '<line x1="226" y1="196" x2="246" y2="132" stroke="' + c1 + '" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="130" r="10" fill="' + c2 + '"/>';
+          case "boba": return '<rect x="222" y="158" width="26" height="34" rx="6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><line x1="235" y1="158" x2="240" y2="138" stroke="#FB7185" stroke-width="4"/><circle cx="230" cy="184" r="3" fill="#78350F"/><circle cx="240" cy="184" r="3" fill="#78350F"/>';
+          case "guitar": return '<ellipse cx="234" cy="184" rx="16" ry="14" fill="' + c1 + '"/><line x1="234" y1="170" x2="248" y2="128" stroke="' + c2 + '" stroke-width="5"/>';
+          case "cam": return '<rect x="218" y="162" width="34" height="24" rx="6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="235" cy="174" r="7" fill="#38BDF8"/>';
+          case "ball": return '<circle cx="234" cy="184" r="16" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><path d="M218 184 H250 M234 168 V200" stroke="' + c2 + '" stroke-width="2"/>';
+          case "book": return '<rect x="216" y="158" width="34" height="28" rx="4" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="233" cy="172" r="5" fill="' + c2 + '"/>';
+          case "spark": return '<circle cx="48" cy="86" r="5" fill="' + c1 + '"/><circle cx="252" cy="122" r="6" fill="' + c2 + '"/><circle cx="60" cy="196" r="4" fill="' + c1 + '"/>';
+          case "flame": return '<circle cx="150" cy="146" r="96" fill="none" stroke="' + c1 + '" stroke-width="4" stroke-dasharray="14 10" style="transform-origin:150px 146px;animation:spn 7s linear infinite"/>';
+          case "bolt": return '<polyline points="46,72 36,102 52,102 40,134" fill="none" stroke="' + c1 + '" stroke-width="5"/><polyline points="256,82 246,112 262,112 250,144" fill="none" stroke="' + c2 + '" stroke-width="5"/>';
+          case "glitch": return '<rect x="28" y="92" width="22" height="5" fill="' + c1 + '"/><rect x="242" y="138" width="26" height="5" fill="' + c2 + '"/><rect x="44" y="176" width="18" height="4" fill="' + c1 + '"/>';
+          case "sakura": return '<circle cx="44" cy="96" r="7" fill="' + c1 + '"/><circle cx="250" cy="128" r="6" fill="' + c2 + '"/><circle cx="58" cy="186" r="6" fill="' + c1 + '"/>';
+          case "bubble": return '<circle cx="46" cy="108" r="10" fill="' + c1 + '" opacity="0.65"/><circle cx="254" cy="134" r="12" fill="' + c2 + '" opacity="0.65"/>';
+          case "note": return '<circle cx="48" cy="112" r="7" fill="' + c1 + '"/><line x1="54" y1="112" x2="54" y2="86" stroke="' + c1 + '" stroke-width="4"/><circle cx="248" cy="122" r="7" fill="' + c2 + '"/>';
+          case "ring": return '<circle cx="150" cy="146" r="98" fill="none" stroke="' + c1 + '" stroke-width="4" stroke-dasharray="16 12" style="transform-origin:150px 146px;animation:spn 10s linear infinite"/>';
+          default: return "";
+        }
+      }
+
+      function petSVG(spId, stageId, eq, sleep, skinId, size) {
+        var sp = SPECIES[spId] || SPECIES.kucing;
+        var sk = SKINS.find(function (x) { return x.id === skinId; }) || SKINS[0];
+        var w = size || 190;
+        var h = Math.round(w * 0.9);
+        if (stageId === 0) {
+          var rdy = canHatch();
+          return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
+            '<ellipse cx="150" cy="230" rx="58" ry="14" fill="rgba(0,0,0,0.12)"/>' +
+            '<path d="M150 56 C194 56 218 134 212 182 C206 218 184 228 150 228 C116 228 94 218 88 182 C82 134 106 56 150 56Z" fill="' + sp.egg + '" stroke="#E2E8F0" stroke-width="5"/>' +
+            '<circle cx="122" cy="148" r="11" fill="' + sp.dot + '" opacity="0.72"/>' +
+            '<circle cx="182" cy="128" r="10" fill="' + sp.dot + '" opacity="0.62"/>' +
+            (rdy ? '<path d="M116 138 L134 152 L150 134 L166 152 L184 138" stroke="#475569" stroke-width="4" fill="none"/>' : '') +
+            '</svg>';
+        }
+        var sc = stageId === 1 ? 0.8 : stageId === 2 ? 0.92 : 1.02;
+        var isLeg = stageId === 4;
+        var back = "", body = "";
+        if (eq.aura) back += renderAccLayer(getAccById(eq.aura), sleep);
+        if (eq.punggung) back += renderAccLayer(getAccById(eq.punggung), sleep);
+
+        if (spId === "kucing") {
+          var kf = isLeg ? "#312E81" : "#FFFFFF";
+          var ks = isLeg ? "#818CF8" : "#CBD5E1";
+          if (isLeg) {
+            back += '<circle cx="150" cy="148" r="92" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="10 10" style="transform-origin:150px 148px;animation:spn 14s linear infinite"/>';
+            back += '<path d="M104 166 C42 128 34 74 82 98 Z" fill="#7C3AED" stroke="#FDE047" stroke-width="3"/>';
+            back += '<path d="M196 166 C258 128 266 74 218 98 Z" fill="#7C3AED" stroke="#FDE047" stroke-width="3"/>';
+          }
+          body = '<path d="M188 182 Q242 162 230 120" stroke="' + kf + '" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+            '<polygon points="104,96 96,52 134,78" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<polygon points="196,96 204,52 166,78" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="172" rx="52" ry="40" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="116" rx="54" ry="46" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<circle cx="128" cy="116" r="7" fill="' + (isLeg ? "#FDE047" : "#1E293B") + '"/>' +
+            '<circle cx="172" cy="116" r="7" fill="' + (isLeg ? "#FDE047" : "#1E293B") + '"/>' +
+            '<polygon points="145,126 155,126 150,132" fill="#FB7185"/>' +
+            (isLeg ? '<path d="M142 42 A14 14 0 1 0 160 58 A10 10 0 1 1 142 42Z" fill="#FDE047"/>' : '');
+        } else if (spId === "naga") {
+          var nf = isLeg ? "#0D9488" : "#34D399";
+          var ns = isLeg ? "#FACC15" : "#059669";
+          if (isLeg) {
+            back += '<circle cx="150" cy="148" r="92" fill="none" stroke="#FDE047" stroke-width="4" stroke-dasharray="16 10" style="transform-origin:150px 148px;animation:spn 12s linear infinite"/>';
+            back += '<path d="M104 162 L38 86 L74 124 Z" fill="#67E8F9" stroke="#FACC15" stroke-width="3"/>';
+            back += '<path d="M196 162 L262 86 L226 124 Z" fill="#67E8F9" stroke="#FACC15" stroke-width="3"/>';
+          }
+          body = '<polygon points="118,84 104,48 134,74" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>' +
+            '<polygon points="182,84 196,48 166,74" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>' +
+            '<ellipse cx="150" cy="172" rx="50" ry="40" fill="' + nf + '" stroke="' + ns + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="116" rx="52" ry="44" fill="' + nf + '" stroke="' + ns + '" stroke-width="3"/>' +
+            '<circle cx="128" cy="114" r="7" fill="#0F172A"/><circle cx="172" cy="114" r="7" fill="#0F172A"/>' +
+            '<path d="M136 132 Q150 144 164 132" stroke="#064E3B" stroke-width="3" fill="none"/>';
+        } else {
+          if (isLeg) {
+            back += '<path d="M98 150 L58 226 Q150 240 242 226 L202 150 Z" fill="#DC2626" stroke="#FACC15" stroke-width="4"/>';
+            back += '<circle cx="150" cy="148" r="94" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="14 10" style="transform-origin:150px 148px;animation:spn 12s linear infinite"/>';
+          }
+          body = '<ellipse cx="110" cy="86" rx="12" ry="10" fill="#92400E"/><ellipse cx="190" cy="86" rx="12" ry="10" fill="#92400E"/>' +
+            '<ellipse cx="150" cy="172" rx="56" ry="40" fill="#B45309" stroke="#78350F" stroke-width="3"/>' +
+            '<rect x="94" y="78" width="112" height="82" rx="40" fill="#D97706" stroke="#78350F" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="132" rx="30" ry="20" fill="#B45309"/>' +
+            '<circle cx="128" cy="112" r="5" fill="#451A03"/><circle cx="172" cy="112" r="5" fill="#451A03"/>' +
+            '<ellipse cx="150" cy="126" rx="8" ry="5" fill="#451A03"/>' +
+            (isLeg ? '<polygon points="122,74 118,46 136,58 150,36 164,58 182,46 178,74" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>' : '');
+        }
+        var front = "";
+        if (eq.wajah) front += renderAccLayer(getAccById(eq.wajah), sleep);
+        if (eq.kepala) front += renderAccLayer(getAccById(eq.kepala), sleep);
+        if (eq.teman) front += renderAccLayer(getAccById(eq.teman), sleep);
+        if (eq.samping) front += renderAccLayer(getAccById(eq.samping), sleep);
+        var zzz = sleep ? '<path d="M112 86 Q146 38 190 78 Z" fill="#6366F1" stroke="#312E81" stroke-width="2"/><text x="206" y="64" fill="#FDE047" font-weight="900" font-size="22" style="animation:zzz 2s infinite">Zzz</text>' : "";
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
+          '<ellipse cx="150" cy="226" rx="64" ry="14" fill="rgba(0,0,0,0.14)"/>' +
+          back +
+          '<g transform="translate(150,148) scale(' + sc + ') translate(-150,-148)" style="filter:' + sk.f + '">' + body + '</g>' +
+          front + zzz + '</svg>';
+      }
+
+      /* =============== RENDERING =============== */
+      function render() {
+        var app = document.getElementById("app");
+        if (!app) return;
+        if (!state.onb) { app.innerHTML = viewOnboarding(); return; }
+        var body = "";
+        if (tab === "pet") body = viewPet();
+        else if (tab === "toko") body = viewToko();
+        else if (tab === "main") body = viewMain();
+        else body = viewBingo();
+        app.innerHTML = viewHeader() + '<div class="main">' + body + '</div>' + viewNav();
+      }
+
+      function viewOnboarding() {
+        var eggs = Object.keys(SPECIES).map(function (k) {
+          var s = SPECIES[k];
+          var sel = draft.species === k;
+          return '<button type="button" data-action="pick-sp" data-id="' + k + '" style="border-radius:16px;padding:8px 4px;border:2px solid ' + (sel ? "#14B8A6" : "#E6DFD3") + ';background:' + (sel ? "#E6F8F5" : "#fff") + ';cursor:pointer;display:flex;flex-direction:column;align-items:center">' +
+            petSVG(k, 0, {}, false, "alami", 68) + '<span class="xs b">' + s.name + '</span></button>';
+        }).join("");
+        return '<div class="col" style="padding:22px 18px;flex:1;justify-content:space-between;background:linear-gradient(180deg,#E0F4FF 0%,#FFFBF2 55%,#FEF3C7 100%)">' +
+          '<div class="ctr"><span class="chip" style="background:#fff;color:#0F766E">24 Des 2026 - 10 Jan 2027</span>' +
+          '<h1 style="font-size:28px;color:#0F766E;margin-top:10px">Pulau Ceria</h1>' +
+          '<p class="sm mut" style="margin-top:4px">Belajar santai kelas 5 sambil membesarkan pet dan Bingo liburan!</p></div>' +
+          '<div class="col">' +
+            '<div class="card"><div class="b sm" style="margin-bottom:6px">1. Nama panggilanmu</div><input id="inp-user" class="inp" maxlength="16" placeholder="Contoh: Nadia, Bima..." value="' + esc(draft.user) + '"></div>' +
+            '<div class="card"><div class="b sm" style="margin-bottom:8px">2. Pilih telur pet-mu</div><div class="g3">' + eggs + '</div><p class="xs mut ctr" style="margin-top:6px">' + SPECIES[draft.species].desc + '</p></div>' +
+            '<div class="card"><div class="b sm" style="margin-bottom:6px">3. Beri nama untuk pet</div><input id="inp-pet" class="inp" maxlength="14" value="' + esc(draft.pet) + '"></div>' +
+          '</div>' +
+          '<div class="col">' +
+            '<button type="button" class="btn btn-teal btn-full" style="padding:15px;font-size:16px" data-action="start">Mulai Petualangan!</button>' +
+            '<button type="button" class="btn btn-white btn-full sm" data-action="open-info">Punya Kode Cadangan? Pulihkan</button>' +
+          '</div></div>';
+      }
+
+      function viewHeader() {
+        return '<div class="hdr">' +
+          '<div class="row"><span class="b" style="color:#0F766E">' + esc(state.user) + '</span>' +
+          '<span class="chip" style="background:#E6F8F5;color:#047857">Hari ' + holidayDay() + '/18</span></div>' +
+          '<div class="row"><span class="coin-chip">&#11088; ' + state.coins + '</span>' +
+          '<button type="button" class="ico-btn" data-action="open-kol" title="Koleksi">&#127942;</button>' +
+          '<button type="button" class="ico-btn" data-action="open-info" title="Info">i</button></div></div>';
+      }
+
+      function viewNav() {
+        var ns = [["pet", "&#128062;", "Pet-ku"], ["toko", "&#128717;", "Toko"], ["main", "&#127918;", "Main"], ["bingo", "&#129513;", "Bingo"]];
+        return '<div class="bnav">' + ns.map(function (n) {
+          return '<button type="button" class="nbtn ' + (tab === n[0] ? "active" : "") + '" data-action="tab" data-id="' + n[0] + '"><span style="font-size:20px">' + n[1] + '</span><span>' + n[2] + '</span></button>';
+        }).join("") + '</div>';
+      }
+
+      function stageBlock(mini) {
+        var st = getStage();
+        var sleep = isSleeping();
+        var rdy = canHatch();
+        var pct = st.id === 4 ? 100 : Math.min(100, Math.round(((state.xp - st.min) / (st.max - st.min)) * 100));
+        var hearts = "";
+        for (var i = 0; i < MAX_ENERGY; i++) hearts += i < state.energy ? "&#10084;&#65039;" : "&#129293;";
+        var eq = Object.assign({}, state.eq);
+        if (tryItem) eq[tryItem.s] = tryItem.id;
+        var bub = petBubble || (sleep ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : (rdy ? "Krek... ketuk aku untuk menetas!" : "Halo " + state.user + "! Yuk main dan rawat aku!"));
+        var dark = sleep || state.bg === "angkasa" || state.bg === "kota";
+        return '<div class="stage ' + (mini ? "stage-mini" : "") + '">' +
+          bgSVG(state.bg, sleep) +
+          '<div class="stage-top"><span class="chip" style="background:rgba(255,255,255,0.92)">' + esc(state.pet) + " · " + (st.id === 4 ? SPECIES[state.species].legend : st.name) + '</span>' +
+          '<span class="chip" style="background:rgba(255,255,255,0.92)">' + hearts + '</span></div>' +
+          (!mini ? '<div class="bubble">' + esc(bub) + '</div>' : '') +
+          '<button type="button" class="pet-btn ' + (rdy ? "a-wob" : "a-flt") + '" data-action="' + (rdy ? "hatch" : "tap-pet") + '">' +
+            petSVG(state.species, (tryItem && st.id === 0) ? 1 : st.id, eq, sleep && !tryItem, state.skin, mini ? 156 : 188) +
+          '</button>' +
+          '<div class="stage-bot"><div class="row-b xs b" style="color:' + (dark ? "#fff" : "#1E293B") + ';margin-bottom:3px"><span>' + (st.id === 4 ? "Wujud Legendaris!" : state.xp + "/" + st.max + " XP") + '</span><span>' + (st.id === 4 ? "MAX" : "-> " + STAGES[st.id + 1].name) + '</span></div><div class="xp-bar"><div class="xp-fill" style="width:' + pct + '%"></div></div></div>' +
+          (tryItem ? '<div class="trybar"><span class="xs b">Coba: ' + esc(tryItem.n) + '</span><div class="row" style="gap:4px"><button type="button" class="btn btn-sun" style="padding:4px 9px;font-size:11px" data-action="buy-try">Beli &#11088;' + tryItem.price + '</button><button type="button" class="btn btn-white" style="padding:4px 8px;font-size:11px" data-action="cancel-try">Lepas</button></div></div>' : '') +
+          '</div>';
+      }
+
+      function viewPet() {
+        var sleep = isSleeping();
+        var rdy = canHatch();
+        var st = getStage();
+        var h = stageBlock(false);
+        if (rdy) h += '<button type="button" class="btn btn-sun btn-full a-pls" style="padding:14px;font-size:15px" data-action="hatch">Ketuk Telur untuk Menetas!</button>';
+        if (st.id === 4) h += '<button type="button" class="btn btn-purple btn-full" data-action="open-card">Lihat &amp; Simpan Kartu Legendaris</button>';
+        h += '<div class="card"><div class="row-b xs b" style="margin-bottom:8px"><span>XP Hari Ini: ' + state.dailyXp + '/' + DAILY_XP_CAP + '</span><span class="mut">' + (sleep ? "Mode Tidur Lembut" : "Siap dirawat!") + '</span></div>' +
+          '<div class="g2">' + CARE_ITEMS.map(function (c) {
+            return '<button type="button" ' + (sleep ? "disabled" : "") + ' class="btn btn-soft col" style="padding:11px 8px;gap:2px" data-action="care" data-id="' + c.id + '">' +
+              '<span style="font-size:24px">' + c.icon + '</span><span class="sm b">' + c.name + '</span>' +
+              '<span class="xs b" style="color:#059669">+' + c.xp + ' XP</span><span class="xs b" style="color:#B45309">&#11088; ' + c.cost + '</span></button>';
+          }).join("") + '</div></div>';
+        return h;
+      }
+
+      function viewToko() {
+        var h = stageBlock(true);
+        h += '<div class="seg4">' +
+          '<button type="button" class="sbtn ' + (tokoSub === "beli" ? "active" : "") + '" data-action="toko-sub" data-id="beli">Coba &amp; Beli</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "lemari" ? "active" : "") + '" data-action="toko-sub" data-id="lemari">Lemari</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "skin" ? "active" : "") + '" data-action="toko-sub" data-id="skin">Skin &amp; Latar</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "kado" ? "active" : "") + '" data-action="toko-sub" data-id="kado">Kado &amp; Kode</button>' +
+          '</div>';
+        if (tokoSub === "beli") {
+          var pills = [{ id: "sorotan", label: "Sorotan Hari Ini" }].concat(SLOTS);
+          h += '<div class="prow">' + pills.map(function (p) {
+            return '<button type="button" class="cpill ' + (shopSlot === p.id ? "active" : "") + '" data-action="shop-slot" data-id="' + p.id + '">' + p.label + '</button>';
+          }).join("") + '</div>';
+          var list = shopSlot === "sorotan" ? getFeatured() : ACC.filter(function (a) { return a.s === shopSlot; });
+          h += '<div class="g2">' + list.map(function (it) {
+            return accCard(it, shopSlot === "sorotan" ? Math.round(it.p * 0.8) : it.p, shopSlot === "sorotan" ? "DISKON" : "");
+          }).join("") + '</div>';
+        } else if (tokoSub === "lemari") {
+          var owned = ACC.filter(function (a) { return state.ownedAcc.indexOf(a.id) !== -1; });
+          h += '<button type="button" class="btn btn-white btn-full sm" data-action="clear-eq">Lepas Semua Aksesoris</button>';
+          h += owned.length ? '<div class="g2">' + owned.map(function (a) { return accCard(a, a.p, ""); }).join("") + '</div>' : '<div class="card ctr mut sm">Belum ada aksesoris. Yuk coba Kotak Kado Misteri atau belanja dulu!</div>';
+        } else if (tokoSub === "skin") {
+          h += '<div class="card col"><div class="b sm">Skin Warna Bulu/Sisik</div><div class="g3">' + SKINS.map(function (sk) {
+            var own = state.ownedSkins.indexOf(sk.id) !== -1;
+            var eq = state.skin === sk.id;
+            return '<div class="icard ' + (eq ? "eq" : "") + '" data-action="pick-skin" data-id="' + sk.id + '"><div style="height:26px;border-radius:10px;background:' + sk.bg + '"></div><div class="xs b">' + sk.n + '</div><div class="xs b" style="color:' + (own ? "#0F766E" : "#B45309") + '">' + (own ? (eq ? "Dipakai" : "Pakai") : "&#11088; " + sk.p) + '</div></div>';
+          }).join("") + '</div></div>';
+          h += '<div class="card col"><div class="b sm">Latar Panggung</div><div class="g2">' + BGS.map(function (b) {
+            var own = state.ownedBg.indexOf(b.id) !== -1;
+            var eq = state.bg === b.id;
+            return '<div class="icard ' + (eq ? "eq" : "") + '" data-action="pick-bg" data-id="' + b.id + '"><div class="sm b">' + b.n + '</div><div class="xs b" style="color:' + (own ? "#0F766E" : "#B45309") + '">' + (own ? (eq ? "Aktif" : "Pakai") : "&#11088; " + b.p) + '</div></div>';
+          }).join("") + '</div></div>';
+        } else {
+          h += '<button type="button" ' + (state.mysteryDone ? "disabled" : "") + ' class="btn btn-purple btn-full" style="padding:14px" data-action="mystery">Kotak Kado Misteri ' + (state.mysteryDone ? "(Sudah dibuka hari ini)" : "(50 Koin · Anti-Zonk!)") + '</button>';
+          h += '<div class="card col"><div class="b sm">Kode Hadiah Guru</div><div class="row"><input id="code-in" class="inp" placeholder="Contoh: LIBUR2026" style="text-transform:uppercase"><button type="button" class="btn btn-teal" data-action="redeem">Klaim</button></div><p class="xs mut">Kode aktif: LIBUR2026, TAHUNBARU, JUARA30, PULAUCERIA</p></div>';
+        }
+        return h;
+      }
+
+      function accCard(it, price, badge) {
+        var r = RARITY[it.r] || RARITY.common;
+        var own = state.ownedAcc.indexOf(it.id) !== -1;
+        var eq = state.eq[it.s] === it.id;
+        var tr = tryItem && tryItem.id === it.id;
+        var locked = !!it.secret && !own;
+        return '<div class="icard ' + (eq ? "eq" : "") + ' ' + (tr ? "tr" : "") + ' ' + (locked ? "lk" : "") + '" data-action="tap-acc" data-id="' + it.id + '" data-price="' + price + '">' +
+          '<div class="row-b"><span class="chip ' + r.cls + '" style="font-size:9px;padding:2px 6px">' + (badge || r.label) + '</span><span class="xs mut">' + it.s + '</span></div>' +
+          '<div class="xs b">' + it.n + '</div>' +
+          '<div class="xs b" style="color:' + (own ? "#0F766E" : locked ? "#64748B" : "#B45309") + '">' +
+          (own ? (eq ? "Dipakai" : "Pasang") : locked ? it.secret : "&#11088; " + price + " · Coba") + '</div></div>';
+      }
+
+      function viewMain() {
+        if (game) return viewGame();
+        if (isSleeping()) {
+          return '<div class="card ctr" style="background:#1E1B4B;color:#fff;border-color:#312E81">' +
+            '<div style="font-size:38px">&#128564;&#127769;</div>' +
+            '<p class="sm" style="margin-top:8px;color:#E0E7FF">Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya! Kamu tetap bisa buka <b>Toko/Lemari</b>, <b>Bingo</b>, dan <b>Koleksi</b>.</p>' +
+            '<div class="g2" style="margin-top:12px"><button type="button" class="btn btn-teal sm" data-action="tab" data-id="bingo">Buka Bingo</button><button type="button" class="btn btn-sun sm" data-action="tab" data-id="toko">Lemari Pet</button></div></div>';
+        }
+        return '<div class="card"><h2 style="font-size:18px;color:#0F766E">Zona Main Kelas 5</h2><p class="xs mut">3 soal singkat per sesi · Anti-takut salah · Memakai 1 Hati Energi</p></div>' +
+          '<div class="card col" style="background:#FFFBEB;border-color:#FCD34D">' +
+            '<div class="b" style="color:#92400E">&#9889; Arena Perkalian &amp; Kuadrat (1x1 - 30x30)</div>' +
+            '<div class="xs mut">Buku Sakti Kuadrat terbuka: ' + state.squares.length + '/30</div>' +
+            '<div class="g3">' +
+              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="1">1-10</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="2">11-20</button>' +
+              '<button type="button" class="btn btn-sun xs" data-action="play-mult" data-id="3">21-30</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-teal xs btn-full" data-action="play-match">Mini-Game: Pasangkan Kartu Kuadrat</button>' +
+          '</div>' +
+          '<button type="button" class="card row" style="width:100%;text-align:left;cursor:pointer" data-action="play-bank" data-id="mtk2"><span style="font-size:30px">&#128208;</span><div><div class="b">Matematika Semester 2</div><div class="xs mut">Sudut, bangun datar, volume &amp; diagram</div></div></button>' +
+          '<button type="button" class="card row" style="width:100%;text-align:left;cursor:pointer" data-action="play-bank" data-id="sains"><span style="font-size:30px">&#128300;</span><div><div class="b">Lab Sains Mini (IPAS)</div><div class="xs mut">Cahaya, cermin, mata, bunyi, telinga &amp; ekosistem</div></div></button>' +
+          '<button type="button" class="card row" style="width:100%;text-align:left;cursor:pointer" data-action="play-bank" data-id="bindo"><span style="font-size:30px">&#128373;</span><div><div class="b">Detektif Kata (B. Indonesia)</div><div class="xs mut">Ide pokok, fakta/opini, imbuhan &amp; surat</div></div></button>';
+      }
+
+      function viewGame() {
+        if (game.done) {
+          return '<div class="card ctr col" style="padding:24px"><div style="font-size:44px">&#127881;</div><h2 style="color:#0F766E">Sesi Selesai!</h2><div class="coin-chip" style="margin:4px auto">&#11088; +' + game.earn + ' Koin</div><p class="xs mut">Energi tersisa: ' + state.energy + '/' + MAX_ENERGY + ' hati</p><div class="g2" style="margin-top:8px"><button type="button" class="btn btn-teal" data-action="exit-game">Pilih Game</button><button type="button" class="btn btn-sun" data-action="tab" data-id="pet">Rawat Pet</button></div></div>';
+        }
+        if (game.type === "match") {
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">Pasangkan Kuadrat</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + game.matched.length + '/4</span></div>' +
+            '<div class="card"><div class="g2">' + game.cards.map(function (c, i) {
+              var ok = game.matched.indexOf(c.val) !== -1;
+              var sel = game.pick === i;
+              return '<button type="button" ' + (ok ? "disabled" : "") + ' class="btn ' + (ok ? "btn-teal" : sel ? "btn-sun" : "btn-soft") + '" style="padding:16px 8px" data-action="match-tap" data-id="' + i + '">' + c.txt + '</button>';
+            }).join("") + '</div></div>';
+        }
+        var q = game.qs[game.idx];
+        return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + game.title + '</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.idx + 1) + '/' + game.qs.length + '</span></div>' +
+          '<div class="card col"><p class="b" style="font-size:15.5px;line-height:1.42">' + esc(q.q) + '</p>' +
+          (game.hint ? '<div style="background:#FEF3C7;border:2px solid #FCD34D;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#78350F">Petunjuk: ' + esc(q.h) + '</div>' : '') +
+          '<div class="col">' + q.o.map(function (opt, i) {
+            var st = game.ans ? (i === q.a ? "background:#DCFCE7;border-color:#22C55E;color:#166534" : "opacity:0.45") : "";
+            return '<button type="button" ' + (game.ans ? "disabled" : "") + ' class="btn btn-soft" style="justify-content:flex-start;text-align:left;' + st + '" data-action="answer" data-id="' + i + '">' + esc(opt) + '</button>';
+          }).join("") + '</div>' +
+          (!game.ans ? '<button type="button" class="btn btn-sun btn-full xs" data-action="use-hint">Buka Petunjuk (+10 koin bila benar)</button>' :
+            (q.f ? '<div style="background:#E0F2FE;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#0C4A6E">Fakta Seru: ' + esc(q.f) + '</div>' : '') +
+            '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.qs.length - 1 ? "Selesai" : "Lanjut") + '</button>') + '</div>';
+      }
+
+      function viewBingo() {
+        var bd = BINGO[bingoWeek];
+        var winSet = {};
+        BLINES.forEach(function (ln, idx) {
+          if (state.bingoLines.indexOf("w" + bingoWeek + "_" + idx) !== -1) ln.forEach(function (ci) { winSet[ci] = true; });
+        });
+        return '<div class="card col"><h2 style="font-size:18px;color:#0F766E">Bingo Liburan Mandiri</h2>' +
+          '<p class="xs mut">Selesai: <b>' + state.bingo.length + '/32</b> · Garis Lurus: <b>' + state.bingoLines.length + '</b> (+50 koin/garis!)</p>' +
+          '<div class="seg2">' +
+            '<button type="button" class="sbtn ' + (bingoWeek === 1 ? "active" : "") + '" data-action="bingo-week" data-id="1">Pekan 1: Kebiasaan</button>' +
+            '<button type="button" class="sbtn ' + (bingoWeek === 2 ? "active" : "") + '" data-action="bingo-week" data-id="2">Pekan 2: Mandiri</button>' +
+          '</div></div>' +
+          '<div class="g4">' + bd.items.map(function (it, idx) {
+            var ok = state.bingo.indexOf(it.id) !== -1;
+            var wn = !!winSet[idx];
+            return '<button type="button" class="bcell ' + (ok ? "done" : "") + ' ' + (wn ? "win" : "") + '" data-action="tap-bingo" data-id="' + it.id + '" data-week="' + bingoWeek + '">' +
+              (ok ? '<span class="btick">&#10003;</span>' : '') + '<span style="font-size:20px">' + it.i + '</span><span style="font-size:9.5px;font-weight:800;line-height:1.15">' + it.t + '</span></button>';
+          }).join("") + '</div>';
+      }
+
+      /* =============== MODALS =============== */
+      function closeModal() { document.getElementById("modals").innerHTML = ""; resetConfirm = false; }
+
+      function openKoleksi(sub) {
+        var active = sub || "kuadrat";
+        var body = "";
+        if (active === "kuadrat") {
+          var cells = "";
+          for (var n = 1; n <= 30; n++) {
+            var ok = state.squares.indexOf(n) !== -1;
+            cells += '<button type="button" class="btn ' + (ok ? "btn-sun" : "btn-soft") + ' col" style="padding:7px 2px;gap:1px" data-action="sq-info" data-id="' + n + '"><span class="xs">' + n + 'x' + n + '</span><span class="xs">' + (ok ? n * n : "?") + '</span></button>';
+          }
+          body = '<div class="row-b xs b" style="margin-bottom:8px"><span>Buku Sakti Kuadrat</span><span>' + state.squares.length + '/30</span></div><div class="g5">' + cells + '</div>';
+        } else if (active === "evolusi") {
+          body = '<div class="col">' + STAGES.map(function (st) {
+            var ok = st.id === 0 || (state.hatched && state.xp >= st.min);
+            return '<div class="card row"><div class="' + (ok ? "" : "sil") + '" style="width:62px;height:62px;border-radius:14px;background:#E6F8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + petSVG(state.species, st.id, {}, false, "alami", 56) + '</div><div><div class="b sm">' + (ok ? (st.id === 4 ? SPECIES[state.species].legend : st.name) : "??? (Siluet Misteri)") + '</div><div class="xs b" style="color:#B45309">Syarat: ' + st.min + ' XP</div><div class="xs mut">' + st.clue + '</div></div></div>';
+          }).join("") + '</div>';
+        } else {
+          body = '<div class="g2">' + STICKERS.map(function (s) {
+            var ok = state.stickers.indexOf(s.id) !== -1;
+            return '<div class="card ctr" style="opacity:' + (ok ? 1 : 0.55) + '"><div style="font-size:26px">' + (ok ? s.i : "&#128274;") + '</div><div class="xs b" style="margin-top:4px">' + s.n + '</div><div class="xs mut">' + s.d + '</div></div>';
+          }).join("") + '</div>';
+        }
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Koleksi Pulau Ceria</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div class="seg3">' +
+            '<button type="button" class="sbtn ' + (active === "kuadrat" ? "active" : "") + '" data-action="kol-sub" data-id="kuadrat">Kuadrat</button>' +
+            '<button type="button" class="sbtn ' + (active === "evolusi" ? "active" : "") + '" data-action="kol-sub" data-id="evolusi">Evolusi</button>' +
+            '<button type="button" class="sbtn ' + (active === "stiker" ? "active" : "") + '" data-action="kol-sub" data-id="stiker">Stiker</button>' +
+          '</div>' + body + '</div></div>';
+      }
+
+      function openInfo() {
+        var backup = "";
+        try { backup = "PCV4-" + btoa(unescape(encodeURIComponent(JSON.stringify(state)))); } catch (e) {}
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Info &amp; Mode Uji Guru</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div style="background:#E6F8F5;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.45"><b>Catatan Orang Tua:</b> Website ini pendamping liburan santai (24 Des 2026 - 10 Jan 2027), bukan penilaian rapor. Buka di Chrome/Safari agar progres tersimpan aman di perangkat.</div>' +
+          '<div class="col" style="gap:5px"><div class="b sm">Kode Cadangan Progres (PCV4)</div>' +
+            '<textarea id="bk-out" class="inp" rows="2" readonly style="font-size:10px">' + esc(backup) + '</textarea>' +
+            '<button type="button" class="btn btn-teal xs" data-action="copy-bk">Salin Kode</button>' +
+            '<textarea id="bk-in" class="inp" rows="2" placeholder="Tempel kode PCV4-... di sini" style="font-size:10px"></textarea>' +
+            '<button type="button" class="btn btn-sky xs" data-action="load-bk">Pulihkan Progres</button>' +
+          '</div>' +
+          '<div style="background:#F1F5F9;border-radius:14px;padding:10px"><div class="b xs" style="margin-bottom:6px">Mode Uji Guru (Pratinjau)</div>' +
+            '<div class="g2">' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="coin">+100 Koin</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="xp60">+60 XP</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="stage">Naik 1 Tahap</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="legend">Langsung Legendaris</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="sleep">Toggle Tidur</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="day">Ganti Hari</button>' +
+              '<button type="button" class="btn btn-sun xs" style="grid-column:span 2" data-action="dev" data-id="allacc">Buka Semua Aksesoris</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-coral btn-full xs" style="margin-top:8px" data-action="reset-data">' + (resetConfirm ? "Ketuk Lagi untuk Hapus Data!" : "Reset Data") + '</button>' +
+          '</div></div></div>';
+      }
+
+      function openLegendCard() {
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Kartu Legendaris</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div style="background:linear-gradient(135deg,#312E81,#0F766E);color:#fff;border-radius:20px;padding:16px">' +
+            '<div class="xs b" style="color:#FDE047">PULAU CERIA · EDISI LIBURAN 2026-2027</div>' +
+            '<h2 style="margin-top:4px">' + esc(state.pet) + '</h2>' +
+            '<div class="xs" style="color:#CCFBF1">' + SPECIES[state.species].legend + '</div>' +
+            '<div style="margin:6px auto">' + petSVG(state.species, 4, state.eq, false, state.skin, 170) + '</div>' +
+            '<div class="b sm">Pemilik: ' + esc(state.user) + '</div>' +
+            '<div class="xs" style="margin-top:4px">Kuadrat: ' + state.squares.length + '/30 · Bingo: ' + state.bingo.length + '/32</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-teal btn-full" data-action="dl-card">Unduh Kartu PNG</button>' +
+          '</div></div>';
+      }
+
+      function downloadCardPNG() {
+        try {
+          var c = document.createElement("canvas");
+          c.width = 640; c.height = 420;
+          var ctx = c.getContext("2d");
+          var grd = ctx.createLinearGradient(0, 0, 640, 420);
+          grd.addColorStop(0, "#312E81");
+          grd.addColorStop(1, "#0F766E");
+          ctx.fillStyle = grd;
+          ctx.fillRect(0, 0, 640, 420);
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(18, 18, 604, 384);
+          ctx.fillStyle = "#FDE047";
+          ctx.font = "bold 20px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("PULAU CERIA · KARTU LEGENDARIS", 320, 74);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 46px sans-serif";
+          ctx.fillText(state.pet, 320, 148);
+          ctx.fillStyle = "#CCFBF1";
+          ctx.font = "bold 24px sans-serif";
+          ctx.fillText(SPECIES[state.species].legend, 320, 192);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 26px sans-serif";
+          ctx.fillText("Pemilik: " + state.user, 320, 270);
+          ctx.font = "bold 20px sans-serif";
+          ctx.fillText("Buku Sakti Kuadrat: " + state.squares.length + "/30", 320, 320);
+          ctx.fillText("Bingo Liburan: " + state.bingo.length + "/32  ·  Stiker: " + state.stickers.length + "/12", 320, 356);
+          var link = document.createElement("a");
+          link.download = "kartu-legendaris-" + (state.pet || "pet").toLowerCase().replace(/\s+/g, "-") + ".png";
+          link.href = c.toDataURL("image/png");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          toast("Kartu berhasil diunduh!");
+        } catch (e) {
+          toast("Gunakan screenshot layar untuk menyimpan kartu.");
+        }
+      }
+
+      /* =============== EVENT DELEGATION =============== */
+      document.addEventListener("input", function (ev) {
+        if (ev.target.id === "inp-user") draft.user = ev.target.value;
+        if (ev.target.id === "inp-pet") draft.pet = ev.target.value;
+      });
+
+      document.addEventListener("click", function (ev) {
+        var el = ev.target.closest("[data-action]");
+        if (!el) return;
+        var act = el.getAttribute("data-action");
+        var id = el.getAttribute("data-id");
+
+        if (act === "close-bg") { if (ev.target === el) closeModal(); return; }
+        if (act === "close-m") { closeModal(); return; }
+        if (act === "pick-sp") { draft.species = id; draft.pet = SPECIES[id].def; sPop(); render(); return; }
+        if (act === "start") {
+          var u = (draft.user || "").trim();
+          if (!u) { sSoft(); toast("Ketik nama panggilanmu dulu ya!"); return; }
+          state.onb = true;
+          state.user = u;
+          state.species = draft.species;
+          state.pet = (draft.pet || "").trim() || SPECIES[draft.species].def;
+          state.lastDate = todayKey(state.dayOffset);
+          save(); sWin(); burst(55); render(); return;
+        }
+        if (act === "tab") { tab = id; game = null; sPop(); render(); return; }
+        if (act === "toko-sub") { tokoSub = id; sPop(); render(); return; }
+        if (act === "shop-slot") { shopSlot = id; sPop(); render(); return; }
+        if (act === "bingo-week") { bingoWeek = Number(id); sPop(); render(); return; }
+        if (act === "open-kol") { sPop(); openKoleksi("kuadrat"); return; }
+        if (act === "kol-sub") { sPop(); openKoleksi(id); return; }
+        if (act === "open-info") { sPop(); openInfo(); return; }
+        if (act === "open-card") { sPop(); openLegendCard(); return; }
+        if (act === "dl-card") { downloadCardPNG(); return; }
+        if (act === "tap-pet") {
+          sPop();
+          petBubble = isSleeping() ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : "Semangat liburan, " + state.user + "!";
+          render();
+          setTimeout(function () { petBubble = ""; }, 2600);
+          return;
+        }
+        if (act === "hatch") {
+          if (!canHatch()) return;
+          state.hatched = true;
+          unlockSticker("tetas");
+          save(); sWin(); burst(85);
+          toast("Yeay! " + state.pet + " menetas menjadi Bayi!");
+          render(); return;
+        }
+        if (act === "care") {
+          var c = CARE_ITEMS.find(function (x) { return x.id === id; });
+          if (!c || isSleeping()) return;
+          if (state.coins < c.cost) { sSoft(); toast("Koin belum cukup! Main kuis atau Bingo yuk."); return; }
+          var oldSt = getStage().id;
+          var gain = Math.min(c.xp, DAILY_XP_CAP - state.dailyXp);
+          state.coins -= c.cost;
+          state.xp += gain;
+          state.dailyXp += gain;
+          petBubble = c.msg;
+          sGood();
+          if (getStage().id > oldSt) { sWin(); burst(75); toast("Evolusi ke tahap " + getStage().name + "!"); }
+          if (state.hatched && state.xp >= 700) unlockSticker("legend");
+          save(); render(); return;
+        }
+        if (act === "tap-acc") {
+          var it = getAccById(id);
+          if (!it) return;
+          var price = Number(el.getAttribute("data-price") || it.p);
+          if (state.ownedAcc.indexOf(id) !== -1) {
+            state.eq[it.s] = state.eq[it.s] === id ? null : id;
+            tryItem = null; save(); sPop(); render(); return;
+          }
+          if (it.secret) { sSoft(); toast("Terbuka bila: " + it.secret); return; }
+          tryItem = { id: it.id, n: it.n, s: it.s, price: price };
+          sPop(); render(); return;
+        }
+        if (act === "cancel-try") { tryItem = null; sPop(); render(); return; }
+        if (act === "buy-try") {
+          if (!tryItem) return;
+          if (state.coins < tryItem.price) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= tryItem.price;
+          state.ownedAcc.push(tryItem.id);
+          state.eq[tryItem.s] = tryItem.id;
+          if (state.ownedAcc.length >= 5) unlockSticker("gaya");
+          var nm = tryItem.n;
+          tryItem = null;
+          save(); sWin(); burst(45); toast("Berhasil membeli " + nm + "!"); render(); return;
+        }
+        if (act === "clear-eq") {
+          state.eq = { kepala: null, wajah: null, punggung: null, teman: null, samping: null, aura: null };
+          tryItem = null; save(); sPop(); render(); return;
+        }
+        if (act === "pick-skin") {
+          var sk = SKINS.find(function (x) { return x.id === id; });
+          if (!sk) return;
+          if (state.ownedSkins.indexOf(id) !== -1) { state.skin = id; save(); sPop(); render(); return; }
+          if (state.coins < sk.p) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= sk.p; state.ownedSkins.push(id); state.skin = id; save(); sGood(); render(); return;
+        }
+        if (act === "pick-bg") {
+          var bg = BGS.find(function (x) { return x.id === id; });
+          if (!bg) return;
+          if (state.ownedBg.indexOf(id) !== -1) { state.bg = id; save(); sPop(); render(); return; }
+          if (state.coins < bg.p) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= bg.p; state.ownedBg.push(id); state.bg = id; save(); sGood(); render(); return;
+        }
+        if (act === "mystery") {
+          if (state.mysteryDone) return;
+          if (state.coins < 50) { sSoft(); toast("Butuh 50 koin!"); return; }
+          var left = ACC.filter(function (a) { return !a.secret && state.ownedAcc.indexOf(a.id) === -1; });
+          state.mysteryDone = true;
+          if (!left.length) { state.coins += 30; save(); sGood(); toast("Semua item sudah dimiliki! +30 Koin"); render(); return; }
+          state.coins -= 50;
+          var pick = left[Math.floor(Math.random() * left.length)];
+          state.ownedAcc.push(pick.id);
+          state.eq[pick.s] = pick.id;
+          if (state.ownedAcc.length >= 5) unlockSticker("gaya");
+          save(); sWin(); burst(65); toast("Dapat: " + pick.n + "!"); render(); return;
+        }
+        if (act === "redeem") {
+          var ci = document.getElementById("code-in");
+          var code = (ci ? ci.value : "").trim().toUpperCase();
+          var r = CODES[code];
+          if (!r) { sSoft(); toast("Kode tidak dikenal."); return; }
+          if (state.redeemed.indexOf(code) !== -1) { sSoft(); toast("Kode sudah pernah diklaim."); return; }
+          state.redeemed.push(code);
+          state.coins += r.coins;
+          if (r.acc && state.ownedAcc.indexOf(r.acc) === -1) state.ownedAcc.push(r.acc);
+          save(); sWin(); burst(65); toast(r.txt); render(); return;
+        }
+        if (act === "play-mult") {
+          var lv = Number(id);
+          var qs = [];
+          for (var i = 0; i < 3; i++) {
+            var a, b;
+            if (lv === 1) { a = Math.floor(Math.random() * 10) + 1; b = (i < 2) ? a : Math.floor(Math.random() * 8) + 2; }
+            else if (lv === 2) { a = Math.floor(Math.random() * 10) + 11; b = (i < 2) ? a : Math.floor(Math.random() * 9) + 5; }
+            else { a = Math.floor(Math.random() * 10) + 21; b = (i < 2) ? a : Math.floor(Math.random() * 9) + 4; }
+            var pr = a * b;
+            var op = makeNumOpts(pr).map(String);
+            qs.push({
+              q: (i === 1 && a === b) ? ("Tebak angka misteri: ? x ? = " + pr + " (angka sama)") : ("Berapa hasil " + a + " x " + b + " ?"),
+              o: (i === 1 && a === b) ? makeNumOpts(a).map(String) : op,
+              a: (i === 1 && a === b) ? -1 : op.indexOf(String(pr)),
+              h: (a === b ? squareHint(a) : "Pecah puluhan dan satuan supaya mudah."),
+              sq: (a === b ? a : null),
+              rawA: (i === 1 && a === b) ? String(a) : null
+            });
+            if (qs[i].a === -1) qs[i].a = qs[i].o.indexOf(qs[i].rawA);
+          }
+          game = { type: "kali", title: "Arena Perkalian", qs: qs, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "play-match") {
+          var nums = [];
+          while (nums.length < 4) {
+            var k = Math.floor(Math.random() * 20) + 2;
+            if (nums.indexOf(k) === -1) nums.push(k);
+          }
+          var cards = [];
+          nums.forEach(function (n) {
+            cards.push({ txt: n + "x" + n, val: n });
+            cards.push({ txt: String(n * n), val: n });
+          });
+          cards.sort(function () { return Math.random() - 0.5; });
+          game = { type: "match", title: "Pasangkan Kuadrat", cards: cards, pick: null, matched: [], earn: 0, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "match-tap") {
+          var idx = Number(id);
+          if (game.pick === null) { game.pick = idx; sPop(); render(); return; }
+          if (game.pick === idx) { game.pick = null; render(); return; }
+          var c1 = game.cards[game.pick];
+          var c2 = game.cards[idx];
+          if (c1.val === c2.val) {
+            game.matched.push(c1.val);
+            game.earn += 12;
+            state.coins += 12;
+            if (state.squares.indexOf(c1.val) === -1) state.squares.push(c1.val);
+            sGood(); toast("Cocok! +12 Koin");
+            if (game.matched.length === 4) {
+              game.done = true;
+              state.energy = Math.max(0, state.energy - 1);
+              unlockSticker("kali");
+              if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
+              if (state.squares.length >= 30) unlockSticker("kuad30");
+              save(); burst(55);
+            }
+          } else {
+            sSoft(); toast("Belum cocok, coba lagi ya!");
+          }
+          game.pick = null;
+          render(); return;
+        }
+        if (act === "play-bank") {
+          var src = id === "sains" ? SAINS_BANK : (id === "bindo" ? BINDO_BANK : MTK2_BANK);
+          var qs2 = src.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+          var title = id === "sains" ? "Lab Sains Mini" : (id === "bindo" ? "Detektif Kata" : "Matematika Smstr 2");
+          game = { type: id, title: title, qs: qs2, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "use-hint") { game.hint = true; sPop(); render(); return; }
+        if (act === "answer") {
+          var q = game.qs[game.idx];
+          if (Number(id) === q.a) {
+            var rew = game.hint ? 10 : 15;
+            state.coins += rew;
+            game.earn += rew;
+            game.ans = true;
+            if (q.sq && state.squares.indexOf(q.sq) === -1) {
+              state.squares.push(q.sq);
+              toast("Kartu Kuadrat " + q.sq + "x" + q.sq + " terbuka!");
+              if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
+              if (state.squares.length >= 30) unlockSticker("kuad30");
+            }
+            save(); sGood(); toast("Benar! +" + rew + " Koin"); render();
+          } else {
+            game.hint = true; sSoft(); toast("Hampir tepat! Lihat petunjuk lalu coba lagi ya."); render();
+          }
+          return;
+        }
+        if (act === "next-q") {
+          if (game.idx < game.qs.length - 1) { game.idx++; game.hint = false; game.ans = false; sPop(); render(); }
+          else {
+            game.done = true;
+            state.energy = Math.max(0, state.energy - 1);
+            if (game.type === "kali") unlockSticker("kali");
+            if (game.type === "mtk2") unlockSticker("mtk2");
+            if (game.type === "bindo") unlockSticker("kata");
+            if (game.type === "sains") {
+              unlockSticker("sains");
+              state.sainsRounds++;
+              if (state.sainsRounds >= 2) unlockAcc("kacamata_cahaya", "Kacamata Cahaya Neon");
+            }
+            save(); burst(50); render();
+          }
+          return;
+        }
+        if (act === "exit-game") { game = null; sPop(); render(); return; }
+        if (act === "tap-bingo") {
+          var wk = Number(el.getAttribute("data-week"));
+          var bi = BINGO[wk].items.find(function (x) { return x.id === id; });
+          if (!bi) return;
+          var ok = state.bingo.indexOf(id) !== -1;
+          sPop();
+          document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr">' +
+            '<div style="font-size:40px">' + bi.i + '</div><h3 style="color:#0F766E;margin-top:6px">' + bi.t + '</h3>' +
+            (ok ? '<p class="sm b" style="color:#15803D;margin-top:10px">Sudah selesai!</p>' :
+              '<p class="sm mut" style="margin-top:8px">Sudah benar-benar dilakukan hari ini?</p><button type="button" class="btn btn-teal btn-full" style="margin-top:12px" data-action="claim-bingo" data-id="' + id + '" data-week="' + wk + '">Sudah! (+25 Koin)</button>') +
+            '<button type="button" class="btn btn-white btn-full sm" style="margin-top:8px" data-action="close-m">Tutup</button></div></div>';
+          return;
+        }
+        if (act === "claim-bingo") {
+          var bw = Number(el.getAttribute("data-week"));
+          if (state.bingo.indexOf(id) !== -1) return;
+          state.bingo.push(id);
+          state.coins += 25;
+          sGood(); burst(30); toast("Hebat! +25 Koin");
+          var listB = BINGO[bw].items;
+          BLINES.forEach(function (ln, li) {
+            var key = "w" + bw + "_" + li;
+            if (state.bingoLines.indexOf(key) === -1 && ln.every(function (ci) { return state.bingo.indexOf(listB[ci].id) !== -1; })) {
+              state.bingoLines.push(key);
+              state.coins += 50;
+              unlockSticker("bingo1");
+              if (bw === 2) unlockAcc("aura_juara", "Aura Juara Liburan");
+              sWin(); burst(85); toast("BINGO 4 LURUS! +50 Koin!");
+            }
+          });
+          if (state.bingo.length >= 5) unlockSticker("mandiri");
+          save(); closeModal(); render(); return;
+        }
+        if (act === "sq-info") {
+          var n = Number(id);
+          var open = state.squares.indexOf(n) !== -1;
+          document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr"><h2>' + n + " x " + n + " = " + (open ? n * n : "???") + '</h2><div style="background:#FEF3C7;border-radius:12px;padding:10px;font-size:12.5px;font-weight:700;margin-top:10px">' + squareHint(n) + '</div><button type="button" class="btn btn-teal btn-full" style="margin-top:12px" data-action="close-m">Tutup</button></div></div>';
+          return;
+        }
+        if (act === "copy-bk") {
+          try { var bo = document.getElementById("bk-out"); if (bo) { bo.select(); document.execCommand("copy"); } toast("Kode disalin!"); } catch (e) { toast("Tahan teks untuk menyalin."); }
+          return;
+        }
+        if (act === "load-bk") {
+          try {
+            var val = document.getElementById("bk-in").value.trim().replace(/^PCV4-/, "");
+            var data = JSON.parse(decodeURIComponent(escape(atob(val))));
+            if (!data || !data.user) throw new Error("Invalid");
+            state = Object.assign(makeDefaultState(), data);
+            save(); closeModal(); render(); toast("Progres berhasil dipulihkan!");
+          } catch (e) { toast("Kode cadangan tidak valid."); }
+          return;
+        }
+        if (act === "reset-data") {
+          if (!resetConfirm) { resetConfirm = true; openInfo(); return; }
+          storeDel(STORE_KEY); state = makeDefaultState(); game = null; tryItem = null; tab = "pet"; resetConfirm = false; closeModal(); render(); toast("Data direset."); return;
+        }
+        if (act === "dev") {
+          if (id === "coin") { state.coins += 100; toast("+100 Koin!"); }
+          else if (id === "xp60") { state.xp += 60; toast("+60 XP!"); }
+          else if (id === "stage") {
+            if (!state.hatched) { state.hatched = true; state.xp = Math.max(state.xp, 60); }
+            else if (state.xp < 200) state.xp = 200;
+            else if (state.xp < 400) state.xp = 400;
+            else state.xp = 700;
+            if (state.xp >= 700) unlockSticker("legend");
+            toast("Naik tahap: " + getStage().name);
+          } else if (id === "legend") { state.hatched = true; state.xp = 700; unlockSticker("legend"); burst(70); sWin(); toast("Wujud Legendaris terbuka!"); }
+          else if (id === "sleep") { state.forceSleep = !state.forceSleep; toast(state.forceSleep ? "Mode Tidur aktif." : "Pet bangun!"); }
+          else if (id === "day") { state.dayOffset++; state.lastDate = todayKey(state.dayOffset); state.energy = MAX_ENERGY; state.dailyXp = 0; state.mysteryDone = false; state.forceSleep = false; toast("Hari berganti! Energi penuh."); }
+          else if (id === "allacc") { state.ownedAcc = ACC.map(function (a) { return a.id; }); toast("Semua 50 aksesoris terbuka!"); }
+          save(); closeModal(); render(); return;
+        }
+      });
+
+      /* =============== SAFE INIT =============== */
+      function init() {
+        try {
+          state = loadState();
+          render();
+        } catch (err) {
+          var app = document.getElementById("app");
+          if (app) {
+            app.innerHTML = '<div style="padding:24px;margin:20px;background:#FEE2E2;color:#991B1B;border:2px solid #FCA5A5;border-radius:18px;font-weight:700;">Terjadi kendala saat memuat: ' + esc(err && err.message ? err.message : err) + '</div>';
+          }
+        }
+      }
+
+      if (document.readyState !== "loading") init();
+      else document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
