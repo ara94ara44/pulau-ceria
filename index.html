@@ -14,109 +14,415 @@
       --coral: #FB7185;
       --purple: #A78BFA;
       --ink: #1E293B;
-      --mut: #64748B;
+      --muted: #64748B;
       --line: #E6DFD3;
+      --card: #FFFFFF;
+      --mint-bg: #E6F8F5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; background: var(--sky); color: var(--ink); font-family: "Nunito", "Quicksand", "Trebuchet MS", system-ui, -apple-system, sans-serif; }
-    body { display: flex; justify-content: center; overflow: hidden; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, var(--sky) 0%, #FEF6E4 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+    }
+    @media (min-width: 500px) {
+      body { padding: 12px 0; }
+      #app {
+        min-height: calc(100vh - 24px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 4px solid #fff;
+      }
+    }
+    h1, h2, h3, h4, p { margin: 0; }
     button, input, textarea { font-family: inherit; }
-    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
-    #app { width: 100%; max-width: 480px; height: 100dvh; height: 100vh; background: var(--cream); display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 40px rgba(15, 118, 110, 0.14); overflow: hidden; }
-    .hdr { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 2px solid var(--line); z-index: 10; }
-    .main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 20px; display: flex; flex-direction: column; gap: 11px; }
-    .bnav { flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 7px 8px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--line); z-index: 10; }
-    .nbtn { border: none; background: transparent; border-radius: 14px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; color: var(--mut); cursor: pointer; }
-    .nbtn.active { background: #E6F8F5; color: var(--teal-dark); }
-    .card { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 13px; box-shadow: 0 3px 0 rgba(15, 23, 42, 0.04); }
-    .col { display: flex; flex-direction: column; gap: 9px; }
     .row { display: flex; align-items: center; gap: 8px; }
-    .row-b { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .g5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .ctr { text-align: center; }
-    .mut { color: var(--mut); }
     .b { font-weight: 800; }
+    .mut { color: var(--muted); }
     .sm { font-size: 13px; }
-    .xs { font-size: 11.5px; }
-    .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-    .btn { border: 2px solid transparent; border-radius: 14px; padding: 10px 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.08s ease; }
+    .xs { font-size: 11px; }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease;
+    }
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.52; cursor: not-allowed; }
     .btn-full { width: 100%; }
-    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
-    .btn-sun { background: var(--sun); color: #451A03; border-color: #D97706; }
-    .btn-white { background: #fff; color: var(--ink); border-color: var(--line); }
-    .btn-soft { background: #F8FAFC; color: var(--ink); border-color: #CBD5E1; }
-    .btn-purple { background: #8B5CF6; color: #fff; border-color: #6D28D9; }
-    .btn-sky { background: #0EA5E9; color: #fff; border-color: #0284C7; }
-    .btn-coral { background: var(--coral); color: #fff; border-color: #E11D48; }
-    .ico-btn { width: 32px; height: 32px; border-radius: 11px; border: 2px solid var(--line); background: #fff; color: var(--teal-dark); font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
-    .coin-chip { background: #FEF3C7; color: #92400E; border: 2px solid #FCD34D; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
-    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .new-dot { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: #EF4444; color: #fff; font-size: 9px; font-weight: 900; vertical-align: middle; }
-    .inp { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #fff; outline: none; }
-    .inp:focus { border-color: var(--teal); }
-    .stage { position: relative; width: 100%; min-height: 280px; border-radius: 22px; overflow: hidden; border: 2px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 10px 12px 12px; background: var(--sky); }
+    .btn-teal { background: linear-gradient(135deg, #14B8A6, #0D9488); color: #fff; }
+    .btn-sun { background: linear-gradient(135deg, #FCD34D, #F59E0B); color: #1E293B; }
+    .btn-coral { background: linear-gradient(135deg, #FB7185, #F43F5E); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #A78BFA, #7C3AED); color: #fff; }
+    .btn-sky { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #fff; }
+    .btn-soft { background: var(--mint-bg); color: var(--ink); border: 2px solid #CCFBF1; }
+    .btn-white { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+
+    /* Header & Bottom Nav */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 242, 0.96);
+      border-bottom: 2px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .coin-chip {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FCD34D;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .ico-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 20;
+      background: #fff;
+      border-top: 2px solid var(--line);
+      padding: 7px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nbtn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 7px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .nbtn.active { background: var(--mint-bg); color: var(--teal-dark); }
+
+    /* Pet Stage */
+    .stage {
+      position: relative;
+      border-radius: 26px;
+      padding: 12px;
+      border: 3px solid #fff;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.14);
+    }
     .stage-mini { min-height: 215px; }
     .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .stage-top, .stage-bot, .bubble, .pet-btn, .trybar { position: relative; z-index: 2; }
     .stage-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .bubble { background: rgba(255, 255, 255, 0.94); border: 2px solid var(--line); border-radius: 16px; padding: 6px 12px; font-size: 12px; font-weight: 800; color: var(--ink); max-width: 92%; text-align: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
-    .pet-btn { border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
+    .bubble {
+      background: rgba(255,255,255,0.94);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      max-width: 94%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .pet-btn { background: transparent; border: none; padding: 0; cursor: pointer; }
     .stage-bot { width: 100%; max-width: 300px; }
-    .xp-bar { width: 100%; height: 10px; background: rgba(255, 255, 255, 0.72); border-radius: 999px; overflow: hidden; border: 1.5px solid rgba(15, 23, 42, 0.14); }
-    .xp-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #FBBF24); border-radius: 999px; transition: width 0.25s ease; }
-    .trybar { width: 100%; background: rgba(255, 255, 255, 0.96); border: 2px solid var(--sun); border-radius: 13px; padding: 6px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 6px; }
-    .seg3, .seg4 { display: grid; gap: 5px; background: #F1F5F9; padding: 4px; border-radius: 14px; }
-    .seg3 { grid-template-columns: repeat(3, 1fr); }
-    .seg4 { grid-template-columns: repeat(4, 1fr); }
-    .sbtn { border: none; background: transparent; border-radius: 10px; padding: 7px 4px; font-size: 11px; font-weight: 800; color: var(--mut); cursor: pointer; }
-    .sbtn.active { background: #fff; color: var(--teal-dark); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06); }
-    .prow { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
-    .cpill { flex-shrink: 0; border: 2px solid var(--line); background: #fff; color: var(--mut); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .cpill.active { background: var(--teal); border-color: var(--teal-dark); color: #fff; }
-    .icard { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 9px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
-    .icard.eq { border-color: var(--teal); background: #E6F8F5; }
-    .icard.tr { border-color: var(--sun); background: #FFFBEB; }
-    .icard.lk { background: #F8FAFC; opacity: 0.84; }
-    .r-common { background: #E2E8F0; color: #334155; }
-    .r-rare { background: #DBEAFE; color: #1D4ED8; }
+    .xp-bar { height: 11px; background: rgba(255,255,255,0.75); border-radius: 999px; overflow: hidden; }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #FBBF24, #14B8A6); border-radius: 999px; transition: width 0.35s ease; }
+    .trybar {
+      width: 100%;
+      margin-top: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      border-radius: 14px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Segmented & Scrollable Pills */
+    .seg2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .seg4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .sbtn {
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      padding: 8px 4px;
+      font-weight: 800;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .sbtn.active { background: #fff; color: var(--teal-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .prow { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .prow::-webkit-scrollbar { display: none; }
+    .cpill {
+      flex-shrink: 0;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: #475569;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cpill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* Rarity Badges & Shop Items */
+    .r-common { background: #F1F5F9; color: #475569; }
+    .r-rare { background: #E0F2FE; color: #0369A1; }
     .r-epic { background: #EDE9FE; color: #6D28D9; }
     .r-legendary { background: #FEF3C7; color: #B45309; }
-    .r-limited { background: #FFE4E6; color: #BE123C; }
-    .tchip { border: 2px solid var(--line); background: #F8FAFC; color: var(--mut); border-radius: 10px; padding: 6px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .tchip.teal { background: #CCFBF1; border-color: var(--teal); color: var(--teal-dark); }
-    .tchip.purple { background: #EDE9FE; border-color: #8B5CF6; color: #6D28D9; }
-    .bcell { position: relative; min-height: 98px; border-radius: 16px; border: 2px solid var(--line); background: #fff; padding: 9px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; cursor: pointer; color: var(--ink); }
+    .r-limited { background: linear-gradient(90deg, #FB7185, #F59E0B, #8B5CF6); color: #fff; }
+    .icard {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .icard.eq { border-color: var(--teal); background: var(--mint-bg); }
+    .icard.tr { border-color: var(--coral); background: #FFE4E6; }
+    .icard.lk { opacity: 0.72; background: #F8FAFC; }
+    .new-dot {
+      display: inline-block;
+      background: #F43F5E;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+
+    /* Bingo 3x3 Harian */
+    .bcell {
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 8px 6px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.04);
+    }
     .bcell.free { background: #FEF9C3; border-color: #FACC15; border-style: dashed; }
     .bcell.done { background: #DCFCE7; border-color: #22C55E; border-style: solid; }
     .bcell.win { background: linear-gradient(135deg, #FEF08A, #BBF7D0); border-color: #EAB308; border-style: solid; }
-    .btick { position: absolute; top: 5px; right: 7px; width: 18px; height: 18px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    .qvis { background: #F8FAFC; border: 2px solid var(--line); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .picto-tbl { width: 100%; border-collapse: collapse; margin: 4px 0; }
-    .picto-tbl td { padding: 4px 6px; border-bottom: 1px dashed #CBD5E1; vertical-align: middle; }
-    .picto-lbl { font-size: 12px; font-weight: 800; color: #1E293B; width: 82px; }
-    .picto-icons { display: flex; flex-wrap: wrap; gap: 3px; font-size: 18px; align-items: center; }
-    .ico-half { position: relative; display: inline-block; width: 1em; height: 1.15em; overflow: hidden; vertical-align: middle; }
-    .ico-half-ghost { opacity: 0.2; }
-    .ico-half-in { position: absolute; left: 0; top: 0; width: 50%; overflow: hidden; white-space: nowrap; }
-    .picto-key { display: inline-block; background: #E0F2FE; color: #0C4A6E; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; }
-    .sil { filter: brightness(0); opacity: 0.28; }
-    .mbg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .mbox { width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 22px; padding: 16px; border: 2px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
-    #toasts { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); z-index: 80; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; width: calc(100% - 28px); max-width: 430px; }
-    .toast { background: #0F172A; color: #fff; padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24); animation: pop 0.2s ease; text-align: center; }
+    .btick { position: absolute; top: 5px; right: 7px; font-size: 13px; font-weight: 900; color: #15803D; }
+
+    /* Quiz Visuals */
+    .qvis {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .picto-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .picto-tbl td { padding: 6px 5px; border-bottom: 1px dashed #CBD5E1; vertical-align: middle; }
+    .picto-tbl tr:last-child td { border-bottom: none; }
+    .picto-lbl { font-weight: 800; color: #1E293B; width: 32%; white-space: nowrap; }
+    .picto-icons { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; font-size: 18px; line-height: 1; }
+    .picto-key {
+      margin-top: 6px;
+      background: #FEF3C7;
+      color: #78350F;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ico-half { display: inline-block; position: relative; width: 20px; height: 20px; vertical-align: middle; }
+    .ico-half-ghost { position: absolute; left: 0; top: 0; width: 20px; text-align: center; font-size: 18px; line-height: 20px; opacity: 0.16; }
+    .ico-half-in { position: absolute; left: 0; top: 0; width: 20px; text-align: center; font-size: 18px; line-height: 20px; clip-path: inset(0 50% 0 0); }
+
+    /* Topic Pills inside Main */
+    .tchip {
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tchip.teal { background: #E6F8F5; border-color: #14B8A6; color: #0F766E; }
+    .tchip.purple { background: #EDE9FE; border-color: #A78BFA; color: #5B21B6; }
+
+    /* Inputs, Modals, Toast, Confetti */
+    .inp {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: var(--cream);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .inp:focus { border-color: var(--teal); background: #fff; }
+    .mbg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .mbox {
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    #toasts {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 92%;
+      max-width: 420px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .sil svg { filter: brightness(0) opacity(0.8); }
+
+    /* Animations */
+    @keyframes flt { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes wob { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+    @keyframes spn { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes zzz { 0%{opacity:0;transform:translate(0,4px)} 45%{opacity:1} 100%{opacity:0;transform:translate(14px,-24px)} }
+    @keyframes pls { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
     .a-flt { animation: flt 3s ease-in-out infinite; }
-    .a-wob { animation: wob 1.1s ease-in-out infinite; }
-    .a-pls { animation: pls 1.4s ease-in-out infinite; }
-    @keyframes flt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes wob { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
-    @keyframes pls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    @keyframes spn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes zzz { 0% { opacity: 0; transform: translate(0, 4px); } 45% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -24px); } }
-    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .a-wob { animation: wob 1s ease-in-out infinite; transform-origin: center bottom; }
+    .a-pls { animation: pls 1.3s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -250,6 +556,7 @@
         { id: 4, name: "Legendaris", min: 700, max: 700, clue: "Wujud paling keren dengan sayap, mahkota & aura!" }
       ];
 
+      /* ID lama tetap dipertahankan + tambahan camilan baru */
       var CARE_ITEMS = [
         { id: "apel", name: "Apel Segar", icon: "🍎", cost: 15, xp: 25, msg: "Kriuk! Segar banget!" },
         { id: "susu", name: "Susu Hangat", icon: "🥛", cost: 15, xp: 25, msg: "Mmm... hangat & nyaman!" },
@@ -269,6 +576,7 @@
         limited: { label: "Limited", cls: "r-limited" }
       };
 
+      /* 7 Slot Mix-and-Match (tambah slot baru: kostum) */
       var SLOTS = [
         { id: "kostum", label: "Kostum" },
         { id: "kepala", label: "Kepala" },
@@ -279,8 +587,9 @@
         { id: "aura", label: "Aura" }
       ];
 
+      /* 95 Aksesoris & Kostum (50 ID lama utuh + 45 item baru!) */
       var ACC = [
-        /* KOSTUM (12) */
+        /* ===== KOSTUM BARU (12) ===== */
         { id: "hoodie_dino", n: "Hoodie Dino Hijau", s: "kostum", r: "epic", p: 85, c1: "#10B981", c2: "#FEF08A", t: "c_dino", nw: true },
         { id: "baju_astronot", n: "Baju Astronot", s: "kostum", r: "epic", p: 95, c1: "#F8FAFC", c2: "#38BDF8", t: "c_astro", nw: true },
         { id: "bajak_laut", n: "Seragam Bajak Laut", s: "kostum", r: "rare", p: 55, c1: "#1E293B", c2: "#EF4444", t: "c_pirate", nw: true },
@@ -293,7 +602,8 @@
         { id: "batik_ceria", n: "Kemeja Batik Nusantara", s: "kostum", r: "legendary", p: 125, c1: "#B45309", c2: "#FDE047", t: "c_batik", nw: true },
         { id: "sweater_libur", n: "Sweater Hangat Liburan", s: "kostum", r: "common", p: 35, c1: "#FB7185", c2: "#FEF3C7", t: "c_sweater", nw: true },
         { id: "kostum_kelinci", n: "Piyama Kelinci Pink", s: "kostum", r: "rare", p: 50, c1: "#F9A8D4", c2: "#FFFFFF", t: "c_bunny", nw: true },
-        /* KEPALA (21) */
+
+        /* ===== KEPALA (13 lama + 8 baru) ===== */
         { id: "tudung_tanduk", n: "Tudung Misteri Tanduk", s: "kepala", r: "limited", p: 170, c1: "#312E81", c2: "#818CF8", t: "hood" },
         { id: "helm_es", n: "Helm Bersayap Es", s: "kepala", r: "legendary", p: 150, c1: "#38BDF8", c2: "#E0F2FE", t: "valk" },
         { id: "bucket_kodok", n: "Bucket Hat Kodok", s: "kepala", r: "common", p: 30, c1: "#4ADE80", c2: "#16A34A", t: "frog" },
@@ -307,6 +617,7 @@
         { id: "mahkota_api", n: "Mahkota Api", s: "kepala", r: "epic", p: 95, c1: "#F97316", c2: "#FDE047", t: "crown" },
         { id: "mahkota_berlian", n: "Mahkota Berlian", s: "kepala", r: "legendary", p: 155, c1: "#FBBF24", c2: "#67E8F9", t: "crown" },
         { id: "baret_mtk", n: "Baret Matematika Emas", s: "kepala", r: "limited", p: 0, secret: "Buka 15/30 Kartu Kuadrat", c1: "#F59E0B", c2: "#FEF08A", t: "beret" },
+        /* Baru: Kepala */
         { id: "mahkota_bintang", n: "Mahkota Bintang Emas", s: "kepala", r: "legendary", p: 160, c1: "#FACC15", c2: "#FFFBEB", t: "star_crown", nw: true },
         { id: "topi_jerami", n: "Topi Jerami Pantai", s: "kepala", r: "common", p: 30, c1: "#FDE68A", c2: "#FB7185", t: "straw", nw: true },
         { id: "topi_wisuda", n: "Topi Wisuda Mini", s: "kepala", r: "rare", p: 45, c1: "#1E293B", c2: "#FACC15", t: "grad", nw: true },
@@ -315,7 +626,8 @@
         { id: "bando_kelinci", n: "Bando Telinga Kelinci", s: "kepala", r: "common", p: 25, c1: "#FFFFFF", c2: "#FDA4AF", t: "bunny_ear", nw: true },
         { id: "topi_pesta2027", n: "Topi Pesta 2027", s: "kepala", r: "limited", p: 120, c1: "#8B5CF6", c2: "#FDE047", t: "party", nw: true },
         { id: "headphone_musik", n: "Headphone Musik Neon", s: "kepala", r: "epic", p: 75, c1: "#0F172A", c2: "#22D3EE", t: "headphone", nw: true },
-        /* WAJAH (13) */
+
+        /* ===== WAJAH (8 lama + 5 baru) ===== */
         { id: "visor_neon", n: "Kacamata Visor Neon", s: "wajah", r: "limited", p: 160, c1: "#22D3EE", c2: "#A855F7", t: "visor" },
         { id: "kacamata_pixel", n: "Kacamata Hitam Pixel", s: "wajah", r: "rare", p: 45, c1: "#0F172A", c2: "#94A3B8", t: "pixel" },
         { id: "kacamata_clout", n: "Kacamata Clout Putih", s: "wajah", r: "rare", p: 40, c1: "#FFFFFF", c2: "#1E293B", t: "clout" },
@@ -324,12 +636,14 @@
         { id: "topeng_rubah", n: "Topeng Rubah Mini", s: "wajah", r: "legendary", p: 135, c1: "#FB923C", c2: "#FFF7ED", t: "fox" },
         { id: "plester_lucu", n: "Plester Pipi Lucu", s: "wajah", r: "common", p: 20, c1: "#FDBA74", c2: "#FED7AA", t: "band" },
         { id: "kacamata_cahaya", n: "Kacamata Cahaya Neon", s: "wajah", r: "limited", p: 0, secret: "Selesaikan 2 ronde Lab Sains", c1: "#38BDF8", c2: "#FDE047", t: "visor" },
+        /* Baru: Wajah */
         { id: "kacamata_pantai", n: "Kacamata Pantai", s: "wajah", r: "common", p: 25, c1: "#FB7185", c2: "#0F172A", t: "shades", nw: true },
         { id: "kacamata_hati", n: "Kacamata Hati Pink", s: "wajah", r: "rare", p: 40, c1: "#EC4899", c2: "#FBCFE8", t: "heart_g", nw: true },
         { id: "kacamata_bulat", n: "Kacamata Bulat Pintar", s: "wajah", r: "common", p: 25, c1: "#475569", c2: "#E0F2FE", t: "round_g", nw: true },
         { id: "kacamata_2027", n: "Kacamata 2027", s: "wajah", r: "limited", p: 110, c1: "#FACC15", c2: "#1E293B", t: "g2027", nw: true },
         { id: "masker_ninja", n: "Masker Ninja", s: "wajah", r: "rare", p: 45, c1: "#1E293B", c2: "#EF4444", t: "ninja_m", nw: true },
-        /* PUNGGUNG (14) */
+
+        /* ===== PUNGGUNG (8 lama + 6 baru) ===== */
         { id: "sayap_malaikat", n: "Sayap Malaikat Putih", s: "punggung", r: "legendary", p: 145, c1: "#FFFFFF", c2: "#CBD5E1", t: "wing" },
         { id: "sayap_kristal", n: "Sayap Naga Kristal", s: "punggung", r: "limited", p: 180, c1: "#67E8F9", c2: "#0284C7", t: "dwing" },
         { id: "sayap_kelelawar", n: "Sayap Kelelawar Neon", s: "punggung", r: "epic", p: 95, c1: "#4C1D95", c2: "#A78BFA", t: "bwing" },
@@ -338,24 +652,28 @@
         { id: "pedang_silang", n: "Pedang Silang Punggung", s: "punggung", r: "legendary", p: 150, c1: "#E2E8F0", c2: "#64748B", t: "xsword" },
         { id: "jubah_merah", n: "Jubah Pahlawan Merah", s: "punggung", r: "rare", p: 55, c1: "#EF4444", c2: "#FACC15", t: "cape" },
         { id: "jubah_galaksi", n: "Jubah Galaksi", s: "punggung", r: "epic", p: 105, c1: "#312E81", c2: "#C084FC", t: "cape" },
+        /* Baru: Punggung */
         { id: "sayap_peri", n: "Sayap Peri Pelangi", s: "punggung", r: "epic", p: 95, c1: "#F9A8D4", c2: "#BAE6FD", t: "fairy_w", nw: true },
         { id: "sayap_kupu", n: "Sayap Kupu-kupu", s: "punggung", r: "rare", p: 50, c1: "#FBBF24", c2: "#FB7185", t: "bfly_w", nw: true },
         { id: "sayap_naga_api", n: "Sayap Naga Api", s: "punggung", r: "legendary", p: 155, c1: "#EF4444", c2: "#FDE047", t: "dwing", nw: true },
         { id: "ban_flamingo", n: "Pelampung Flamingo", s: "punggung", r: "rare", p: 50, c1: "#FB7185", c2: "#FCE7F3", t: "flam_ring", nw: true },
         { id: "ban_bebek", n: "Pelampung Bebek", s: "punggung", r: "common", p: 30, c1: "#FACC15", c2: "#F97316", t: "duck_ring", nw: true },
         { id: "ransel_petualang", n: "Ransel Petualang", s: "punggung", r: "rare", p: 45, c1: "#D97706", c2: "#FEF3C7", t: "bag", nw: true },
-        /* TEMAN PET (10) */
+
+        /* ===== TEMAN PET (6 lama + 4 baru) ===== */
         { id: "bebek_kuning", n: "Bebek Kuning", s: "teman", r: "common", p: 30, c1: "#FACC15", c2: "#F97316", t: "duck" },
         { id: "slime_hijau", n: "Slime Hijau Kenyal", s: "teman", r: "rare", p: 45, c1: "#4ADE80", c2: "#BBF7D0", t: "slime" },
         { id: "burung_api", n: "Burung Api Mini", s: "teman", r: "epic", p: 85, c1: "#F97316", c2: "#FDE047", t: "bird" },
         { id: "kupu_cahaya", n: "Kupu-kupu Cahaya", s: "teman", r: "common", p: 30, c1: "#F472B6", c2: "#FDE047", t: "bfly" },
         { id: "bintang_melayang", n: "Bintang Kecil Melayang", s: "teman", r: "rare", p: 50, c1: "#FDE047", c2: "#F59E0B", t: "pstar" },
         { id: "robot_mini", n: "Robot Mini", s: "teman", r: "legendary", p: 140, c1: "#94A3B8", c2: "#38BDF8", t: "bot" },
+        /* Baru: Teman */
         { id: "axolotl_pink", n: "Axolotl Pink", s: "teman", r: "epic", p: 90, c1: "#F9A8D4", c2: "#EC4899", t: "axolotl", nw: true },
         { id: "ubur_cahaya", n: "Ubur-ubur Cahaya", s: "teman", r: "rare", p: 55, c1: "#A78BFA", c2: "#E0E7FF", t: "jelly", nw: true },
         { id: "lentera_terbang", n: "Lentera Terbang", s: "teman", r: "common", p: 35, c1: "#FB923C", c2: "#FEF08A", t: "lantern_p", nw: true },
         { id: "awanceria", n: "Awan Ceria Mini", s: "teman", r: "common", p: 30, c1: "#FFFFFF", c2: "#BAE6FD", t: "cloud_p", nw: true },
-        /* SAMPING / PEGANGAN (13) */
+
+        /* ===== SAMPING / PEGANGAN (7 lama + 6 baru) ===== */
         { id: "pedang_pelangi", n: "Pedang Pelangi Mini", s: "samping", r: "limited", p: 165, c1: "#FB7185", c2: "#38BDF8", t: "sword" },
         { id: "tongkat_bintang", n: "Tongkat Bintang", s: "samping", r: "epic", p: 85, c1: "#F472B6", c2: "#FDE047", t: "wand" },
         { id: "boba_jumbo", n: "Boba Jumbo", s: "samping", r: "common", p: 25, c1: "#FDE68A", c2: "#78350F", t: "boba" },
@@ -363,13 +681,15 @@
         { id: "kamera_mini", n: "Kamera Polaroid", s: "samping", r: "rare", p: 45, c1: "#F8FAFC", c2: "#FB7185", t: "cam" },
         { id: "bola_basket", n: "Bola Basket", s: "samping", r: "common", p: 25, c1: "#EA580C", c2: "#431407", t: "ball" },
         { id: "buku_sihir", n: "Buku Sihir", s: "samping", r: "epic", p: 80, c1: "#6D28D9", c2: "#FDE047", t: "book" },
+        /* Baru: Samping */
         { id: "es_kelapa", n: "Es Kelapa Segar", s: "samping", r: "common", p: 25, c1: "#16A34A", c2: "#FDE68A", t: "coconut", nw: true },
         { id: "es_krim_pelangi", n: "Es Krim Pelangi", s: "samping", r: "common", p: 25, c1: "#F472B6", c2: "#FDE047", t: "icecream", nw: true },
         { id: "ukulele", n: "Gitar Ukulele", s: "samping", r: "rare", p: 50, c1: "#F59E0B", c2: "#78350F", t: "guitar", nw: true },
         { id: "kembang_api", n: "Kembang Api 2027", s: "samping", r: "limited", p: 95, c1: "#EF4444", c2: "#FDE047", t: "sparkler", nw: true },
         { id: "piala_juara", n: "Piala Juara Kelas", s: "samping", r: "legendary", p: 145, c1: "#FACC15", c2: "#B45309", t: "trophy", nw: true },
         { id: "smoothie_mangga", n: "Smoothie Mangga", s: "samping", r: "common", p: 25, c1: "#FBBF24", c2: "#FFFFFF", t: "boba", nw: true },
-        /* AURA & EFEK (12) */
+
+        /* ===== AURA & EFEK (8 lama + 4 baru) ===== */
         { id: "kilau_sparkles", n: "Kilau Sparkles", s: "aura", r: "common", p: 25, c1: "#FDE047", c2: "#FFFFFF", t: "spark" },
         { id: "aura_apibiru", n: "Aura Api Biru", s: "aura", r: "limited", p: 165, c1: "#38BDF8", c2: "#1D4ED8", t: "flame" },
         { id: "petir_ungu", n: "Petir Ungu", s: "aura", r: "epic", p: 85, c1: "#A78BFA", c2: "#FDE047", t: "bolt" },
@@ -378,6 +698,7 @@
         { id: "gelembung_pelangi", n: "Gelembung Pelangi", s: "aura", r: "rare", p: 45, c1: "#BAE6FD", c2: "#FBCFE8", t: "bubble" },
         { id: "not_musik", n: "Not Musik", s: "aura", r: "common", p: 30, c1: "#A855F7", c2: "#EC4899", t: "note" },
         { id: "aura_juara", n: "Aura Juara Liburan", s: "aura", r: "limited", p: 0, secret: "Penuh Bingo Harian / Streak 3", c1: "#FACC15", c2: "#14B8A6", t: "ring" },
+        /* Baru: Aura */
         { id: "salju_libur", n: "Kepingan Salju", s: "aura", r: "rare", p: 50, c1: "#E0F2FE", c2: "#38BDF8", t: "snow", nw: true },
         { id: "lampion_langit", n: "Lampion Langit", s: "aura", r: "epic", p: 85, c1: "#FB923C", c2: "#FDE047", t: "lanterns", nw: true },
         { id: "bintang_jatuh", n: "Hujan Bintang", s: "aura", r: "legendary", p: 135, c1: "#FDE047", c2: "#FFFFFF", t: "shooting", nw: true },
@@ -438,6 +759,7 @@
         var midRad = (deg / 2) * Math.PI / 180;
         var lx = cx + (ar + 16) * Math.cos(-midRad);
         var ly = cy + (ar + 16) * Math.sin(-midRad);
+
         var prot = "";
         if (showProtractor) {
           prot += '<path d="M' + (cx - 90) + ' ' + cy + ' A90 90 0 0 1 ' + (cx + 90) + ' ' + cy + ' Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" opacity="0.65"/>';
@@ -454,11 +776,23 @@
             }
           }
         }
-        var mark = (deg === 90 && !showProtractor)
-          ? '<polyline points="' + (cx + 18) + ',' + cy + ' ' + (cx + 18) + ',' + (cy - 18) + ' ' + cx + ',' + (cy - 18) + '" fill="#FDE68A" fill-opacity="0.7" stroke="#D97706" stroke-width="2.5"/>'
-          : '<path d="M' + cx + ' ' + cy + ' L' + ax1 + ' ' + ay1 + ' A' + ar + ' ' + ar + ' 0 ' + large + ' 0 ' + ax2.toFixed(1) + ' ' + ay2.toFixed(1) + ' Z" fill="#FDE047" opacity="0.5"/><path d="M' + ax1 + ' ' + ay1 + ' A' + ar + ' ' + ar + ' 0 ' + large + ' 0 ' + ax2.toFixed(1) + ' ' + ay2.toFixed(1) + '" fill="none" stroke="#D97706" stroke-width="2.5"/>';
+
+        var mark = "";
+        if (deg === 90 && !showProtractor) {
+          mark = '<polyline points="' + (cx + 18) + ',' + cy + ' ' + (cx + 18) + ',' + (cy - 18) + ' ' + cx + ',' + (cy - 18) + '" fill="#FDE68A" fill-opacity="0.7" stroke="#D97706" stroke-width="2.5"/>';
+        } else {
+          mark = '<path d="M' + cx + ' ' + cy + ' L' + ax1 + ' ' + ay1 + ' A' + ar + ' ' + ar + ' 0 ' + large + ' 0 ' + ax2.toFixed(1) + ' ' + ay2.toFixed(1) + ' Z" fill="#FDE047" opacity="0.5"/>' +
+                 '<path d="M' + ax1 + ' ' + ay1 + ' A' + ar + ' ' + ar + ' 0 ' + large + ' 0 ' + ax2.toFixed(1) + ' ' + ay2.toFixed(1) + '" fill="none" stroke="#D97706" stroke-width="2.5"/>';
+        }
+
         var txt = label ? '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#B45309">' + esc(label) + '</text>' : "";
-        return '<div class="qvis"><svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="max-width:100%">' + prot + mark + '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/><line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#0F172A"/>' + txt + '</svg></div>';
+
+        return '<div class="qvis"><svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="max-width:100%">' +
+          prot + mark +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#0F172A"/>' +
+          txt + '</svg></div>';
       }
 
       function clockSVG(hr, min) {
@@ -468,46 +802,81 @@
         var cw = (mDeg - hDeg + 360) % 360;
         var sDeg = cw <= 180 ? hDeg : mDeg;
         var eDeg = cw <= 180 ? mDeg : hDeg;
-        var sRad = sDeg * Math.PI / 180, eRad = eDeg * Math.PI / 180, wr = 28;
+        var sRad = sDeg * Math.PI / 180;
+        var eRad = eDeg * Math.PI / 180;
+        var wr = 28;
         var wx1 = cx + wr * Math.sin(sRad), wy1 = cy - wr * Math.cos(sRad);
         var wx2 = cx + wr * Math.sin(eRad), wy2 = cy - wr * Math.cos(eRad);
-        var wedge = (sDeg === eDeg) ? "" : '<path d="M' + cx + ' ' + cy + ' L' + wx1.toFixed(1) + ' ' + wy1.toFixed(1) + ' A' + wr + ' ' + wr + ' 0 0 1 ' + wx2.toFixed(1) + ' ' + wy2.toFixed(1) + ' Z" fill="#FDE047" opacity="0.65" stroke="#D97706" stroke-width="1.5"/>';
+        var wedge = (sDeg === eDeg) ? "" :
+          '<path d="M' + cx + ' ' + cy + ' L' + wx1.toFixed(1) + ' ' + wy1.toFixed(1) + ' A' + wr + ' ' + wr + ' 0 0 1 ' + wx2.toFixed(1) + ' ' + wy2.toFixed(1) + ' Z" fill="#FDE047" opacity="0.65" stroke="#D97706" stroke-width="1.5"/>';
+
         var ticks = "", nums = "";
         for (var i = 1; i <= 12; i++) {
           var rad = (i * 30 - 90) * Math.PI / 180;
-          ticks += '<line x1="' + (cx + 67 * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + 67 * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + 72 * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + 72 * Math.sin(rad)).toFixed(1) + '" stroke="#64748B" stroke-width="2.2"/>';
-          nums += '<text x="' + (cx + 56 * Math.cos(rad)).toFixed(1) + '" y="' + (cy + 56 * Math.sin(rad) + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1E293B">' + i + '</text>';
+          var tx1 = cx + 67 * Math.cos(rad), ty1 = cy + 67 * Math.sin(rad);
+          var tx2 = cx + 72 * Math.cos(rad), ty2 = cy + 72 * Math.sin(rad);
+          ticks += '<line x1="' + tx1.toFixed(1) + '" y1="' + ty1.toFixed(1) + '" x2="' + tx2.toFixed(1) + '" y2="' + ty2.toFixed(1) + '" stroke="#64748B" stroke-width="2.2"/>';
+          var nx = cx + 56 * Math.cos(rad), ny = cy + 56 * Math.sin(rad);
+          nums += '<text x="' + nx.toFixed(1) + '" y="' + (ny + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1E293B">' + i + '</text>';
         }
         var hrRad = hDeg * Math.PI / 180, mnRad = mDeg * Math.PI / 180;
+        var hx = cx + 35 * Math.sin(hrRad), hy = cy - 35 * Math.cos(hrRad);
+        var mx = cx + 49 * Math.sin(mnRad), my = cy - 49 * Math.cos(mnRad);
         var hh = String(hr).padStart(2, "0") + "." + String(min).padStart(2, "0");
-        return '<div class="qvis"><svg width="172" height="172" viewBox="0 0 172 172"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#FFFFFF" stroke="#0F766E" stroke-width="5"/>' + wedge + ticks + nums + '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + 49 * Math.sin(mnRad)).toFixed(1) + '" y2="' + (cy - 49 * Math.cos(mnRad)).toFixed(1) + '" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/><line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + 35 * Math.sin(hrRad)).toFixed(1) + '" y2="' + (cy - 35 * Math.cos(hrRad)).toFixed(1) + '" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#0F172A"/></svg><span class="xs b" style="color:#0F766E">Pukul ' + hh + '</span></div>';
+
+        return '<div class="qvis"><svg width="172" height="172" viewBox="0 0 172 172">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#FFFFFF" stroke="#0F766E" stroke-width="5"/>' +
+          wedge + ticks + nums +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#0F172A"/>' +
+          '</svg><span class="xs b" style="color:#0F766E">Pukul ' + hh + '</span></div>';
       }
 
       function pictoSVG(title, emoji, legend, rows) {
         var trs = rows.map(function (rw) {
           var icons = "";
           for (var i = 0; i < rw.full; i++) icons += '<span>' + emoji + '</span>';
-          if (rw.half) icons += '<span class="ico-half"><span class="ico-half-ghost">' + emoji + '</span><span class="ico-half-in">' + emoji + '</span></span>';
+          if (rw.half) {
+            icons += '<span class="ico-half"><span class="ico-half-ghost">' + emoji + '</span><span class="ico-half-in">' + emoji + '</span></span>';
+          }
           return '<tr><td class="picto-lbl">' + esc(rw.lbl) + '</td><td><div class="picto-icons">' + icons + '</div></td></tr>';
         }).join("");
-        return '<div class="qvis" style="align-items:stretch"><div class="ctr xs b" style="color:#0F766E;margin-bottom:2px">' + esc(title) + '</div><table class="picto-tbl">' + trs + '</table><div class="ctr"><span class="picto-key">' + esc(legend) + '</span></div></div>';
+        return '<div class="qvis" style="align-items:stretch">' +
+          '<div class="ctr xs b" style="color:#0F766E;margin-bottom:2px">' + esc(title) + '</div>' +
+          '<table class="picto-tbl">' + trs + '</table>' +
+          '<div class="ctr"><span class="picto-key">' + esc(legend) + '</span></div>' +
+          '</div>';
       }
 
       function barSVG(title, yMax, step, bars) {
-        var x0 = 36, y0 = 16, plotW = 242, plotH = 104, grids = "";
+        var x0 = 36, y0 = 16, plotW = 242, plotH = 104;
+        var grids = "";
         for (var v = 0; v <= yMax; v += step) {
           var y = y0 + plotH - (v / yMax) * plotH;
-          grids += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + (x0 + plotW) + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? "#475569" : "#CBD5E1") + '" stroke-width="' + (v === 0 ? 2 : 1) + '" stroke-dasharray="' + (v === 0 ? "" : "3 3") + '"/><text x="' + (x0 - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">' + v + '</text>';
+          grids += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + (x0 + plotW) + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? "#475569" : "#CBD5E1") + '" stroke-width="' + (v === 0 ? 2 : 1) + '" stroke-dasharray="' + (v === 0 ? "" : "3 3") + '"/>';
+          grids += '<text x="' + (x0 - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">' + v + '</text>';
         }
-        var slotW = plotW / bars.length, barW = Math.min(34, slotW * 0.56);
+        var slotW = plotW / bars.length;
+        var barW = Math.min(34, slotW * 0.56);
         var rects = bars.map(function (b, idx) {
-          var bh = (b.val / yMax) * plotH, bx = x0 + idx * slotW + (slotW - barW) / 2, by = y0 + plotH - bh;
-          return '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="5" fill="' + b.col + '"/><text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (y0 + plotH + 14) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">' + esc(b.lbl) + '</text>';
+          var bh = (b.val / yMax) * plotH;
+          var bx = x0 + idx * slotW + (slotW - barW) / 2;
+          var by = y0 + plotH - bh;
+          return '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="5" fill="' + b.col + '"/>' +
+                 '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (y0 + plotH + 14) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">' + esc(b.lbl) + '</text>';
         }).join("");
-        return '<div class="qvis"><div class="xs b" style="color:#0F766E">' + esc(title) + '</div><svg width="290" height="142" viewBox="0 0 290 142" style="max-width:100%">' + grids + '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 + plotH) + '" stroke="#475569" stroke-width="2"/>' + rects + '</svg></div>';
+        return '<div class="qvis">' +
+          '<div class="xs b" style="color:#0F766E">' + esc(title) + '</div>' +
+          '<svg width="290" height="142" viewBox="0 0 290 142" style="max-width:100%">' +
+          grids +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 + plotH) + '" stroke="#475569" stroke-width="2"/>' +
+          rects + '</svg></div>';
       }
 
       /* =============== BANK SOAL =============== */
+
+      /* Lab Sains Mini (24 soal: Cahaya, Cermin, Mata, Bunyi, Telinga, Ekosistem) */
       var SAINS_BANK = [
         { q: "Pensil di dalam gelas berisi air terlihat patah atau bengkok. Ini membuktikan cahaya mengalami...", o: ["Pembiasan", "Pemantulan", "Penguapan", "Penyerapan"], a: 0, h: "Cahaya berbelok saat berpindah dari udara ke air.", f: "Coba celupkan sendok ke gelas bening berisi air di rumah!" },
         { q: "Sinar senter yang melewati lubang sejajar membuktikan bahwa cahaya...", o: ["Merambat lurus", "Berbelok sendiri", "Diam di tempat", "Membeku"], a: 0, h: "Perhatikan arah sorot lampu senter di ruangan gelap.", f: "Cahaya matahari yang masuk lewat celah jendela juga tampak lurus." },
@@ -525,6 +894,7 @@
         { q: "Bagian telinga yang bergetar pertama kali saat gelombang bunyi masuk adalah...", o: ["Gendang telinga", "Koklea", "Daun telinga", "Saluran luar"], a: 0, h: "Berbentuk selaput tipis setelah lubang telinga.", f: "Jaga telinga dengan menghindari suara terlalu keras terlalu lama." },
         { q: "Pada rantai makanan Padi -> Belalang -> Katak -> Ular, yang berperan sebagai produsen adalah...", o: ["Padi", "Belalang", "Katak", "Ular"], a: 0, h: "Tumbuhan hijau yang membuat makanannya sendiri.", f: "Semua rantai makanan di darat selalu dimulai dari produsen." },
         { q: "Jika populasi katak di sawah berkurang drastis, apa yang mungkin terjadi pada belalang?", o: ["Belalang bertambah banyak", "Belalang langsung habis", "Padi tumbuh subur", "Ular bertambah banyak"], a: 0, h: "Pemangsa utama belalang menjadi sedikit.", f: "Keseimbangan ekosistem sangat penting agar tidak ada hama berlebih." },
+        /* Tambahan 8 soal Sains baru */
         { q: "Bagian dalam sendok besi yang melengkung ke dalam bekerja seperti cermin...", o: ["Cekung", "Cembung", "Datar", "Bening"], a: 0, h: "Lampu senter dan lampu depan mobil juga pakai cermin ini.", f: "Saat melihat wajah agak jauh dari bagian dalam sendok, bayanganmu terlihat terbalik!" },
         { q: "Bayangan tubuh kita akan terlihat paling gelap di belakang benda yang bersifat...", o: ["Gelap / tidak tembus cahaya", "Bening", "Transparan", "Berkilau"], a: 0, h: "Cahaya tidak bisa melewati benda itu.", f: "Karton, kayu, dan batu membentuk bayangan yang jelas." },
         { q: "Bagian mata berwarna cokelat/hitam yang mengatur besar kecilnya pupil adalah...", o: ["Iris", "Retina", "Sklera", "Alis"], a: 0, h: "Bagian mata yang memberi warna unik pada setiap orang.", f: "Iris bekerja seperti tirai otomatis untuk menjaga kenyamanan mata." },
@@ -535,7 +905,10 @@
         { q: "Bila ular di sawah diburu hingga hampir punah, hewan apa yang kemungkinan melonjak?", o: ["Tikus sawah", "Elang", "Rumput laut", "Padi"], a: 0, h: "Siapa mangsa utama ular di sawah?", f: "Menjaga predator alami membantu petani melindungi hasil panen." }
       ];
 
+      /* Matematika Kelas 5 Semester 2 (38 soal — TANPA VOLUME!)
+         Topik: Sudut (jenis & besar), Besar Sudut pada Jam, Pengolahan Data (Piktogram & Diagram Batang) */
       var MTK2_BANK = [
+        /* --- Jenis Sudut (8 soal) --- */
         { cat: "sudut", q: "Sudut yang besarnya kurang dari 90 derajat disebut sudut...", svg: angleSVG(45, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Ujungnya runcing seperti potongan pizza kecil." },
         { cat: "sudut", q: "Perhatikan gambar! Sudut yang tepat 90 derajat disebut sudut...", svg: angleSVG(90, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 1, h: "Bentuknya tegak lurus seperti pojok buku tulis." },
         { cat: "sudut", q: "Sudut 135 derajat pada gambar termasuk jenis sudut...", svg: angleSVG(135, "135°"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 2, h: "Besarnya di antara 90 derajat dan 180 derajat." },
@@ -544,6 +917,8 @@
         { cat: "sudut", q: "Sudut sebesar 89 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Hati-hati! Apakah 89 masih kurang dari 90?" },
         { cat: "sudut", q: "Sudut sebesar 91 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 2, h: "Sudah melewati 90 derajat meskipun hanya 1 derajat." },
         { cat: "sudut", q: "Sudut yang terbentuk pada pojok pintu atau buku tulis adalah sudut...", o: ["Lancip (45°)", "Siku-siku (90°)", "Tumpul (120°)", "Lurus (180°)"], a: 1, h: "Kedua sisinya bertemu tegak lurus." },
+
+        /* --- Besar Sudut & Busur (8 soal) --- */
         { cat: "sudut", q: "Besar sudut seperempat (1/4) putaran penuh adalah...", o: ["45 derajat", "90 derajat", "180 derajat", "360 derajat"], a: 1, h: "1 putaran penuh = 360°. Bagi 360 dengan 4." },
         { cat: "sudut", q: "Besar sudut setengah (1/2) putaran penuh adalah...", o: ["90 derajat", "120 derajat", "180 derajat", "270 derajat"], a: 2, h: "Hitung 360° dibagi 2." },
         { cat: "sudut", q: "Besar sudut satu putaran penuh adalah...", o: ["90 derajat", "180 derajat", "270 derajat", "360 derajat"], a: 3, h: "Seperti satu putaran jarum jam dari 12 kembali ke 12." },
@@ -552,6 +927,8 @@
         { cat: "sudut", q: "Berapa besar sudut pelurus dari sudut 120° agar menjadi garis lurus?", o: ["40°", "60°", "80°", "150°"], a: 1, h: "Hitung 180° - 120°." },
         { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(70, "?°", true), o: ["60°", "70°", "80°", "110°"], a: 1, h: "Mulai dari angka 0 di kanan, lalu ikuti garis merah." },
         { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(130, "?°", true), o: ["50°", "120°", "130°", "150°"], a: 2, h: "Mulai dari 0 di kanan lalu melewati angka 90 dan 120." },
+
+        /* --- Besar Sudut pada Jam (10 soal) --- */
         { cat: "jam", q: "Berapa besar sudut terkecil antara jarum pendek dan panjang pada pukul 03.00?", svg: clockSVG(3, 0), o: ["60°", "90°", "120°", "150°"], a: 1, h: "1 jarak angka = 30°. Dari 12 ke 3 ada 3 langkah (3 × 30°)." },
         { cat: "jam", q: "Berapa besar sudut terkecil yang terbentuk pada pukul 02.00?", svg: clockSVG(2, 0), o: ["30°", "60°", "90°", "120°"], a: 1, h: "Jarak 12 ke 2 adalah 2 angka. Kalikan 2 × 30°." },
         { cat: "jam", q: "Pada pukul 04.00, sudut yang terbentuk jarum jam adalah...", svg: clockSVG(4, 0), o: ["90° (siku-siku)", "120° (tumpul)", "150° (tumpul)", "60° (lancip)"], a: 1, h: "4 langkah × 30° = 120°. Lebih dari 90° berarti tumpul." },
@@ -562,12 +939,16 @@
         { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 03.30?", svg: clockSVG(3, 30), o: ["60°", "75°", "90°", "105°"], a: 1, h: "Jarum pendek di tengah 3 dan 4 (15° dari 4). Tambah 4->5 (30°) + 5->6 (30°)." },
         { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 09.30?", svg: clockSVG(9, 30), o: ["90°", "105°", "120°", "135°"], a: 1, h: "Dari 6 ke 9 = 90°, ditambah setengah angka (15°) karena menit di 30." },
         { cat: "jam", q: "Berapa derajat pergeseran jarum jam saat berpindah dari angka 12 ke angka 5?", o: ["100°", "120°", "150°", "180°"], a: 2, h: "Ada 5 jarak angka. Kalikan 5 × 30°." },
+
+        /* --- Pengolahan Data: Piktogram (6 soal) --- */
         { cat: "data", q: "Berdasarkan piktogram, berapa buku yang dipinjam pada hari Rabu?", svg: pictoSVG("Buku yang Dipinjam", "📘", "1 gambar 📘 = 5 buku", [{ lbl: "Senin", full: 4 }, { lbl: "Selasa", full: 3 }, { lbl: "Rabu", full: 5 }]), o: ["5 buku", "15 buku", "20 buku", "25 buku"], a: 3, h: "Hitung banyak gambar pada hari Rabu, lalu kalikan 5." },
         { cat: "data", q: "Berapa jumlah SELURUH panen jeruk dari ketiga kebun?", svg: pictoSVG("Panen Jeruk", "🍊", "1 gambar 🍊 = 10 buah", [{ lbl: "Kebun A", full: 3 }, { lbl: "Kebun B", full: 5 }, { lbl: "Kebun C", full: 2 }]), o: ["10 buah", "50 buah", "90 buah", "100 buah"], a: 3, h: "Total gambar: 3 + 5 + 2 = 10 gambar. Kalikan dengan 10." },
         { cat: "data", q: "Perhatikan gambar setengah! Berapa siswa yang berkunjung pada hari Selasa?", svg: pictoSVG("Pengunjung Perpustakaan", "👤", "1 penuh = 4 siswa · setengah = 2 siswa", [{ lbl: "Senin", full: 3 }, { lbl: "Selasa", full: 2, half: true }, { lbl: "Rabu", full: 4 }]), o: ["6 siswa", "8 siswa", "10 siswa", "12 siswa"], a: 2, h: "2 gambar penuh = 8 siswa. Tambah 1 gambar setengah = 2 siswa." },
         { cat: "data", q: "Berdasarkan piktogram, berapa selisih siswa yang hobi Futsal dan Membaca?", svg: pictoSVG("Hobi Kelas 5", "⭐", "1 gambar ⭐ = 2 siswa", [{ lbl: "Futsal", full: 5 }, { lbl: "Membaca", full: 3 }, { lbl: "Melukis", full: 4 }]), o: ["2 siswa", "4 siswa", "6 siswa", "8 siswa"], a: 1, h: "Futsal = 5 × 2 = 10. Membaca = 3 × 2 = 6. Kurangkan 10 - 6." },
         { cat: "data", q: "Pada piktogram, 1 gambar 🍦 mewakili 5 cone es krim. Jika terjual 30 cone, berapa gambar yang dibuat?", o: ["5 gambar", "6 gambar", "7 gambar", "25 gambar"], a: 1, h: "Bagi 30 dengan 5." },
         { cat: "data", q: "Berapa selisih stiker milik Rani dan Dito?", svg: pictoSVG("Koleksi Stiker", "🌟", "1 penuh = 4 stiker · setengah = 2 stiker", [{ lbl: "Rani", full: 3, half: true }, { lbl: "Dito", full: 2 }, { lbl: "Sena", full: 3 }]), o: ["4 stiker", "6 stiker", "8 stiker", "10 stiker"], a: 1, h: "Rani = (3 × 4) + 2 = 14. Dito = 2 × 4 = 8. Hitung 14 - 8." },
+
+        /* --- Pengolahan Data: Diagram Batang (6 soal) --- */
         { cat: "data", q: "Berdasarkan diagram batang, berapa jumlah SELURUH siswa yang didata?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["40 siswa", "45 siswa", "50 siswa", "55 siswa"], a: 2, h: "Baca tiap batang (10 + 15 + 5 + 20) lalu jumlahkan." },
         { cat: "data", q: "Dari diagram batang ini, buah apakah yang paling BANYAK disukai?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["Apel", "Jeruk", "Mangga", "Pisang"], a: 3, h: "Lihat batang yang paling tinggi." },
         { cat: "data", q: "Berapa selisih hasil panen Padi dan Kedelai (dalam kg)?", svg: barSVG("Hasil Panen (kg)", 50, 10, [{ lbl: "Padi", val: 40, col: "#FBBF24" }, { lbl: "Jagung", val: 25, col: "#14B8A6" }, { lbl: "Kedelai", val: 15, col: "#A78BFA" }, { lbl: "Cabai", val: 30, col: "#FB7185" }]), o: ["15 kg", "20 kg", "25 kg", "30 kg"], a: 2, h: "Padi = 40 kg, Kedelai = 15 kg. Kurangkan 40 - 15." },
@@ -576,7 +957,10 @@
         { cat: "data", q: "Berapa lebih banyak jumlah Mobil daripada Bola?", svg: barSVG("Jumlah Mainan di Lemari", 16, 4, [{ lbl: "Bola", val: 8, col: "#38BDF8" }, { lbl: "Boneka", val: 12, col: "#F472B6" }, { lbl: "Robot", val: 6, col: "#A78BFA" }, { lbl: "Mobil", val: 14, col: "#F59E0B" }]), o: ["4 buah", "6 buah", "8 buah", "10 buah"], a: 1, h: "Mobil ada di tengah antara 12 dan 16 (14). Bola = 8. Kurangkan 14 - 8." }
       ];
 
+      /* Detektif Kata — Bahasa Indonesia Kelas 5 (32 soal)
+         Topik: Makna Denotatif & Konotatif, Wawancara, Ide Pokok */
       var BINDO_BANK = [
+        /* --- Denotatif & Konotatif (12 soal) --- */
         { cat: "makna", q: "Makna kata yang sebenarnya sesuai arti di kamus disebut makna...", o: ["Denotatif", "Konotatif", "Kiasan", "Sinonim"], a: 0, h: "Ingat: D = Dasar / arti asli." },
         { cat: "makna", q: "Makna kata kiasan atau bukan arti sebenarnya disebut makna...", o: ["Denotatif", "Konotatif", "Baku", "Lugas"], a: 1, h: "Ingat: K = Kiasan." },
         { cat: "makna", q: "Saat pulang dari Bandung, Paman membawa buah tangan berupa bolu. Arti konotatif buah tangan adalah...", o: ["Buah yang dipegang", "Oleh-oleh", "Tangan yang manis", "Hadiah lomba"], a: 1, h: "Bukan buah sungguhan yang tumbuh di tangan!" },
@@ -589,6 +973,8 @@
         { cat: "makna", q: "Setelah lama sepi pembeli, toko itu akhirnya gulung tikar. Arti gulung tikar adalah...", o: ["Membersihkan lantai", "Bangkrut atau tutup usaha", "Pindah ke desa", "Membuka cabang baru"], a: 1, h: "Kiasan yang dipakai saat sebuah usaha berhenti berjualan." },
         { cat: "makna", q: "Rania yang kutu buku itu selalu membawa novel ke taman. Arti kutu buku adalah...", o: ["Hewan di rak buku", "Sangat gemar membaca", "Penjual buku bekas", "Suka merobek kertas"], a: 1, h: "Seseorang yang hampir selalu akrab dengan buku." },
         { cat: "makna", q: "Saat menghadapi masalah sulit, kita sebaiknya tetap kepala dingin. Arti kepala dingin adalah...", o: ["Terkena air es", "Tenang dan tidak marah", "Pusing berat", "Suka melamun"], a: 1, h: "Lawan dari sifat cepat emosi atau panas hati." },
+
+        /* --- Wawancara (10 soal) --- */
         { cat: "wawancara", q: "Orang yang bertugas mengajukan pertanyaan dalam kegiatan wawancara disebut...", o: ["Pewawancara", "Narasumber", "Penulis", "Penonton"], a: 0, h: "Kata kerjanya adalah mewawancarai." },
         { cat: "wawancara", q: "Orang yang memberi jawaban atau informasi dalam wawancara disebut...", o: ["Pewawancara", "Narasumber", "Moderator", "Penyair"], a: 1, h: "Artinya: sumber dari informasi/cerita." },
         { cat: "wawancara", q: "Dalam rumus kata tanya ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana), huruf K berarti...", o: ["Kapan", "Ke mana", "Kenapa", "Kelompok"], a: 0, h: "Digunakan untuk menanyakan waktu kejadian." },
@@ -599,6 +985,8 @@
         { cat: "wawancara", q: "Hal penting yang dilakukan SAAT wawancara agar informasi tidak terlupa adalah...", o: ["Mencatat atau merekam jawaban dengan izin", "Menebak-nebak jawaban sendiri", "Menghafal semua tanpa mencatat", "Pergi sebelum selesai"], a: 0, h: "Siapkan buku catatan atau alat rekam." },
         { cat: "wawancara", q: "Hal yang wajib dilakukan SETELAH wawancara selesai adalah...", o: ["Mengucapkan terima kasih dan berpamitan sopan", "Langsung pergi begitu saja", "Menertawakan jawaban narasumber", "Menyimpan catatan tanpa dibaca"], a: 0, h: "Hargai waktu yang sudah diberikan narasumber." },
         { cat: "wawancara", q: "Untuk menanyakan TEMPAT narasumber bekerja, kata tanya yang tepat adalah...", o: ["Di mana", "Mengapa", "Siapa", "Kapan"], a: 0, h: "Huruf D dalam rumus ADIKSIMBA." },
+
+        /* --- Ide Pokok (10 soal) --- */
         { cat: "ide", q: "Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut...", o: ["Ide pokok", "Kalimat penjelas", "Kata hubung", "Tanda baca"], a: 0, h: "Disebut juga gagasan pokok atau pikiran utama." },
         { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AWAL paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Campuran", "Narasi"], a: 0, h: "Ingat: D = Depan (awal)." },
         { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AKHIR paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Deskriptif", "Persuasif"], a: 1, h: "Kalimat utamanya berisi simpulan di bagian belakang." },
@@ -611,6 +999,7 @@
         { cat: "ide", q: "Bacalah: 'Menanam pohon di sekitar rumah sangat berguna. Pohon menghasilkan oksigen segar. Akar pohon juga membantu menyerap air hujan.' Ide pokoknya adalah...", o: ["Kegunaan menanam pohon di sekitar rumah", "Cara menjual buah di pasar", "Jenis tanah di pegunungan", "Bahaya musim kemarau panjang"], a: 0, h: "Kalimat kedua dan ketiga menjelaskan manfaat pohon." }
       ];
 
+      /* Bingo Harian 3x3 — Pool 28 Kebiasaan Sehat & Anak Mandiri */
       var BINGO_HEALTH = [
         { id: "d_nogame", i: "🎮", t: "Gak main game 1 jam" },
         { id: "d_tidur", i: "🌙", t: "Tidur sblm 21.30" },
@@ -643,7 +1032,13 @@
         { id: "d_handuk", i: "🧺", t: "Jemur handuk rapi" },
         { id: "d_target", i: "✨", t: "Tulis 1 target seru" }
       ];
-      var BLINES_3 = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+      /* 8 Garis Menang untuk Grid 3x3 */
+      var BLINES_3 = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
 
       var STICKERS = [
         { id: "mulai", n: "Penjelajah Baru", i: "🏝️", d: "Mulai petualangan" },
@@ -662,7 +1057,7 @@
         { id: "legend", n: "Juara Liburan", i: "🏆", d: "Capai wujud Legendaris" }
       ];
 
-      /* =============== STATE & DAILY ROLLOVER =============== */
+      /* =============== STATE =============== */
       function todayDateObj(offset) {
         var d = new Date();
         if (offset) d.setDate(d.getDate() + offset);
@@ -681,16 +1076,13 @@
       function holidayDay() {
         var d = todayDateObj(state && state.dayOffset ? state.dayOffset : 0);
         var cur = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        var start = new Date(2026, 11, 21);
-        var end = new Date(2027, 0, 10);
+        var start = new Date(2026, 11, 21); /* 21 Des 2026 */
+        var end = new Date(2027, 0, 10);    /* 10 Jan 2027 */
         if (cur < start) return 1;
         if (cur > end) return TOTAL_HOLIDAY_DAYS;
         return Math.round((cur - start) / 86400000) + 1;
       }
-      function num(v, fallback) {
-        var n = Number(v);
-        return isFinite(n) ? n : fallback;
-      }
+
       function makeDefaultState() {
         return {
           onb: false, user: "", species: "kucing", pet: "Mochi",
@@ -702,7 +1094,9 @@
           ownedSkins: ["alami"], skin: "alami",
           ownedBg: ["pantai"], bg: "pantai",
           redeemed: [], squares: [],
+          /* Simpan field lama agar kompatibel 100% */
           bingo: [], bingoLines: [],
+          /* Field baru Bingo Harian 3x3 */
           bingoDaily: [], bingoDailyLines: [], bingoFullDone: false,
           bingoTotal: 0, bingoLinesTotal: 0, bingoStreak: 0, bingoLastLineDate: "",
           stickers: ["mulai"]
@@ -710,4 +1104,1124 @@
       }
       function normalizeState(p) {
         var def = makeDefaultState();
-        var s = Object.assign({}, def, p || {}, { eq: Object.assign({}, def.eq, (p && p.
+        var s = Object.assign({}, def, p || {}, { eq: Object.assign({}, def.eq, (p && p.eq) || {}) });
+        if (!Array.isArray(s.bingo)) s.bingo = [];
+        if (!Array.isArray(s.bingoLines)) s.bingoLines = [];
+        if (!Array.isArray(s.bingoDaily)) s.bingoDaily = [];
+        if (!Array.isArray(s.bingoDailyLines)) s.bingoDailyLines = [];
+        if (!Array.isArray(s.ownedAcc)) s.ownedAcc = [];
+        if (!Array.isArray(s.ownedSkins)) s.ownedSkins = ["alami"];
+        if (!Array.isArray(s.ownedBg)) s.ownedBg = ["pantai"];
+        if (!Array.isArray(s.squares)) s.squares = [];
+        if (!Array.isArray(s.stickers)) s.stickers = ["mulai"];
+        if (!Array.isArray(s.redeemed)) s.redeemed = [];
+        /* Migrasi aman jumlah Bingo lama -> bingoTotal */
+        if (!p || typeof p.bingoTotal !== "number") s.bingoTotal = s.bingo.length;
+        if (!p || typeof p.bingoLinesTotal !== "number") s.bingoLinesTotal = s.bingoLines.length;
+        var tk = todayKey(s.dayOffset);
+        var yk = todayKey(s.dayOffset - 1);
+        if (s.lastDate !== tk) {
+          s.lastDate = tk;
+          s.energy = MAX_ENERGY;
+          s.dailyXp = 0;
+          s.mysteryDone = false;
+          s.forceSleep = false;
+          s.bingoDaily = [];
+          s.bingoDailyLines = [];
+          s.bingoFullDone = false;
+        }
+        if (s.bingoLastLineDate && s.bingoLastLineDate !== tk && s.bingoLastLineDate !== yk) {
+          s.bingoStreak = 0;
+        }
+        return s;
+      }
+
+      var state = makeDefaultState();
+      function loadState() {
+        try {
+          var raw = storeGet(STORE_KEY);
+          if (!raw) return makeDefaultState();
+          return normalizeState(JSON.parse(raw));
+        } catch (e) { return makeDefaultState(); }
+      }
+      function save() {
+        try { storeSet(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      /* Deterministic daily 3x3 Bingo generator */
+      function seededShuffle(arr, seedStr) {
+        var seed = 0;
+        for (var i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) & 0x7fffffff;
+        var out = arr.slice();
+        for (var j = out.length - 1; j > 0; j--) {
+          seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+          var k = seed % (j + 1);
+          var tmp = out[j]; out[j] = out[k]; out[k] = tmp;
+        }
+        return out;
+      }
+      function getDailyBingoGrid() {
+        var key = todayKey(state.dayOffset);
+        var h = seededShuffle(BINGO_HEALTH, "H_" + key).slice(0, 4);
+        var m = seededShuffle(BINGO_HOME, "M_" + key).slice(0, 4);
+        var free = { id: "d_free", i: "🎁", t: "Bonus Hadir Hari Ini", free: true };
+        /* Susun rapi 3x3 selang-seling, FREE di tengah (index 4) */
+        return [h[0], m[0], h[1], m[1], free, m[2], h[2], m[3], h[3]];
+      }
+
+      /* UI State */
+      var tab = "pet";
+      var tokoSub = "beli";
+      var shopSlot = "sorotan";
+      var mtkTopic = "all";
+      var bindoTopic = "all";
+      var game = null;
+      var tryItem = null;
+      var petBubble = "";
+      var resetConfirm = false;
+      var draft = { user: "", species: "kucing", pet: "Mochi" };
+
+      function getStage() {
+        if (!state.hatched) return STAGES[0];
+        if (state.xp >= 700) return STAGES[4];
+        if (state.xp >= 400) return STAGES[3];
+        if (state.xp >= 200) return STAGES[2];
+        return STAGES[1];
+      }
+      function canHatch() { return !state.hatched && state.xp >= 60; }
+      function isSleeping() { return state.hatched && (state.forceSleep || state.energy <= 0 || state.dailyXp >= DAILY_XP_CAP); }
+
+      function toast(msg) {
+        var box = document.getElementById("toasts");
+        if (!box) return;
+        var el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
+      }
+
+      function unlockSticker(id) {
+        if (state.stickers.indexOf(id) === -1) {
+          state.stickers.push(id);
+          var st = STICKERS.find(function (x) { return x.id === id; });
+          if (st) toast("Stiker Baru: " + st.n + "!");
+        }
+      }
+      function unlockAcc(id, label) {
+        if (state.ownedAcc.indexOf(id) === -1) {
+          state.ownedAcc.push(id);
+          burst(55);
+          sWin();
+          toast("Item Rahasia Terbuka: " + label + "!");
+        }
+      }
+      function checkGearStickers() {
+        if (state.ownedAcc.length >= 5) unlockSticker("gaya");
+        if (state.ownedAcc.length >= 10) unlockSticker("kostum10");
+      }
+      function getAccById(id) {
+        return ACC.find(function (a) { return a.id === id; }) || null;
+      }
+
+      function squareHint(n) {
+        if (n <= 10) return "Hitung " + n + " kelompok masing-masing berisi " + n + ".";
+        if (n % 10 === 5) {
+          var d = Math.floor(n / 10);
+          return "Trik akhiran 5: kalikan " + d + " x " + (d + 1) + " = " + (d * (d + 1)) + ", lalu tempel 25 di belakangnya!";
+        }
+        var p = Math.floor(n / 10) * 10;
+        var r = n - p;
+        return "Pecah angka: (" + p + " x " + n + ") + (" + r + " x " + n + ").";
+      }
+      function makeNumOpts(ans) {
+        var out = [ans];
+        var deltas = [10, -10, 1, -1, 20, -20, 2, -2, 3, -3, 12];
+        while (out.length < 4) {
+          var c = ans + deltas[Math.floor(Math.random() * deltas.length)];
+          if (c > 0 && out.indexOf(c) === -1) out.push(c);
+        }
+        return out.sort(function () { return Math.random() - 0.5; });
+      }
+      function shuffleQ(q) {
+        var pairs = q.o.map(function (txt, idx) { return { txt: txt, ok: idx === q.a }; });
+        pairs.sort(function () { return Math.random() - 0.5; });
+        var newA = 0;
+        for (var i = 0; i < pairs.length; i++) if (pairs[i].ok) newA = i;
+        return Object.assign({}, q, {
+          o: pairs.map(function (x) { return x.txt; }),
+          a: newA
+        });
+      }
+      function getFeatured() {
+        var key = todayKey(state.dayOffset);
+        var pool = ACC.filter(function (a) { return !a.secret; });
+        return seededShuffle(pool, "SHOP_" + key).slice(0, 6);
+      }
+
+      /* =============== INLINE SVG ARTWORK =============== */
+      function bgSVG(id, sleep) {
+        if (sleep) {
+          return '<svg class="stage-bg" viewBox="0 0 400 280" preserveAspectRatio="none">' +
+            '<rect width="400" height="280" fill="#1E1B4B"/>' +
+            '<circle cx="330" cy="48" r="24" fill="#FEF08A"/><circle cx="340" cy="42" r="20" fill="#1E1B4B"/>' +
+            '<circle cx="56" cy="44" r="2" fill="#FFF"/><circle cx="132" cy="30" r="2.2" fill="#FDE047"/><circle cx="220" cy="52" r="1.8" fill="#FFF"/>' +
+            '<ellipse cx="200" cy="274" rx="240" ry="62" fill="#0F172A"/>' +
+            '<rect x="26" y="190" width="16" height="44" rx="4" fill="#78350F"/><circle cx="34" cy="186" r="14" fill="#FBBF24" opacity="0.9"/>' +
+            '</svg>';
+        }
+        var scenes = {
+          pantai: '<rect width="400" height="280" fill="#BAE6FD"/><circle cx="328" cy="54" r="28" fill="#FDE047"/><path d="M0 202 Q200 184 400 202 L400 280 L0 280 Z" fill="#38BDF8" opacity="0.55"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#FDE68A"/>',
+          taman: '<rect width="400" height="280" fill="#FCE7F3"/><ellipse cx="200" cy="274" rx="240" ry="62" fill="#86EFAC"/><circle cx="56" cy="230" r="9" fill="#FB7185"/><circle cx="84" cy="238" r="7" fill="#FDE047"/><circle cx="338" cy="230" r="9" fill="#F472B6"/>',
+          kamar: '<rect width="400" height="280" fill="#FEF3C7"/><rect x="30" y="28" width="84" height="74" rx="12" fill="#BAE6FD" stroke="#F59E0B" stroke-width="5"/><rect x="0" y="208" width="400" height="72" fill="#FDE68A"/>',
+          perpus: '<rect width="400" height="280" fill="#FEF9C3"/><rect x="26" y="34" width="76" height="170" rx="6" fill="#D97706" opacity="0.3"/><rect x="300" y="34" width="76" height="170" rx="6" fill="#D97706" opacity="0.3"/><rect x="34" y="64" width="60" height="14" fill="#FB7185"/><rect x="34" y="102" width="60" height="14" fill="#38BDF8"/><rect x="308" y="64" width="60" height="14" fill="#14B8A6"/><rect x="308" y="102" width="60" height="14" fill="#A78BFA"/><rect x="0" y="210" width="400" height="70" fill="#FDE68A"/>',
+          senja: '<rect width="400" height="280" fill="#FDBA74"/><circle cx="200" cy="156" r="46" fill="#FEF08A" opacity="0.85"/><path d="M0 198 Q200 182 400 198 L400 280 L0 280 Z" fill="#FB7185" opacity="0.55"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#F59E0B"/>',
+          hutan: '<rect width="400" height="280" fill="#CCFBF1"/><polygon points="50,210 80,100 110,210" fill="#10B981"/><polygon points="300,210 330,90 360,210" fill="#059669"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#34D399"/>',
+          salju: '<rect width="400" height="280" fill="#E0F2FE"/><circle cx="70" cy="54" r="4" fill="#FFF"/><circle cx="150" cy="36" r="5" fill="#FFF"/><circle cx="250" cy="64" r="4" fill="#FFF"/><circle cx="330" cy="40" r="5" fill="#FFF"/><polygon points="48,210 78,108 108,210" fill="#38BDF8"/><polygon points="62,158 78,108 94,158" fill="#FFFFFF"/><ellipse cx="200" cy="276" rx="240" ry="60" fill="#FFFFFF"/>',
+          kota: '<rect width="400" height="280" fill="#312E81"/><rect x="28" y="110" width="46" height="120" fill="#1E293B"/><rect x="86" y="138" width="38" height="92" fill="#0F172A"/><rect x="296" y="100" width="54" height="130" fill="#1E293B"/><circle cx="44" cy="134" r="3" fill="#FDE047"/><circle cx="316" cy="128" r="3" fill="#FDE047"/><ellipse cx="200" cy="276" rx="240" ry="56" fill="#0F172A"/>',
+          tahunbaru: '<rect width="400" height="280" fill="#1E1B4B"/><circle cx="80" cy="62" r="24" fill="none" stroke="#FDE047" stroke-width="4" stroke-dasharray="6 6"/><circle cx="320" cy="56" r="28" fill="none" stroke="#FB7185" stroke-width="4" stroke-dasharray="6 6"/><circle cx="200" cy="40" r="16" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 4"/><ellipse cx="200" cy="276" rx="240" ry="58" fill="#312E81"/>',
+          angkasa: '<rect width="400" height="280" fill="#0F172A"/><circle cx="322" cy="58" r="24" fill="#38BDF8"/><circle cx="72" cy="48" r="2.2" fill="#FFF"/><circle cx="170" cy="36" r="2" fill="#FDE047"/><ellipse cx="200" cy="276" rx="240" ry="58" fill="#312E81"/>'
+        };
+        return '<svg class="stage-bg" viewBox="0 0 400 280" preserveAspectRatio="none">' + (scenes[id] || scenes.pantai) + '</svg>';
+      }
+
+      function renderKostumLayer(it) {
+        if (!it) return "";
+        var c1 = it.c1 || "#14B8A6", c2 = it.c2 || "#FDE047";
+        switch (it.t) {
+          case "c_dino": return '<ellipse cx="150" cy="180" rx="54" ry="34" fill="' + c1 + '" stroke="#047857" stroke-width="3"/><ellipse cx="150" cy="184" rx="26" ry="24" fill="' + c2 + '"/><polygon points="94,166 78,154 96,148" fill="' + c2 + '"/><polygon points="92,188 76,184 92,172" fill="' + c2 + '"/><polygon points="206,166 222,154 204,148" fill="' + c2 + '"/>';
+          case "c_astro": return '<rect x="102" y="150" width="96" height="58" rx="26" fill="' + c1 + '" stroke="#94A3B8" stroke-width="3"/><rect x="132" y="164" width="36" height="24" rx="6" fill="' + c2 + '"/><circle cx="142" cy="176" r="4" fill="#EF4444"/><circle cx="158" cy="176" r="4" fill="#FACC15"/><rect x="104" y="150" width="92" height="8" rx="4" fill="#94A3B8"/>';
+          case "c_pirate": return '<ellipse cx="150" cy="180" rx="54" ry="34" fill="' + c1 + '" stroke="#0F172A" stroke-width="3"/><rect x="102" y="176" width="96" height="12" rx="4" fill="' + c2 + '"/><line x1="116" y1="164" x2="184" y2="164" stroke="#FFFFFF" stroke-width="5"/><line x1="120" y1="198" x2="180" y2="198" stroke="#FFFFFF" stroke-width="5"/><rect x="142" y="174" width="16" height="16" rx="3" fill="#FACC15"/>';
+          case "c_wizard": return '<path d="M98 154 L202 154 L212 212 Q150 222 88 212 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><polygon points="150,164 154,174 164,174 156,180 159,190 150,184 141,190 144,180 136,174 146,174" fill="' + c2 + '"/><circle cx="122" cy="196" r="4" fill="' + c2 + '"/><circle cx="178" cy="194" r="4" fill="' + c2 + '"/>';
+          case "c_varsity": return '<rect x="102" y="152" width="96" height="56" rx="22" fill="' + c1 + '" stroke="#1E3A8A" stroke-width="3"/><rect x="128" y="152" width="44" height="56" rx="4" fill="' + c2 + '"/><circle cx="160" cy="172" r="7" fill="#FACC15"/><line x1="150" y1="154" x2="150" y2="206" stroke="#CBD5E1" stroke-width="2"/>';
+          case "c_panda": return '<ellipse cx="150" cy="180" rx="54" ry="34" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M100 160 Q150 176 200 160 L196 148 Q150 160 104 148 Z" fill="' + c2 + '"/><circle cx="118" cy="196" r="11" fill="' + c2 + '"/><circle cx="182" cy="196" r="11" fill="' + c2 + '"/>';
+          case "c_shark": return '<ellipse cx="150" cy="180" rx="55" ry="34" fill="' + c1 + '" stroke="#0284C7" stroke-width="3"/><ellipse cx="150" cy="188" rx="30" ry="22" fill="' + c2 + '"/><polygon points="98,162 72,174 98,186" fill="' + c1 + '"/><polygon points="202,162 228,174 202,186" fill="' + c1 + '"/>';
+          case "c_hoodie": return '<rect x="102" y="152" width="96" height="56" rx="24" fill="' + c1 + '" stroke="#F472B6" stroke-width="3"/><rect x="126" y="182" width="48" height="20" rx="8" fill="' + c2 + '"/><line x1="138" y1="152" x2="138" y2="174" stroke="#FFFFFF" stroke-width="3"/><line x1="162" y1="152" x2="162" y2="174" stroke="#FFFFFF" stroke-width="3"/>';
+          case "c_pilot": return '<rect x="102" y="152" width="96" height="56" rx="22" fill="' + c1 + '" stroke="#451A03" stroke-width="3"/><path d="M110 152 Q150 168 190 152 L194 166 Q150 178 106 166 Z" fill="' + c2 + '"/><line x1="150" y1="168" x2="150" y2="206" stroke="#FDE68A" stroke-width="3"/>';
+          case "c_batik": return '<rect x="102" y="152" width="96" height="56" rx="22" fill="' + c1 + '" stroke="#78350F" stroke-width="3"/><polygon points="150,162 162,176 150,190 138,176" fill="none" stroke="' + c2 + '" stroke-width="3"/><circle cx="122" cy="176" r="6" fill="none" stroke="' + c2 + '" stroke-width="2.5"/><circle cx="178" cy="176" r="6" fill="none" stroke="' + c2 + '" stroke-width="2.5"/><circle cx="150" cy="176" r="3" fill="' + c2 + '"/>';
+          case "c_sweater": return '<rect x="102" y="152" width="96" height="56" rx="24" fill="' + c1 + '" stroke="#E11D48" stroke-width="3"/><polyline points="108,176 122,166 136,176 150,166 164,176 178,166 192,176" fill="none" stroke="' + c2 + '" stroke-width="4"/><line x1="112" y1="194" x2="188" y2="194" stroke="#14B8A6" stroke-width="4"/>';
+          case "c_bunny": return '<ellipse cx="150" cy="180" rx="54" ry="34" fill="' + c1 + '" stroke="#EC4899" stroke-width="3"/><ellipse cx="150" cy="184" rx="24" ry="20" fill="' + c2 + '"/><circle cx="150" cy="156" r="8" fill="#FFFFFF" stroke="#EC4899" stroke-width="2"/>';
+          default: return "";
+        }
+      }
+
+      function renderAccLayer(it, sleep) {
+        if (!it) return "";
+        if (it.s === "kepala" && sleep) return "";
+        var c1 = it.c1 || "#F59E0B", c2 = it.c2 || "#FEF08A";
+        switch (it.t) {
+          /* Kepala */
+          case "hood": return '<path d="M98 112 Q150 32 202 112 L192 94 Q150 56 108 94 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><polygon points="106,68 92,34 126,56" fill="' + c2 + '"/><polygon points="194,68 208,34 174,56" fill="' + c2 + '"/>';
+          case "valk": return '<path d="M108 86 Q150 48 192 86 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M106 78 L68 50 L92 82 Z" fill="' + c2 + '"/><path d="M194 78 L232 50 L208 82 Z" fill="' + c2 + '"/>';
+          case "frog": return '<ellipse cx="150" cy="78" rx="54" ry="12" fill="' + c2 + '"/><path d="M108 78 Q150 34 192 78 Z" fill="' + c1 + '"/><circle cx="130" cy="54" r="9" fill="' + c1 + '"/><circle cx="130" cy="54" r="3" fill="#0F172A"/><circle cx="170" cy="54" r="9" fill="' + c1 + '"/><circle cx="170" cy="54" r="3" fill="#0F172A"/>';
+          case "beanie": return '<path d="M104 82 Q150 34 196 82 Z" fill="' + c1 + '"/><polygon points="116,58 106,36 132,48" fill="' + c1 + '"/><polygon points="184,58 194,36 168,48" fill="' + c1 + '"/><rect x="104" y="72" width="92" height="14" rx="7" fill="' + c2 + '"/>';
+          case "cap": return '<path d="M108 78 Q150 36 192 78 Z" fill="' + c1 + '"/><rect x="150" y="68" width="54" height="12" rx="6" fill="' + c2 + '"/>';
+          case "bow": return '<polygon points="150,62 118,44 122,74" fill="' + c1 + '"/><polygon points="150,62 182,44 178,74" fill="' + c1 + '"/><circle cx="150" cy="60" r="9" fill="' + c2 + '"/>';
+          case "beret": return '<ellipse cx="148" cy="66" rx="44" ry="16" transform="rotate(-10 148 66)" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="144" cy="48" r="5" fill="' + c2 + '"/>';
+          case "det": return '<ellipse cx="150" cy="78" rx="52" ry="10" fill="' + c2 + '"/><path d="M114 78 L124 44 L176 44 L186 78 Z" fill="' + c1 + '"/><rect x="118" y="66" width="64" height="8" fill="' + c2 + '"/>';
+          case "astro": return '<circle cx="150" cy="116" r="64" fill="none" stroke="' + c1 + '" stroke-width="6"/><path d="M104 92 Q150 56 196 92" fill="' + c2 + '" opacity="0.22"/>';
+          case "flw": return '<circle cx="118" cy="68" r="9" fill="' + c1 + '"/><circle cx="150" cy="60" r="10" fill="' + c2 + '"/><circle cx="182" cy="68" r="9" fill="' + c1 + '"/>';
+          case "crown": return '<polygon points="116,74 112,42 134,58 150,34 166,58 188,42 184,74" fill="' + c1 + '" stroke="#B45309" stroke-width="2.5"/><circle cx="150" cy="60" r="5" fill="' + c2 + '"/>';
+          case "star_crown": return '<polygon points="114,76 110,44 134,58 150,30 166,58 190,44 186,76" fill="' + c1 + '" stroke="#B45309" stroke-width="2.5"/><polygon points="150,16 154,28 166,28 156,35 160,46 150,40 140,46 144,35 134,28 146,28" fill="' + c2 + '" stroke="#F59E0B" stroke-width="1.5"/>';
+          case "straw": return '<ellipse cx="150" cy="78" rx="64" ry="13" fill="' + c1 + '" stroke="#D97706" stroke-width="2"/><path d="M114 76 Q150 40 186 76 Z" fill="' + c1 + '" stroke="#D97706" stroke-width="2"/><rect x="115" y="64" width="70" height="9" rx="4" fill="' + c2 + '"/>';
+          case "grad": return '<polygon points="96,60 150,40 204,60 150,80" fill="' + c1 + '"/><rect x="128" y="68" width="44" height="14" rx="4" fill="' + c1 + '"/><line x1="194" y1="60" x2="194" y2="88" stroke="' + c2 + '" stroke-width="3"/><circle cx="194" cy="90" r="4" fill="' + c2 + '"/>';
+          case "captain": return '<path d="M108 74 L118 48 L182 48 L192 74 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><ellipse cx="150" cy="76" rx="46" ry="8" fill="#0F172A"/><circle cx="150" cy="59" r="6" fill="#FACC15"/>';
+          case "blangkon": return '<path d="M106 82 Q150 42 194 82 Q150 92 106 82 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><path d="M112 72 Q150 56 188 72" stroke="' + c2 + '" stroke-width="3" fill="none" stroke-dasharray="6 4"/><circle cx="194" cy="74" r="10" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+          case "bunny_ear": return '<rect x="118" y="20" width="18" height="58" rx="9" fill="' + c1 + '" stroke="#CBD5E1" stroke-width="2"/><rect x="123" y="30" width="8" height="36" rx="4" fill="' + c2 + '"/><rect x="164" y="20" width="18" height="58" rx="9" fill="' + c1 + '" stroke="#CBD5E1" stroke-width="2"/><rect x="169" y="30" width="8" height="36" rx="4" fill="' + c2 + '"/>';
+          case "party": return '<polygon points="150,24 122,78 178,78" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><circle cx="150" cy="24" r="7" fill="' + c2 + '"/><line x1="132" y1="60" x2="168" y2="60" stroke="' + c2 + '" stroke-width="3"/>';
+          case "headphone": return '<path d="M96 112 Q96 46 150 46 Q204 46 204 112" fill="none" stroke="' + c1 + '" stroke-width="9" stroke-linecap="round"/><rect x="86" y="96" width="18" height="34" rx="8" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><rect x="196" y="96" width="18" height="34" rx="8" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+
+          /* Wajah */
+          case "visor": return '<rect x="108" y="102" width="84" height="22" rx="11" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/><line x1="116" y1="110" x2="180" y2="110" stroke="#FFF" stroke-width="2" opacity="0.7"/>';
+          case "pixel": return '<rect x="110" y="104" width="32" height="18" fill="' + c1 + '"/><rect x="158" y="104" width="32" height="18" fill="' + c1 + '"/><rect x="142" y="108" width="16" height="6" fill="' + c1 + '"/><rect x="116" y="108" width="6" height="6" fill="' + c2 + '"/>';
+          case "clout": return '<ellipse cx="128" cy="114" rx="19" ry="12" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><ellipse cx="172" cy="114" rx="19" ry="12" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/>';
+          case "goggles": return '<circle cx="128" cy="114" r="16" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><circle cx="172" cy="114" r="16" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="5"/><line x1="144" y1="114" x2="156" y2="114" stroke="' + c1 + '" stroke-width="4"/>';
+          case "star": return '<polygon points="128,98 133,110 146,110 135,118 139,130 128,122 117,130 121,118 110,110 123,110" fill="' + c1 + '" stroke="#B45309" stroke-width="1.5"/><polygon points="172,98 177,110 190,110 179,118 183,130 172,122 161,130 165,118 154,110 167,110" fill="' + c1 + '" stroke="#B45309" stroke-width="1.5"/>';
+          case "fox": return '<path d="M104 96 L150 132 L196 96 L186 122 L150 146 L114 122 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="3"/>';
+          case "band": return '<rect x="166" y="128" width="22" height="9" rx="4" transform="rotate(-14 177 132)" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+          case "shades": return '<path d="M106 104 H144 Q142 126 125 126 Q108 126 106 104 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="4"/><path d="M156 104 H194 Q192 126 175 126 Q158 126 156 104 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="4"/><line x1="144" y1="108" x2="156" y2="108" stroke="' + c1 + '" stroke-width="4"/>';
+          case "heart_g": return '<path d="M128 126 C112 114 114 100 128 106 C142 100 144 114 128 126 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="4"/><path d="M172 126 C156 114 158 100 172 106 C186 100 188 114 172 126 Z" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="4"/><line x1="142" y1="112" x2="158" y2="112" stroke="' + c1 + '" stroke-width="4"/>';
+          case "round_g": return '<circle cx="128" cy="114" r="14" fill="' + c2 + '" fill-opacity="0.35" stroke="' + c1 + '" stroke-width="4"/><circle cx="172" cy="114" r="14" fill="' + c2 + '" fill-opacity="0.35" stroke="' + c1 + '" stroke-width="4"/><line x1="142" y1="114" x2="158" y2="114" stroke="' + c1 + '" stroke-width="3"/>';
+          case "g2027": return '<rect x="104" y="102" width="92" height="24" rx="8" fill="' + c2 + '" stroke="' + c1 + '" stroke-width="3.5"/><text x="150" y="119" text-anchor="middle" font-size="16" font-weight="900" fill="' + c1 + '">2027</text>';
+          case "ninja_m": return '<path d="M100 126 Q150 132 200 126 L192 152 Q150 164 108 152 Z" fill="' + c1 + '"/><rect x="104" y="125" width="92" height="5" fill="' + c2 + '"/>';
+
+          /* Punggung */
+          case "wing": return '<path d="M102 162 C44 124 38 78 86 106 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M198 162 C256 124 262 78 214 106 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "dwing": return '<path d="M104 162 L38 88 L74 126 L56 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/><path d="M196 162 L262 88 L226 126 L244 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3" opacity="0.9"/>';
+          case "bwing": return '<path d="M104 162 L40 108 L72 150 L54 176 L104 184 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><path d="M196 162 L260 108 L228 150 L246 176 L196 184 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/>';
+          case "fairy_w": return '<ellipse cx="74" cy="144" rx="34" ry="20" transform="rotate(-24 74 144)" fill="' + c1 + '" fill-opacity="0.72" stroke="#FFF" stroke-width="2.5"/><ellipse cx="78" cy="176" rx="24" ry="14" transform="rotate(20 78 176)" fill="' + c2 + '" fill-opacity="0.72" stroke="#FFF" stroke-width="2.5"/><ellipse cx="226" cy="144" rx="34" ry="20" transform="rotate(24 226 144)" fill="' + c1 + '" fill-opacity="0.72" stroke="#FFF" stroke-width="2.5"/><ellipse cx="222" cy="176" rx="24" ry="14" transform="rotate(-20 222 176)" fill="' + c2 + '" fill-opacity="0.72" stroke="#FFF" stroke-width="2.5"/>';
+          case "bfly_w": return '<path d="M108 156 C44 98 42 156 84 166 C56 176 58 206 108 186 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/><path d="M192 156 C256 98 258 156 216 166 C244 176 242 206 192 186 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "flam_ring": return '<ellipse cx="150" cy="196" rx="76" ry="22" fill="none" stroke="' + c1 + '" stroke-width="16"/><circle cx="80" cy="172" r="10" fill="' + c1 + '"/><polygon points="74,172 64,178 74,180" fill="#1E293B"/>';
+          case "duck_ring": return '<ellipse cx="150" cy="196" rx="76" ry="22" fill="none" stroke="' + c1 + '" stroke-width="16"/><circle cx="80" cy="174" r="11" fill="' + c1 + '"/><polygon points="72,174 62,178 72,182" fill="' + c2 + '"/>';
+          case "jet": return '<rect x="74" y="146" width="22" height="44" rx="8" fill="' + c1 + '"/><rect x="204" y="146" width="22" height="44" rx="8" fill="' + c1 + '"/><polygon points="78,190 92,190 85,212" fill="' + c2 + '"/><polygon points="208,190 222,190 215,212" fill="' + c2 + '"/>';
+          case "bag": return '<rect x="70" y="148" width="28" height="40" rx="10" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+          case "xsword": return '<line x1="78" y1="78" x2="222" y2="210" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round"/><line x1="222" y1="78" x2="78" y2="210" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round"/>';
+          case "cape": return '<path d="M100 150 L62 222 Q150 236 238 222 L200 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="3"/>';
+
+          /* Teman Pet */
+          case "duck": return '<g transform="translate(212,56)" style="animation:flt 2.4s ease-in-out infinite"><ellipse cx="18" cy="22" rx="16" ry="12" fill="' + c1 + '"/><circle cx="24" cy="10" r="9" fill="' + c1 + '"/><polygon points="32,8 40,11 32,14" fill="' + c2 + '"/><circle cx="27" cy="8" r="2" fill="#0F172A"/></g>';
+          case "slime": return '<path d="M210 86 Q210 60 228 60 Q246 60 246 86 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="222" cy="76" r="2" fill="#0F172A"/><circle cx="234" cy="76" r="2" fill="#0F172A"/>';
+          case "bird": return '<circle cx="226" cy="72" r="13" fill="' + c1 + '"/><path d="M214 66 L202 58 L216 74 Z" fill="' + c2 + '"/><polygon points="238,70 246,74 238,78" fill="#FEF08A"/>';
+          case "bfly": return '<ellipse cx="220" cy="68" rx="10" ry="7" fill="' + c1 + '"/><ellipse cx="236" cy="68" rx="10" ry="7" fill="' + c2 + '"/>';
+          case "pstar": return '<polygon points="228,50 233,64 248,64 236,72 240,86 228,78 216,86 220,72 208,64 223,64" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+          case "bot": return '<rect x="212" y="60" width="28" height="24" rx="6" fill="' + c1 + '"/><rect x="217" y="66" width="18" height="9" rx="3" fill="' + c2 + '"/><line x1="226" y1="60" x2="226" y2="50" stroke="' + c1 + '" stroke-width="3"/>';
+          case "axolotl": return '<g transform="translate(208,52)" style="animation:flt 2.6s ease-in-out infinite"><line x1="6" y1="18" x2="-2" y2="12" stroke="' + c2 + '" stroke-width="3"/><line x1="6" y1="22" x2="-2" y2="24" stroke="' + c2 + '" stroke-width="3"/><line x1="34" y1="18" x2="42" y2="12" stroke="' + c2 + '" stroke-width="3"/><line x1="34" y1="22" x2="42" y2="24" stroke="' + c2 + '" stroke-width="3"/><ellipse cx="20" cy="20" rx="15" ry="11" fill="' + c1 + '"/><circle cx="15" cy="18" r="2" fill="#0F172A"/><circle cx="25" cy="18" r="2" fill="#0F172A"/></g>';
+          case "jelly": return '<g transform="translate(210,50)" style="animation:flt 2.2s ease-in-out infinite"><path d="M4 20 Q4 2 18 2 Q32 2 32 20 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><line x1="10" y1="20" x2="8" y2="34" stroke="' + c2 + '" stroke-width="2"/><line x1="18" y1="20" x2="18" y2="36" stroke="' + c2 + '" stroke-width="2"/><line x1="26" y1="20" x2="28" y2="34" stroke="' + c2 + '" stroke-width="2"/></g>';
+          case "lantern_p": return '<g transform="translate(212,48)" style="animation:flt 3s ease-in-out infinite"><rect x="6" y="6" width="22" height="28" rx="8" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><ellipse cx="17" cy="20" rx="6" ry="8" fill="' + c2 + '"/></g>';
+          case "cloud_p": return '<g transform="translate(206,52)" style="animation:flt 2.8s ease-in-out infinite"><circle cx="12" cy="18" r="9" fill="' + c1 + '"/><circle cx="22" cy="12" r="11" fill="' + c1 + '"/><circle cx="34" cy="18" r="9" fill="' + c1 + '"/><ellipse cx="23" cy="22" rx="16" ry="8" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.5"/><circle cx="19" cy="18" r="1.8" fill="#0F172A"/><circle cx="28" cy="18" r="1.8" fill="#0F172A"/></g>';
+
+          /* Samping */
+          case "sword": return '<rect x="228" y="132" width="10" height="58" rx="4" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><rect x="220" y="176" width="26" height="7" rx="3" fill="#FBBF24"/>';
+          case "wand": return '<line x1="226" y1="196" x2="246" y2="132" stroke="' + c1 + '" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="130" r="10" fill="' + c2 + '"/>';
+          case "boba": return '<rect x="222" y="158" width="26" height="34" rx="6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><line x1="235" y1="158" x2="240" y2="138" stroke="#FB7185" stroke-width="4"/><circle cx="230" cy="184" r="3" fill="#78350F"/><circle cx="240" cy="184" r="3" fill="#78350F"/>';
+          case "guitar": return '<ellipse cx="234" cy="184" rx="16" ry="14" fill="' + c1 + '"/><line x1="234" y1="170" x2="248" y2="128" stroke="' + c2 + '" stroke-width="5"/>';
+          case "cam": return '<rect x="218" y="162" width="34" height="24" rx="6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="235" cy="174" r="7" fill="#38BDF8"/>';
+          case "ball": return '<circle cx="234" cy="184" r="16" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2.5"/><path d="M218 184 H250 M234 168 V200" stroke="' + c2 + '" stroke-width="2"/>';
+          case "book": return '<rect x="216" y="158" width="34" height="28" rx="4" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><circle cx="233" cy="172" r="5" fill="' + c2 + '"/>';
+          case "coconut": return '<circle cx="234" cy="178" r="18" fill="' + c1 + '" stroke="#14532D" stroke-width="2.5"/><line x1="234" y1="162" x2="242" y2="140" stroke="#FB7185" stroke-width="4"/><circle cx="234" cy="166" r="10" fill="' + c2 + '"/>';
+          case "icecream": return '<polygon points="222,172 246,172 234,202" fill="#D97706"/><circle cx="234" cy="166" r="12" fill="' + c1 + '"/><circle cx="234" cy="152" r="9" fill="' + c2 + '"/><circle cx="234" cy="142" r="4" fill="#EF4444"/>';
+          case "sparkler": return '<line x1="226" y1="202" x2="242" y2="142" stroke="#94A3B8" stroke-width="4"/><circle cx="242" cy="140" r="14" fill="none" stroke="' + c2 + '" stroke-width="3" stroke-dasharray="4 4"/><circle cx="242" cy="140" r="6" fill="' + c1 + '"/>';
+          case "trophy": return '<rect x="224" y="188" width="22" height="8" rx="2" fill="' + c2 + '"/><rect x="232" y="176" width="6" height="12" fill="' + c1 + '"/><path d="M218 150 H252 Q250 178 235 178 Q220 178 218 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+
+          /* Aura */
+          case "spark": return '<circle cx="48" cy="86" r="5" fill="' + c1 + '"/><circle cx="252" cy="122" r="6" fill="' + c2 + '"/><circle cx="60" cy="196" r="4" fill="' + c1 + '"/>';
+          case "flame": return '<circle cx="150" cy="146" r="96" fill="none" stroke="' + c1 + '" stroke-width="4" stroke-dasharray="14 10" style="transform-origin:150px 146px;animation:spn 7s linear infinite"/>';
+          case "bolt": return '<polyline points="46,72 36,102 52,102 40,134" fill="none" stroke="' + c1 + '" stroke-width="5"/><polyline points="256,82 246,112 262,112 250,144" fill="none" stroke="' + c2 + '" stroke-width="5"/>';
+          case "glitch": return '<rect x="28" y="92" width="22" height="5" fill="' + c1 + '"/><rect x="242" y="138" width="26" height="5" fill="' + c2 + '"/><rect x="44" y="176" width="18" height="4" fill="' + c1 + '"/>';
+          case "sakura": return '<circle cx="44" cy="96" r="7" fill="' + c1 + '"/><circle cx="250" cy="128" r="6" fill="' + c2 + '"/><circle cx="58" cy="186" r="6" fill="' + c1 + '"/>';
+          case "bubble": return '<circle cx="46" cy="108" r="10" fill="' + c1 + '" opacity="0.65"/><circle cx="254" cy="134" r="12" fill="' + c2 + '" opacity="0.65"/>';
+          case "note": return '<circle cx="48" cy="112" r="7" fill="' + c1 + '"/><line x1="54" y1="112" x2="54" y2="86" stroke="' + c1 + '" stroke-width="4"/><circle cx="248" cy="122" r="7" fill="' + c2 + '"/>';
+          case "ring": return '<circle cx="150" cy="146" r="98" fill="none" stroke="' + c1 + '" stroke-width="4" stroke-dasharray="16 12" style="transform-origin:150px 146px;animation:spn 10s linear infinite"/>';
+          case "snow": return '<circle cx="46" cy="76" r="5" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1"/><circle cx="252" cy="94" r="6" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1"/><circle cx="64" cy="180" r="4" fill="' + c1 + '"/><circle cx="242" cy="196" r="5" fill="' + c1 + '"/>';
+          case "lanterns": return '<rect x="36" y="76" width="14" height="18" rx="5" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.5"/><rect x="248" y="106" width="16" height="20" rx="5" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.5"/><rect x="44" y="172" width="12" height="16" rx="4" fill="' + c2 + '"/>';
+          case "shooting": return '<line x1="30" y1="68" x2="72" y2="96" stroke="' + c1 + '" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="96" r="4" fill="' + c2 + '"/><line x1="270" y1="60" x2="230" y2="88" stroke="' + c1 + '" stroke-width="3" stroke-linecap="round"/><circle cx="230" cy="88" r="4" fill="' + c2 + '"/>';
+          case "rainbow_a": return '<circle cx="150" cy="148" r="96" fill="none" stroke="#FB7185" stroke-width="3.5" opacity="0.75"/><circle cx="150" cy="148" r="102" fill="none" stroke="#FBBF24" stroke-width="3" opacity="0.7"/><circle cx="150" cy="148" r="107" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.65"/>';
+          default: return "";
+        }
+      }
+
+      function petSVG(spId, stageId, eq, sleep, skinId, size) {
+        var sp = SPECIES[spId] || SPECIES.kucing;
+        var sk = SKINS.find(function (x) { return x.id === skinId; }) || SKINS[0];
+        var w = size || 190;
+        var h = Math.round(w * 0.9);
+        if (stageId === 0) {
+          var rdy = canHatch();
+          return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
+            '<ellipse cx="150" cy="230" rx="58" ry="14" fill="rgba(0,0,0,0.12)"/>' +
+            '<path d="M150 56 C194 56 218 134 212 182 C206 218 184 228 150 228 C116 228 94 218 88 182 C82 134 106 56 150 56Z" fill="' + sp.egg + '" stroke="#E2E8F0" stroke-width="5"/>' +
+            '<circle cx="122" cy="148" r="11" fill="' + sp.dot + '" opacity="0.72"/>' +
+            '<circle cx="182" cy="128" r="10" fill="' + sp.dot + '" opacity="0.62"/>' +
+            (rdy ? '<path d="M116 138 L134 152 L150 134 L166 152 L184 138" stroke="#475569" stroke-width="4" fill="none"/>' : '') +
+            '</svg>';
+        }
+        var sc = stageId === 1 ? 0.8 : stageId === 2 ? 0.92 : 1.02;
+        var isLeg = stageId === 4;
+        var back = "", body = "";
+        if (eq.aura) back += renderAccLayer(getAccById(eq.aura), sleep);
+        if (eq.punggung) back += renderAccLayer(getAccById(eq.punggung), sleep);
+
+        if (spId === "kucing") {
+          var kf = isLeg ? "#312E81" : "#FFFFFF";
+          var ks = isLeg ? "#818CF8" : "#CBD5E1";
+          if (isLeg) {
+            back += '<circle cx="150" cy="148" r="92" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="10 10" style="transform-origin:150px 148px;animation:spn 14s linear infinite"/>';
+            back += '<path d="M104 166 C42 128 34 74 82 98 Z" fill="#7C3AED" stroke="#FDE047" stroke-width="3"/>';
+            back += '<path d="M196 166 C258 128 266 74 218 98 Z" fill="#7C3AED" stroke="#FDE047" stroke-width="3"/>';
+          }
+          body = '<path d="M188 182 Q242 162 230 120" stroke="' + kf + '" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+            '<polygon points="104,96 96,52 134,78" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<polygon points="196,96 204,52 166,78" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="172" rx="52" ry="40" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="116" rx="54" ry="46" fill="' + kf + '" stroke="' + ks + '" stroke-width="3"/>' +
+            '<circle cx="128" cy="116" r="7" fill="' + (isLeg ? "#FDE047" : "#1E293B") + '"/>' +
+            '<circle cx="172" cy="116" r="7" fill="' + (isLeg ? "#FDE047" : "#1E293B") + '"/>' +
+            '<polygon points="145,126 155,126 150,132" fill="#FB7185"/>' +
+            (isLeg ? '<path d="M142 42 A14 14 0 1 0 160 58 A10 10 0 1 1 142 42Z" fill="#FDE047"/>' : '');
+        } else if (spId === "naga") {
+          var nf = isLeg ? "#0D9488" : "#34D399";
+          var ns = isLeg ? "#FACC15" : "#059669";
+          if (isLeg) {
+            back += '<circle cx="150" cy="148" r="92" fill="none" stroke="#FDE047" stroke-width="4" stroke-dasharray="16 10" style="transform-origin:150px 148px;animation:spn 12s linear infinite"/>';
+            back += '<path d="M104 162 L38 86 L74 124 Z" fill="#67E8F9" stroke="#FACC15" stroke-width="3"/>';
+            back += '<path d="M196 162 L262 86 L226 124 Z" fill="#67E8F9" stroke="#FACC15" stroke-width="3"/>';
+          }
+          body = '<polygon points="118,84 104,48 134,74" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>' +
+            '<polygon points="182,84 196,48 166,74" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>' +
+            '<ellipse cx="150" cy="172" rx="50" ry="40" fill="' + nf + '" stroke="' + ns + '" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="116" rx="52" ry="44" fill="' + nf + '" stroke="' + ns + '" stroke-width="3"/>' +
+            '<circle cx="128" cy="114" r="7" fill="#0F172A"/><circle cx="172" cy="114" r="7" fill="#0F172A"/>' +
+            '<path d="M136 132 Q150 144 164 132" stroke="#064E3B" stroke-width="3" fill="none"/>';
+        } else {
+          if (isLeg) {
+            back += '<path d="M98 150 L58 226 Q150 240 242 226 L202 150 Z" fill="#DC2626" stroke="#FACC15" stroke-width="4"/>';
+            back += '<circle cx="150" cy="148" r="94" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="14 10" style="transform-origin:150px 148px;animation:spn 12s linear infinite"/>';
+          }
+          body = '<ellipse cx="110" cy="86" rx="12" ry="10" fill="#92400E"/><ellipse cx="190" cy="86" rx="12" ry="10" fill="#92400E"/>' +
+            '<ellipse cx="150" cy="172" rx="56" ry="40" fill="#B45309" stroke="#78350F" stroke-width="3"/>' +
+            '<rect x="94" y="78" width="112" height="82" rx="40" fill="#D97706" stroke="#78350F" stroke-width="3"/>' +
+            '<ellipse cx="150" cy="132" rx="30" ry="20" fill="#B45309"/>' +
+            '<circle cx="128" cy="112" r="5" fill="#451A03"/><circle cx="172" cy="112" r="5" fill="#451A03"/>' +
+            '<ellipse cx="150" cy="126" rx="8" ry="5" fill="#451A03"/>' +
+            (isLeg ? '<polygon points="122,74 118,46 136,58 150,36 164,58 182,46 178,74" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>' : '');
+        }
+        var kostumSvg = eq.kostum ? '<g transform="translate(150,148) scale(' + sc + ') translate(-150,-148)">' + renderKostumLayer(getAccById(eq.kostum)) + '</g>' : "";
+        var front = "";
+        if (eq.wajah) front += renderAccLayer(getAccById(eq.wajah), sleep);
+        if (eq.kepala) front += renderAccLayer(getAccById(eq.kepala), sleep);
+        if (eq.teman) front += renderAccLayer(getAccById(eq.teman), sleep);
+        if (eq.samping) front += renderAccLayer(getAccById(eq.samping), sleep);
+        var zzz = sleep ? '<path d="M112 86 Q146 38 190 78 Z" fill="#6366F1" stroke="#312E81" stroke-width="2"/><text x="206" y="64" fill="#FDE047" font-weight="900" font-size="22" style="animation:zzz 2s infinite">Zzz</text>' : "";
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
+          '<ellipse cx="150" cy="226" rx="64" ry="14" fill="rgba(0,0,0,0.14)"/>' +
+          back +
+          '<g transform="translate(150,148) scale(' + sc + ') translate(-150,-148)" style="filter:' + sk.f + '">' + body + '</g>' +
+          kostumSvg +
+          front + zzz + '</svg>';
+      }
+
+      /* =============== RENDERING =============== */
+      function render() {
+        var app = document.getElementById("app");
+        if (!app) return;
+        if (!state.onb) { app.innerHTML = viewOnboarding(); return; }
+        var body = "";
+        if (tab === "pet") body = viewPet();
+        else if (tab === "toko") body = viewToko();
+        else if (tab === "main") body = viewMain();
+        else body = viewBingo();
+        app.innerHTML = viewHeader() + '<div class="main">' + body + '</div>' + viewNav();
+      }
+
+      function viewOnboarding() {
+        var eggs = Object.keys(SPECIES).map(function (k) {
+          var s = SPECIES[k];
+          var sel = draft.species === k;
+          return '<button type="button" data-action="pick-sp" data-id="' + k + '" style="border-radius:16px;padding:8px 4px;border:2px solid ' + (sel ? "#14B8A6" : "#E6DFD3") + ';background:' + (sel ? "#E6F8F5" : "#fff") + ';cursor:pointer;display:flex;flex-direction:column;align-items:center">' +
+            petSVG(k, 0, {}, false, "alami", 68) + '<span class="xs b">' + s.name + '</span></button>';
+        }).join("");
+        return '<div class="col" style="padding:22px 18px;flex:1;justify-content:space-between;background:linear-gradient(180deg,#E0F4FF 0%,#FFFBF2 55%,#FEF3C7 100%)">' +
+          '<div class="ctr"><span class="chip" style="background:#fff;color:#0F766E">21 Des 2026 - 10 Jan 2027</span>' +
+          '<h1 style="font-size:28px;color:#0F766E;margin-top:10px">Pulau Ceria</h1>' +
+          '<p class="sm mut" style="margin-top:4px">Belajar santai kelas 5 sambil membesarkan pet dan Bingo harian!</p></div>' +
+          '<div class="col">' +
+            '<div class="card"><div class="b sm" style="margin-bottom:6px">1. Nama panggilanmu</div><input id="inp-user" class="inp" maxlength="16" placeholder="Contoh: Nadia, Bima..." value="' + esc(draft.user) + '"></div>' +
+            '<div class="card"><div class="b sm" style="margin-bottom:8px">2. Pilih telur pet-mu</div><div class="g3">' + eggs + '</div><p class="xs mut ctr" style="margin-top:6px">' + SPECIES[draft.species].desc + '</p></div>' +
+            '<div class="card"><div class="b sm" style="margin-bottom:6px">3. Beri nama untuk pet</div><input id="inp-pet" class="inp" maxlength="14" value="' + esc(draft.pet) + '"></div>' +
+          '</div>' +
+          '<div class="col">' +
+            '<button type="button" class="btn btn-teal btn-full" style="padding:15px;font-size:16px" data-action="start">Mulai Petualangan!</button>' +
+            '<button type="button" class="btn btn-white btn-full sm" data-action="open-info">Punya Kode Cadangan? Pulihkan</button>' +
+          '</div></div>';
+      }
+
+      function viewHeader() {
+        return '<div class="hdr">' +
+          '<div class="row"><span class="b" style="color:#0F766E">' + esc(state.user) + '</span>' +
+          '<span class="chip" style="background:#E6F8F5;color:#047857">Hari ' + holidayDay() + '/' + TOTAL_HOLIDAY_DAYS + '</span></div>' +
+          '<div class="row"><span class="coin-chip">&#11088; ' + state.coins + '</span>' +
+          '<button type="button" class="ico-btn" data-action="open-kol" title="Koleksi">&#127942;</button>' +
+          '<button type="button" class="ico-btn" data-action="open-info" title="Info">i</button></div></div>';
+      }
+
+      function viewNav() {
+        var ns = [["pet", "&#128062;", "Pet-ku"], ["toko", "&#128717;", "Toko"], ["main", "&#127918;", "Main"], ["bingo", "&#129513;", "Bingo"]];
+        return '<div class="bnav">' + ns.map(function (n) {
+          return '<button type="button" class="nbtn ' + (tab === n[0] ? "active" : "") + '" data-action="tab" data-id="' + n[0] + '"><span style="font-size:20px">' + n[1] + '</span><span>' + n[2] + '</span></button>';
+        }).join("") + '</div>';
+      }
+
+      function stageBlock(mini) {
+        var st = getStage();
+        var sleep = isSleeping();
+        var rdy = canHatch();
+        var pct = st.id === 4 ? 100 : Math.min(100, Math.round(((state.xp - st.min) / (st.max - st.min)) * 100));
+        var hearts = "";
+        for (var i = 0; i < MAX_ENERGY; i++) hearts += i < state.energy ? "&#10084;&#65039;" : "&#129293;";
+        var eq = Object.assign({}, state.eq);
+        if (tryItem) eq[tryItem.s] = tryItem.id;
+        var bub = petBubble || (sleep ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : (rdy ? "Krek... ketuk aku untuk menetas!" : "Halo " + state.user + "! Yuk main dan rawat aku!"));
+        var dark = sleep || state.bg === "angkasa" || state.bg === "kota" || state.bg === "tahunbaru";
+        return '<div class="stage ' + (mini ? "stage-mini" : "") + '">' +
+          bgSVG(state.bg, sleep) +
+          '<div class="stage-top"><span class="chip" style="background:rgba(255,255,255,0.92)">' + esc(state.pet) + " · " + (st.id === 4 ? SPECIES[state.species].legend : st.name) + '</span>' +
+          '<span class="chip" style="background:rgba(255,255,255,0.92)">' + hearts + '</span></div>' +
+          (!mini ? '<div class="bubble">' + esc(bub) + '</div>' : '') +
+          '<button type="button" class="pet-btn ' + (rdy ? "a-wob" : "a-flt") + '" data-action="' + (rdy ? "hatch" : "tap-pet") + '">' +
+            petSVG(state.species, (tryItem && st.id === 0) ? 1 : st.id, eq, sleep && !tryItem, state.skin, mini ? 156 : 188) +
+          '</button>' +
+          '<div class="stage-bot"><div class="row-b xs b" style="color:' + (dark ? "#fff" : "#1E293B") + ';margin-bottom:3px"><span>' + (st.id === 4 ? "Wujud Legendaris!" : state.xp + "/" + st.max + " XP") + '</span><span>' + (st.id === 4 ? "MAX" : "-> " + STAGES[st.id + 1].name) + '</span></div><div class="xp-bar"><div class="xp-fill" style="width:' + pct + '%"></div></div></div>' +
+          (tryItem ? '<div class="trybar"><span class="xs b">Coba: ' + esc(tryItem.n) + '</span><div class="row" style="gap:4px"><button type="button" class="btn btn-sun" style="padding:4px 9px;font-size:11px" data-action="buy-try">Beli &#11088;' + tryItem.price + '</button><button type="button" class="btn btn-white" style="padding:4px 8px;font-size:11px" data-action="cancel-try">Lepas</button></div></div>' : '') +
+          '</div>';
+      }
+
+      function viewPet() {
+        var sleep = isSleeping();
+        var rdy = canHatch();
+        var st = getStage();
+        var h = stageBlock(false);
+        if (rdy) h += '<button type="button" class="btn btn-sun btn-full a-pls" style="padding:14px;font-size:15px" data-action="hatch">Ketuk Telur untuk Menetas!</button>';
+        if (st.id === 4) h += '<button type="button" class="btn btn-purple btn-full" data-action="open-card">Lihat &amp; Simpan Kartu Legendaris</button>';
+        h += '<div class="card"><div class="row-b xs b" style="margin-bottom:8px"><span>XP Hari Ini: ' + state.dailyXp + '/' + DAILY_XP_CAP + '</span><span class="mut">' + (sleep ? "Mode Tidur Lembut" : "Siap dirawat!") + '</span></div>' +
+          '<div class="g2">' + CARE_ITEMS.map(function (c) {
+            return '<button type="button" ' + (sleep ? "disabled" : "") + ' class="btn btn-soft col" style="padding:11px 8px;gap:2px" data-action="care" data-id="' + c.id + '">' +
+              '<span style="font-size:24px">' + c.icon + '</span><span class="sm b">' + c.name + (c.nw ? '<span class="new-dot">BARU</span>' : '') + '</span>' +
+              '<span class="xs b" style="color:#059669">+' + c.xp + ' XP</span><span class="xs b" style="color:#B45309">&#11088; ' + c.cost + '</span></button>';
+          }).join("") + '</div></div>';
+        return h;
+      }
+
+      function viewToko() {
+        var h = stageBlock(true);
+        h += '<div class="seg4">' +
+          '<button type="button" class="sbtn ' + (tokoSub === "beli" ? "active" : "") + '" data-action="toko-sub" data-id="beli">Coba &amp; Beli</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "lemari" ? "active" : "") + '" data-action="toko-sub" data-id="lemari">Lemari (' + state.ownedAcc.length + ')</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "skin" ? "active" : "") + '" data-action="toko-sub" data-id="skin">Skin &amp; Latar</button>' +
+          '<button type="button" class="sbtn ' + (tokoSub === "kado" ? "active" : "") + '" data-action="toko-sub" data-id="kado">Kado &amp; Kode</button>' +
+          '</div>';
+        if (tokoSub === "beli") {
+          var pills = [{ id: "sorotan", label: "Sorotan Hari Ini" }, { id: "baru", label: "Baru! ✨" }].concat(SLOTS);
+          h += '<div class="prow">' + pills.map(function (p) {
+            return '<button type="button" class="cpill ' + (shopSlot === p.id ? "active" : "") + '" data-action="shop-slot" data-id="' + p.id + '">' + p.label + '</button>';
+          }).join("") + '</div>';
+          var list;
+          if (shopSlot === "sorotan") list = getFeatured();
+          else if (shopSlot === "baru") list = ACC.filter(function (a) { return !!a.nw; });
+          else list = ACC.filter(function (a) { return a.s === shopSlot; });
+          h += '<div class="g2">' + list.map(function (it) {
+            return accCard(it, shopSlot === "sorotan" ? Math.round(it.p * 0.8) : it.p, shopSlot === "sorotan" ? "DISKON" : "");
+          }).join("") + '</div>';
+        } else if (tokoSub === "lemari") {
+          var owned = ACC.filter(function (a) { return state.ownedAcc.indexOf(a.id) !== -1; });
+          h += '<button type="button" class="btn btn-white btn-full sm" data-action="clear-eq">Lepas Semua Kostum &amp; Aksesoris</button>';
+          h += owned.length ? '<div class="g2">' + owned.map(function (a) { return accCard(a, a.p, ""); }).join("") + '</div>' : '<div class="card ctr mut sm">Belum ada kostum atau aksesoris. Yuk coba Kotak Kado Misteri atau belanja dulu!</div>';
+        } else if (tokoSub === "skin") {
+          h += '<div class="card col"><div class="b sm">Skin Warna Bulu/Sisik</div><div class="g3">' + SKINS.map(function (sk) {
+            var own = state.ownedSkins.indexOf(sk.id) !== -1;
+            var eq = state.skin === sk.id;
+            return '<div class="icard ' + (eq ? "eq" : "") + '" data-action="pick-skin" data-id="' + sk.id + '"><div style="height:26px;border-radius:10px;background:' + sk.bg + '"></div><div class="xs b">' + sk.n + '</div><div class="xs b" style="color:' + (own ? "#0F766E" : "#B45309") + '">' + (own ? (eq ? "Dipakai" : "Pakai") : "&#11088; " + sk.p) + '</div></div>';
+          }).join("") + '</div></div>';
+          h += '<div class="card col"><div class="b sm">Latar Panggung</div><div class="g2">' + BGS.map(function (b) {
+            var own = state.ownedBg.indexOf(b.id) !== -1;
+            var eq = state.bg === b.id;
+            return '<div class="icard ' + (eq ? "eq" : "") + '" data-action="pick-bg" data-id="' + b.id + '"><div class="sm b">' + b.n + '</div><div class="xs b" style="color:' + (own ? "#0F766E" : "#B45309") + '">' + (own ? (eq ? "Aktif" : "Pakai") : "&#11088; " + b.p) + '</div></div>';
+          }).join("") + '</div></div>';
+        } else {
+          h += '<button type="button" ' + (state.mysteryDone ? "disabled" : "") + ' class="btn btn-purple btn-full" style="padding:14px" data-action="mystery">Kotak Kado Misteri ' + (state.mysteryDone ? "(Sudah dibuka hari ini)" : "(50 Koin · Anti-Zonk!)") + '</button>';
+          h += '<div class="card col"><div class="b sm">Kode Hadiah Guru</div><div class="row"><input id="code-in" class="inp" placeholder="Contoh: HOLIDAY21" style="text-transform:uppercase"><button type="button" class="btn btn-teal" data-action="redeem">Klaim</button></div><p class="xs mut">Kode aktif: LIBUR2026, TAHUNBARU, JUARA30, PULAUCERIA, HOLIDAY21, PESTA2027</p></div>';
+        }
+        return h;
+      }
+
+      function accCard(it, price, badge) {
+        var r = RARITY[it.r] || RARITY.common;
+        var own = state.ownedAcc.indexOf(it.id) !== -1;
+        var eq = state.eq[it.s] === it.id;
+        var tr = tryItem && tryItem.id === it.id;
+        var locked = !!it.secret && !own;
+        return '<div class="icard ' + (eq ? "eq" : "") + ' ' + (tr ? "tr" : "") + ' ' + (locked ? "lk" : "") + '" data-action="tap-acc" data-id="' + it.id + '" data-price="' + price + '">' +
+          '<div class="row-b"><span class="chip ' + r.cls + '" style="font-size:9px;padding:2px 6px">' + (badge || r.label) + '</span><span class="xs mut">' + it.s + '</span></div>' +
+          '<div class="xs b">' + it.n + (it.nw && !own ? '<span class="new-dot">BARU</span>' : '') + '</div>' +
+          '<div class="xs b" style="color:' + (own ? "#0F766E" : locked ? "#64748B" : "#B45309") + '">' +
+          (own ? (eq ? "Dipakai" : "Pasang") : locked ? it.secret : "&#11088; " + price + " · Coba") + '</div></div>';
+      }
+
+      function viewMain() {
+        if (game) return viewGame();
+        if (isSleeping()) {
+          return '<div class="card ctr" style="background:#1E1B4B;color:#fff;border-color:#312E81">' +
+            '<div style="font-size:38px">&#128564;&#127769;</div>' +
+            '<p class="sm" style="margin-top:8px;color:#E0E7FF">Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya! Kamu tetap bisa buka <b>Toko/Lemari</b>, <b>Bingo Harian</b>, dan <b>Koleksi</b>.</p>' +
+            '<div class="g2" style="margin-top:12px"><button type="button" class="btn btn-teal sm" data-action="tab" data-id="bingo">Buka Bingo</button><button type="button" class="btn btn-sun sm" data-action="tab" data-id="toko">Lemari Pet</button></div></div>';
+        }
+        return '<div class="card"><h2 style="font-size:18px;color:#0F766E">Zona Main Kelas 5</h2><p class="xs mut">3 soal singkat per sesi · Anti-takut salah · Memakai 1 Hati Energi</p></div>' +
+          '<div class="card col" style="background:#FFFBEB;border-color:#FCD34D">' +
+            '<div class="b" style="color:#92400E">&#9889; Arena Perkalian &amp; Kuadrat (1x1 - 30x30)</div>' +
+            '<div class="xs mut">Buku Sakti Kuadrat terbuka: ' + state.squares.length + '/30</div>' +
+            '<div class="g3">' +
+              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="1">1-10</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="2">11-20</button>' +
+              '<button type="button" class="btn btn-sun xs" data-action="play-mult" data-id="3">21-30</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-teal xs btn-full" data-action="play-match">Mini-Game: Pasangkan Kartu Kuadrat</button>' +
+          '</div>' +
+          '<div class="card col">' +
+            '<div class="row"><span style="font-size:28px">&#128208;</span><div><div class="b">Matematika Semester 2</div><div class="xs mut">Sudut, besar sudut jam, piktogram &amp; diagram batang (38 soal)</div></div></div>' +
+            '<div class="g4">' +
+              '<button type="button" class="tchip ' + (mtkTopic === "all" ? "teal" : "") + '" data-action="mtk-topic" data-id="all">Campur</button>' +
+              '<button type="button" class="tchip ' + (mtkTopic === "sudut" ? "teal" : "") + '" data-action="mtk-topic" data-id="sudut">Sudut</button>' +
+              '<button type="button" class="tchip ' + (mtkTopic === "jam" ? "teal" : "") + '" data-action="mtk-topic" data-id="jam">Jam</button>' +
+              '<button type="button" class="tchip ' + (mtkTopic === "data" ? "teal" : "") + '" data-action="mtk-topic" data-id="data">Data</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-teal btn-full sm" data-action="play-bank" data-id="mtk2">Mulai Matematika Smstr 2</button>' +
+          '</div>' +
+          '<div class="card col">' +
+            '<div class="row"><span style="font-size:28px">&#128373;</span><div><div class="b">Detektif Kata (B. Indonesia)</div><div class="xs mut">Denotatif/konotatif, wawancara &amp; ide pokok (32 soal)</div></div></div>' +
+            '<div class="g4">' +
+              '<button type="button" class="tchip ' + (bindoTopic === "all" ? "purple" : "") + '" data-action="bindo-topic" data-id="all">Campur</button>' +
+              '<button type="button" class="tchip ' + (bindoTopic === "makna" ? "purple" : "") + '" data-action="bindo-topic" data-id="makna">Makna</button>' +
+              '<button type="button" class="tchip ' + (bindoTopic === "wawancara" ? "purple" : "") + '" data-action="bindo-topic" data-id="wawancara">Wawancara</button>' +
+              '<button type="button" class="tchip ' + (bindoTopic === "ide" ? "purple" : "") + '" data-action="bindo-topic" data-id="ide">Ide Pokok</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-purple btn-full sm" data-action="play-bank" data-id="bindo">Mulai Detektif Kata</button>' +
+          '</div>' +
+          '<button type="button" class="card row" style="width:100%;text-align:left;cursor:pointer" data-action="play-bank" data-id="sains"><span style="font-size:30px">&#128300;</span><div><div class="b">Lab Sains Mini (IPAS)</div><div class="xs mut">Cahaya, cermin, mata, bunyi, telinga &amp; ekosistem (24 soal)</div></div></button>';
+      }
+
+      function viewGame() {
+        if (game.done) {
+          return '<div class="card ctr col" style="padding:24px"><div style="font-size:44px">&#127881;</div><h2 style="color:#0F766E">Sesi Selesai!</h2><div class="coin-chip" style="margin:4px auto">&#11088; +' + game.earn + ' Koin</div><p class="xs mut">Energi tersisa: ' + state.energy + '/' + MAX_ENERGY + ' hati</p><div class="g2" style="margin-top:8px"><button type="button" class="btn btn-teal" data-action="exit-game">Pilih Game</button><button type="button" class="btn btn-sun" data-action="tab" data-id="pet">Rawat Pet</button></div></div>';
+        }
+        if (game.type === "match") {
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">Pasangkan Kuadrat</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + game.matched.length + '/4</span></div>' +
+            '<div class="card"><div class="g2">' + game.cards.map(function (c, i) {
+              var ok = game.matched.indexOf(c.val) !== -1;
+              var sel = game.pick === i;
+              return '<button type="button" ' + (ok ? "disabled" : "") + ' class="btn ' + (ok ? "btn-teal" : sel ? "btn-sun" : "btn-soft") + '" style="padding:16px 8px" data-action="match-tap" data-id="' + i + '">' + c.txt + '</button>';
+            }).join("") + '</div></div>';
+        }
+        var q = game.qs[game.idx];
+        return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.idx + 1) + '/' + game.qs.length + '</span></div>' +
+          '<div class="card col">' +
+          '<p class="b" style="font-size:15px;line-height:1.42">' + esc(q.q) + '</p>' +
+          (q.svg || '') +
+          (game.hint ? '<div style="background:#FEF3C7;border:2px solid #FCD34D;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#78350F">Petunjuk: ' + esc(q.h) + '</div>' : '') +
+          '<div class="col">' + q.o.map(function (opt, i) {
+            var st = game.ans ? (i === q.a ? "background:#DCFCE7;border-color:#22C55E;color:#166534" : "opacity:0.45") : "";
+            return '<button type="button" ' + (game.ans ? "disabled" : "") + ' class="btn btn-soft" style="justify-content:flex-start;text-align:left;' + st + '" data-action="answer" data-id="' + i + '">' + esc(opt) + '</button>';
+          }).join("") + '</div>' +
+          (!game.ans ? '<button type="button" class="btn btn-sun btn-full xs" data-action="use-hint">Buka Petunjuk (+10 koin bila benar)</button>' :
+            (q.f ? '<div style="background:#E0F2FE;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#0C4A6E">Fakta Seru: ' + esc(q.f) + '</div>' : '') +
+            '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.qs.length - 1 ? "Selesai" : "Lanjut") + '</button>') + '</div>';
+      }
+
+      function viewBingo() {
+        var grid = getDailyBingoGrid();
+        var winSet = {};
+        BLINES_3.forEach(function (ln, idx) {
+          if (state.bingoDailyLines.indexOf(idx) !== -1) ln.forEach(function (ci) { winSet[ci] = true; });
+        });
+        var doneCount = grid.filter(function (it) { return state.bingoDaily.indexOf(it.id) !== -1; }).length;
+        return '<div class="card col">' +
+          '<div class="row-b"><h2 style="font-size:18px;color:#0F766E">Bingo Harian 3&times;3</h2><span class="chip" style="background:#FEF3C7;color:#92400E">' + indoDateLabel(state.dayOffset) + '</span></div>' +
+          '<p class="xs mut">Kartu baru otomatis setiap jam <b>00.00</b> · 1 baris lurus = <b>+30 koin</b> · Penuh 9/9 = <b>+50 koin bonus!</b></p>' +
+          '<div class="g3">' +
+            '<div style="background:#E6F8F5;border-radius:12px;padding:7px;text-align:center"><div class="b sm" style="color:#0F766E">' + doneCount + '/9</div><div class="xs mut">Hari Ini</div></div>' +
+            '<div style="background:#FEF3C7;border-radius:12px;padding:7px;text-align:center"><div class="b sm" style="color:#B45309">&#128293; ' + state.bingoStreak + '</div><div class="xs mut">Streak Hari</div></div>' +
+            '<div style="background:#EDE9FE;border-radius:12px;padding:7px;text-align:center"><div class="b sm" style="color:#6D28D9">' + state.bingoTotal + '</div><div class="xs mut">Total Kotak</div></div>' +
+          '</div>' +
+          (state.bingoFullDone ? '<div class="ctr xs b" style="background:#DCFCE7;color:#166534;padding:6px;border-radius:10px">&#127881; Luar biasa! Bingo hari ini sudah penuh 9/9!</div>' : '') +
+        '</div>' +
+        '<div class="g3">' + grid.map(function (it, idx) {
+          var ok = state.bingoDaily.indexOf(it.id) !== -1;
+          var wn = !!winSet[idx];
+          return '<button type="button" class="bcell ' + (it.free && !ok ? "free" : "") + ' ' + (ok ? "done" : "") + ' ' + (wn ? "win" : "") + '" data-action="tap-bingo" data-id="' + it.id + '">' +
+            (ok ? '<span class="btick">&#10003;</span>' : '') +
+            '<span style="font-size:26px">' + it.i + '</span>' +
+            '<span style="font-size:10.5px;font-weight:800;line-height:1.2">' + esc(it.t) + '</span>' +
+            (it.free && !ok ? '<span class="xs b" style="color:#B45309">GRATIS</span>' : '') +
+          '</button>';
+        }).join("") + '</div>';
+      }
+
+      /* =============== MODALS =============== */
+      function closeModal() { document.getElementById("modals").innerHTML = ""; resetConfirm = false; }
+
+      function openKoleksi(sub) {
+        var active = sub || "kuadrat";
+        var body = "";
+        if (active === "kuadrat") {
+          var cells = "";
+          for (var n = 1; n <= 30; n++) {
+            var ok = state.squares.indexOf(n) !== -1;
+            cells += '<button type="button" class="btn ' + (ok ? "btn-sun" : "btn-soft") + ' col" style="padding:7px 2px;gap:1px" data-action="sq-info" data-id="' + n + '"><span class="xs">' + n + 'x' + n + '</span><span class="xs">' + (ok ? n * n : "?") + '</span></button>';
+          }
+          body = '<div class="row-b xs b" style="margin-bottom:8px"><span>Buku Sakti Kuadrat</span><span>' + state.squares.length + '/30</span></div><div class="g5">' + cells + '</div>';
+        } else if (active === "evolusi") {
+          body = '<div class="col">' + STAGES.map(function (st) {
+            var ok = st.id === 0 || (state.hatched && state.xp >= st.min);
+            return '<div class="card row"><div class="' + (ok ? "" : "sil") + '" style="width:62px;height:62px;border-radius:14px;background:#E6F8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + petSVG(state.species, st.id, {}, false, "alami", 56) + '</div><div><div class="b sm">' + (ok ? (st.id === 4 ? SPECIES[state.species].legend : st.name) : "??? (Siluet Misteri)") + '</div><div class="xs b" style="color:#B45309">Syarat: ' + st.min + ' XP</div><div class="xs mut">' + st.clue + '</div></div></div>';
+          }).join("") + '</div>';
+        } else {
+          body = '<div class="g2">' + STICKERS.map(function (s) {
+            var ok = state.stickers.indexOf(s.id) !== -1;
+            return '<div class="card ctr" style="opacity:' + (ok ? 1 : 0.55) + '"><div style="font-size:26px">' + (ok ? s.i : "&#128274;") + '</div><div class="xs b" style="margin-top:4px">' + s.n + '</div><div class="xs mut">' + s.d + '</div></div>';
+          }).join("") + '</div>';
+        }
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Koleksi Pulau Ceria</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div class="seg3">' +
+            '<button type="button" class="sbtn ' + (active === "kuadrat" ? "active" : "") + '" data-action="kol-sub" data-id="kuadrat">Kuadrat</button>' +
+            '<button type="button" class="sbtn ' + (active === "evolusi" ? "active" : "") + '" data-action="kol-sub" data-id="evolusi">Evolusi</button>' +
+            '<button type="button" class="sbtn ' + (active === "stiker" ? "active" : "") + '" data-action="kol-sub" data-id="stiker">Stiker</button>' +
+          '</div>' + body + '</div></div>';
+      }
+
+      function openInfo() {
+        var backup = "";
+        try { backup = "PCV4-" + btoa(unescape(encodeURIComponent(JSON.stringify(state)))); } catch (e) {}
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Info &amp; Mode Uji Guru</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div style="background:#E6F8F5;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.45"><b>Catatan Orang Tua:</b> Website ini pendamping liburan santai (21 Des 2026 - 10 Jan 2027), bukan penilaian rapor. Buka di Chrome/Safari agar progres tersimpan aman di perangkat.</div>' +
+          '<div class="col" style="gap:5px"><div class="b sm">Kode Cadangan Progres (PCV4)</div>' +
+            '<textarea id="bk-out" class="inp" rows="2" readonly style="font-size:10px">' + esc(backup) + '</textarea>' +
+            '<button type="button" class="btn btn-teal xs" data-action="copy-bk">Salin Kode</button>' +
+            '<textarea id="bk-in" class="inp" rows="2" placeholder="Tempel kode PCV4-... di sini" style="font-size:10px"></textarea>' +
+            '<button type="button" class="btn btn-sky xs" data-action="load-bk">Pulihkan Progres</button>' +
+          '</div>' +
+          '<div style="background:#F1F5F9;border-radius:14px;padding:10px"><div class="b xs" style="margin-bottom:6px">Mode Uji Guru (Pratinjau)</div>' +
+            '<div class="g2">' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="coin">+100 Koin</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="xp60">+60 XP</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="stage">Naik 1 Tahap</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="legend">Langsung Legendaris</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="sleep">Toggle Tidur</button>' +
+              '<button type="button" class="btn btn-white xs" data-action="dev" data-id="day">Ganti Hari</button>' +
+              '<button type="button" class="btn btn-sun xs" style="grid-column:span 2" data-action="dev" data-id="allacc">Buka Semua ' + ACC.length + ' Kostum &amp; Aksesoris</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-coral btn-full xs" style="margin-top:8px" data-action="reset-data">' + (resetConfirm ? "Ketuk Lagi untuk Hapus Data!" : "Reset Data") + '</button>' +
+          '</div></div></div>';
+      }
+
+      function openLegendCard() {
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Kartu Legendaris</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div style="background:linear-gradient(135deg,#312E81,#0F766E);color:#fff;border-radius:20px;padding:16px">' +
+            '<div class="xs b" style="color:#FDE047">PULAU CERIA · EDISI LIBURAN 2026-2027</div>' +
+            '<h2 style="margin-top:4px">' + esc(state.pet) + '</h2>' +
+            '<div class="xs" style="color:#CCFBF1">' + SPECIES[state.species].legend + '</div>' +
+            '<div style="margin:6px auto">' + petSVG(state.species, 4, state.eq, false, state.skin, 170) + '</div>' +
+            '<div class="b sm">Pemilik: ' + esc(state.user) + '</div>' +
+            '<div class="xs" style="margin-top:4px">Kuadrat: ' + state.squares.length + '/30 · Bingo: ' + state.bingoTotal + ' kotak · Streak: ' + state.bingoStreak + '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-teal btn-full" data-action="dl-card">Unduh Kartu PNG</button>' +
+          '</div></div>';
+      }
+
+      function downloadCardPNG() {
+        try {
+          var c = document.createElement("canvas");
+          c.width = 640; c.height = 420;
+          var ctx = c.getContext("2d");
+          var grd = ctx.createLinearGradient(0, 0, 640, 420);
+          grd.addColorStop(0, "#312E81");
+          grd.addColorStop(1, "#0F766E");
+          ctx.fillStyle = grd;
+          ctx.fillRect(0, 0, 640, 420);
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(18, 18, 604, 384);
+          ctx.fillStyle = "#FDE047";
+          ctx.font = "bold 20px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("PULAU CERIA · KARTU LEGENDARIS", 320, 74);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 46px sans-serif";
+          ctx.fillText(state.pet, 320, 148);
+          ctx.fillStyle = "#CCFBF1";
+          ctx.font = "bold 24px sans-serif";
+          ctx.fillText(SPECIES[state.species].legend, 320, 192);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 26px sans-serif";
+          ctx.fillText("Pemilik: " + state.user, 320, 270);
+          ctx.font = "bold 20px sans-serif";
+          ctx.fillText("Buku Sakti Kuadrat: " + state.squares.length + "/30", 320, 320);
+          ctx.fillText("Bingo: " + state.bingoTotal + " kotak  ·  Stiker: " + state.stickers.length + "/" + STICKERS.length, 320, 356);
+          var link = document.createElement("a");
+          link.download = "kartu-legendaris-" + (state.pet || "pet").toLowerCase().replace(/\s+/g, "-") + ".png";
+          link.href = c.toDataURL("image/png");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          toast("Kartu berhasil diunduh!");
+        } catch (e) {
+          toast("Gunakan screenshot layar untuk menyimpan kartu.");
+        }
+      }
+
+      /* =============== EVENT DELEGATION =============== */
+      document.addEventListener("input", function (ev) {
+        if (ev.target.id === "inp-user") draft.user = ev.target.value;
+        if (ev.target.id === "inp-pet") draft.pet = ev.target.value;
+      });
+
+      document.addEventListener("click", function (ev) {
+        var el = ev.target.closest("[data-action]");
+        if (!el) return;
+        var act = el.getAttribute("data-action");
+        var id = el.getAttribute("data-id");
+
+        if (act === "close-bg") { if (ev.target === el) closeModal(); return; }
+        if (act === "close-m") { closeModal(); return; }
+        if (act === "pick-sp") { draft.species = id; draft.pet = SPECIES[id].def; sPop(); render(); return; }
+        if (act === "start") {
+          var u = (draft.user || "").trim();
+          if (!u) { sSoft(); toast("Ketik nama panggilanmu dulu ya!"); return; }
+          state.onb = true;
+          state.user = u;
+          state.species = draft.species;
+          state.pet = (draft.pet || "").trim() || SPECIES[draft.species].def;
+          state.lastDate = todayKey(state.dayOffset);
+          save(); sWin(); burst(55); render(); return;
+        }
+        if (act === "tab") { tab = id; game = null; sPop(); render(); return; }
+        if (act === "toko-sub") { tokoSub = id; sPop(); render(); return; }
+        if (act === "shop-slot") { shopSlot = id; sPop(); render(); return; }
+        if (act === "mtk-topic") { mtkTopic = id; sPop(); render(); return; }
+        if (act === "bindo-topic") { bindoTopic = id; sPop(); render(); return; }
+        if (act === "open-kol") { sPop(); openKoleksi("kuadrat"); return; }
+        if (act === "kol-sub") { sPop(); openKoleksi(id); return; }
+        if (act === "open-info") { sPop(); openInfo(); return; }
+        if (act === "open-card") { sPop(); openLegendCard(); return; }
+        if (act === "dl-card") { downloadCardPNG(); return; }
+        if (act === "tap-pet") {
+          sPop();
+          petBubble = isSleeping() ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : "Semangat liburan, " + state.user + "!";
+          render();
+          setTimeout(function () { petBubble = ""; }, 2600);
+          return;
+        }
+        if (act === "hatch") {
+          if (!canHatch()) return;
+          state.hatched = true;
+          unlockSticker("tetas");
+          save(); sWin(); burst(85);
+          toast("Yeay! " + state.pet + " menetas menjadi Bayi!");
+          render(); return;
+        }
+        if (act === "care") {
+          var c = CARE_ITEMS.find(function (x) { return x.id === id; });
+          if (!c || isSleeping()) return;
+          if (state.coins < c.cost) { sSoft(); toast("Koin belum cukup! Main kuis atau Bingo yuk."); return; }
+          var oldSt = getStage().id;
+          var gain = Math.min(c.xp, DAILY_XP_CAP - state.dailyXp);
+          state.coins -= c.cost;
+          state.xp += gain;
+          state.dailyXp += gain;
+          petBubble = c.msg;
+          sGood();
+          if (getStage().id > oldSt) { sWin(); burst(75); toast("Evolusi ke tahap " + getStage().name + "!"); }
+          if (state.hatched && state.xp >= 700) unlockSticker("legend");
+          save(); render(); return;
+        }
+        if (act === "tap-acc") {
+          var it = getAccById(id);
+          if (!it) return;
+          var price = Number(el.getAttribute("data-price") || it.p);
+          if (state.ownedAcc.indexOf(id) !== -1) {
+            state.eq[it.s] = state.eq[it.s] === id ? null : id;
+            tryItem = null; save(); sPop(); render(); return;
+          }
+          if (it.secret) { sSoft(); toast("Terbuka bila: " + it.secret); return; }
+          tryItem = { id: it.id, n: it.n, s: it.s, price: price };
+          sPop(); render(); return;
+        }
+        if (act === "cancel-try") { tryItem = null; sPop(); render(); return; }
+        if (act === "buy-try") {
+          if (!tryItem) return;
+          if (state.coins < tryItem.price) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= tryItem.price;
+          state.ownedAcc.push(tryItem.id);
+          state.eq[tryItem.s] = tryItem.id;
+          checkGearStickers();
+          var nm = tryItem.n;
+          tryItem = null;
+          save(); sWin(); burst(45); toast("Berhasil membeli " + nm + "!"); render(); return;
+        }
+        if (act === "clear-eq") {
+          state.eq = { kostum: null, kepala: null, wajah: null, punggung: null, teman: null, samping: null, aura: null };
+          tryItem = null; save(); sPop(); render(); return;
+        }
+        if (act === "pick-skin") {
+          var sk = SKINS.find(function (x) { return x.id === id; });
+          if (!sk) return;
+          if (state.ownedSkins.indexOf(id) !== -1) { state.skin = id; save(); sPop(); render(); return; }
+          if (state.coins < sk.p) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= sk.p; state.ownedSkins.push(id); state.skin = id; save(); sGood(); render(); return;
+        }
+        if (act === "pick-bg") {
+          var bg = BGS.find(function (x) { return x.id === id; });
+          if (!bg) return;
+          if (state.ownedBg.indexOf(id) !== -1) { state.bg = id; save(); sPop(); render(); return; }
+          if (state.coins < bg.p) { sSoft(); toast("Koin belum cukup!"); return; }
+          state.coins -= bg.p; state.ownedBg.push(id); state.bg = id; save(); sGood(); render(); return;
+        }
+        if (act === "mystery") {
+          if (state.mysteryDone) return;
+          if (state.coins < 50) { sSoft(); toast("Butuh 50 koin!"); return; }
+          var left = ACC.filter(function (a) { return !a.secret && state.ownedAcc.indexOf(a.id) === -1; });
+          state.mysteryDone = true;
+          if (!left.length) { state.coins += 30; save(); sGood(); toast("Semua item sudah dimiliki! +30 Koin"); render(); return; }
+          state.coins -= 50;
+          var pick = left[Math.floor(Math.random() * left.length)];
+          state.ownedAcc.push(pick.id);
+          state.eq[pick.s] = pick.id;
+          checkGearStickers();
+          save(); sWin(); burst(65); toast("Dapat: " + pick.n + "!"); render(); return;
+        }
+        if (act === "redeem") {
+          var ci = document.getElementById("code-in");
+          var code = (ci ? ci.value : "").trim().toUpperCase();
+          var r = CODES[code];
+          if (!r) { sSoft(); toast("Kode tidak dikenal."); return; }
+          if (state.redeemed.indexOf(code) !== -1) { sSoft(); toast("Kode sudah pernah diklaim."); return; }
+          state.redeemed.push(code);
+          state.coins += r.coins;
+          if (r.acc && state.ownedAcc.indexOf(r.acc) === -1) state.ownedAcc.push(r.acc);
+          checkGearStickers();
+          save(); sWin(); burst(65); toast(r.txt); render(); return;
+        }
+        if (act === "play-mult") {
+          var lv = Number(id);
+          var qs = [];
+          for (var i = 0; i < 3; i++) {
+            var a, b;
+            if (lv === 1) { a = Math.floor(Math.random() * 10) + 1; b = (i < 2) ? a : Math.floor(Math.random() * 8) + 2; }
+            else if (lv === 2) { a = Math.floor(Math.random() * 10) + 11; b = (i < 2) ? a : Math.floor(Math.random() * 9) + 5; }
+            else { a = Math.floor(Math.random() * 10) + 21; b = (i < 2) ? a : Math.floor(Math.random() * 9) + 4; }
+            var pr = a * b;
+            var op = makeNumOpts(pr).map(String);
+            qs.push({
+              q: (i === 1 && a === b) ? ("Tebak angka misteri: ? x ? = " + pr + " (angka sama)") : ("Berapa hasil " + a + " x " + b + " ?"),
+              o: (i === 1 && a === b) ? makeNumOpts(a).map(String) : op,
+              a: (i === 1 && a === b) ? -1 : op.indexOf(String(pr)),
+              h: (a === b ? squareHint(a) : "Pecah puluhan dan satuan supaya mudah."),
+              sq: (a === b ? a : null),
+              rawA: (i === 1 && a === b) ? String(a) : null
+            });
+            if (qs[i].a === -1) qs[i].a = qs[i].o.indexOf(qs[i].rawA);
+          }
+          game = { type: "kali", title: "Arena Perkalian", qs: qs, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "play-match") {
+          var nums = [];
+          while (nums.length < 4) {
+            var k = Math.floor(Math.random() * 20) + 2;
+            if (nums.indexOf(k) === -1) nums.push(k);
+          }
+          var cards = [];
+          nums.forEach(function (n) {
+            cards.push({ txt: n + "x" + n, val: n });
+            cards.push({ txt: String(n * n), val: n });
+          });
+          cards.sort(function () { return Math.random() - 0.5; });
+          game = { type: "match", title: "Pasangkan Kuadrat", cards: cards, pick: null, matched: [], earn: 0, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "match-tap") {
+          var idx = Number(id);
+          if (game.pick === null) { game.pick = idx; sPop(); render(); return; }
+          if (game.pick === idx) { game.pick = null; render(); return; }
+          var c1 = game.cards[game.pick];
+          var c2 = game.cards[idx];
+          if (c1.val === c2.val) {
+            game.matched.push(c1.val);
+            game.earn += 12;
+            state.coins += 12;
+            if (state.squares.indexOf(c1.val) === -1) state.squares.push(c1.val);
+            sGood(); toast("Cocok! +12 Koin");
+            if (game.matched.length === 4) {
+              game.done = true;
+              state.energy = Math.max(0, state.energy - 1);
+              unlockSticker("kali");
+              if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
+              if (state.squares.length >= 30) unlockSticker("kuad30");
+              save(); burst(55);
+            }
+          } else {
+            sSoft(); toast("Belum cocok, coba lagi ya!");
+          }
+          game.pick = null;
+          render(); return;
+        }
+        if (act === "play-bank") {
+          var src;
+          var title;
+          if (id === "sains") {
+            src = SAINS_BANK;
+            title = "Lab Sains Mini";
+          } else if (id === "bindo") {
+            src = bindoTopic === "all" ? BINDO_BANK : BINDO_BANK.filter(function (x) { return x.cat === bindoTopic; });
+            var bNames = { all: "Detektif Kata", makna: "Denotatif & Konotatif", wawancara: "Wawancara", ide: "Ide Pokok" };
+            title = bNames[bindoTopic] || "Detektif Kata";
+          } else {
+            src = mtkTopic === "all" ? MTK2_BANK : MTK2_BANK.filter(function (x) { return x.cat === mtkTopic; });
+            var mNames = { all: "Matematika Smstr 2", sudut: "Sudut & Busur", jam: "Sudut pada Jam", data: "Piktogram & Batang" };
+            title = mNames[mtkTopic] || "Matematika Smstr 2";
+          }
+          var qs2 = src.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 3).map(shuffleQ);
+          game = { type: id, title: title, qs: qs2, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "use-hint") { game.hint = true; sPop(); render(); return; }
+        if (act === "answer") {
+          var q = game.qs[game.idx];
+          if (Number(id) === q.a) {
+            var rew = game.hint ? 10 : 15;
+            state.coins += rew;
+            game.earn += rew;
+            game.ans = true;
+            if (q.sq && state.squares.indexOf(q.sq) === -1) {
+              state.squares.push(q.sq);
+              toast("Kartu Kuadrat " + q.sq + "x" + q.sq + " terbuka!");
+              if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
+              if (state.squares.length >= 30) unlockSticker("kuad30");
+            }
+            save(); sGood(); toast("Benar! +" + rew + " Koin"); render();
+          } else {
+            game.hint = true; sSoft(); toast("Hampir tepat! Lihat petunjuk lalu coba lagi ya."); render();
+          }
+          return;
+        }
+        if (act === "next-q") {
+          if (game.idx < game.qs.length - 1) { game.idx++; game.hint = false; game.ans = false; sPop(); render(); }
+          else {
+            game.done = true;
+            state.energy = Math.max(0, state.energy - 1);
+            if (game.type === "kali") unlockSticker("kali");
+            if (game.type === "mtk2") unlockSticker("mtk2");
+            if (game.type === "bindo") unlockSticker("kata");
+            if (game.type === "sains") {
+              unlockSticker("sains");
+              state.sainsRounds++;
+              if (state.sainsRounds >= 2) unlockAcc("kacamata_cahaya", "Kacamata Cahaya Neon");
+            }
+            save(); burst(50); render();
+          }
+          return;
+        }
+        if (act === "exit-game") { game = null; sPop(); render(); return; }
+
+        /* ===== BINGO HARIAN 3x3 ===== */
+        if (act === "tap-bingo") {
+          var gridB = getDailyBingoGrid();
+          var bi = gridB.find(function (x) { return x.id === id; });
+          if (!bi) return;
+          var ok = state.bingoDaily.indexOf(id) !== -1;
+          var rw = bi.free ? 10 : 15;
+          sPop();
+          document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr">' +
+            '<div style="font-size:44px">' + bi.i + '</div><h3 style="color:#0F766E;margin-top:6px">' + esc(bi.t) + '</h3>' +
+            (ok ? '<p class="sm b" style="color:#15803D;margin-top:10px">Sudah selesai hari ini! Mantap!</p>' :
+              '<p class="sm mut" style="margin-top:8px">' + (bi.free ? "Ketuk untuk klaim bonus kehadiran hari ini!" : "Sudah benar-benar dilakukan hari ini?") + '</p>' +
+              '<button type="button" class="btn btn-teal btn-full" style="margin-top:12px" data-action="claim-bingo" data-id="' + id + '">' + (bi.free ? "Klaim Hadir! (+" + rw + " Koin)" : "Sudah! (+" + rw + " Koin)") + '</button>') +
+            '<button type="button" class="btn btn-white btn-full sm" style="margin-top:8px" data-action="close-m">Tutup</button></div></div>';
+          return;
+        }
+        if (act === "claim-bingo") {
+          var gridC = getDailyBingoGrid();
+          var bc = gridC.find(function (x) { return x.id === id; });
+          if (!bc || state.bingoDaily.indexOf(id) !== -1) return;
+          var reward = bc.free ? 10 : 15;
+          state.bingoDaily.push(id);
+          state.bingoTotal++;
+          state.coins += reward;
+          sGood(); burst(30); toast("Hebat! +" + reward + " Koin");
+
+          var tk = todayKey(state.dayOffset);
+          var yk = todayKey(state.dayOffset - 1);
+          var newLine = false;
+          BLINES_3.forEach(function (ln, li) {
+            if (state.bingoDailyLines.indexOf(li) === -1 && ln.every(function (ci) { return state.bingoDaily.indexOf(gridC[ci].id) !== -1; })) {
+              state.bingoDailyLines.push(li);
+              state.bingoLinesTotal++;
+              state.coins += 30;
+              newLine = true;
+              unlockSticker("bingo1");
+              sWin(); burst(70); toast("BINGO 3 LURUS! +30 Koin!");
+            }
+          });
+          if (newLine && state.bingoLastLineDate !== tk) {
+            state.bingoStreak = (state.bingoLastLineDate === yk) ? (state.bingoStreak + 1) : 1;
+            state.bingoLastLineDate = tk;
+            if (state.bingoStreak >= 3) {
+              unlockSticker("streak3");
+              unlockAcc("aura_juara", "Aura Juara Liburan");
+            }
+          }
+          if (!state.bingoFullDone && state.bingoDaily.length >= 9) {
+            state.bingoFullDone = true;
+            state.coins += 50;
+            unlockAcc("aura_juara", "Aura Juara Liburan");
+            sWin(); burst(95); toast("BINGO PENUH 9/9! Bonus +50 Koin!");
+          }
+          if (state.bingoTotal >= 5) unlockSticker("mandiri");
+          save(); closeModal(); render(); return;
+        }
+
+        if (act === "sq-info") {
+          var n = Number(id);
+          var open = state.squares.indexOf(n) !== -1;
+          document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr"><h2>' + n + " x " + n + " = " + (open ? n * n : "???") + '</h2><div style="background:#FEF3C7;border-radius:12px;padding:10px;font-size:12.5px;font-weight:700;margin-top:10px">' + squareHint(n) + '</div><button type="button" class="btn btn-teal btn-full" style="margin-top:12px" data-action="close-m">Tutup</button></div></div>';
+          return;
+        }
+        if (act === "copy-bk") {
+          try { var bo = document.getElementById("bk-out"); if (bo) { bo.select(); document.execCommand("copy"); } toast("Kode disalin!"); } catch (e) { toast("Tahan teks untuk menyalin."); }
+          return;
+        }
+        if (act === "load-bk") {
+          try {
+            var val = document.getElementById("bk-in").value.trim().replace(/^PCV4-/, "");
+            var data = JSON.parse(decodeURIComponent(escape(atob(val))));
+            if (!data || !data.user) throw new Error("Invalid");
+            state = normalizeState(data);
+            save(); closeModal(); render(); toast("Progres berhasil dipulihkan!");
+          } catch (e) { toast("Kode cadangan tidak valid."); }
+          return;
+        }
+        if (act === "reset-data") {
+          if (!resetConfirm) { resetConfirm = true; openInfo(); return; }
+          storeDel(STORE_KEY); state = makeDefaultState(); game = null; tryItem = null; tab = "pet"; resetConfirm = false; closeModal(); render(); toast("Data direset."); return;
+        }
+        if (act === "dev") {
+          if (id === "coin") { state.coins += 100; toast("+100 Koin!"); }
+          else if (id === "xp60") { state.xp += 60; toast("+60 XP!"); }
+          else if (id === "stage") {
+            if (!state.hatched) { state.hatched = true; state.xp = Math.max(state.xp, 60); }
+            else if (state.xp < 200) state.xp = 200;
+            else if (state.xp < 400) state.xp = 400;
+            else state.xp = 700;
+            if (state.xp >= 700) unlockSticker("legend");
+            toast("Naik tahap: " + getStage().name);
+          } else if (id === "legend") { state.hatched = true; state.xp = 700; unlockSticker("legend"); burst(70); sWin(); toast("Wujud Legendaris terbuka!"); }
+          else if (id === "sleep") { state.forceSleep = !state.forceSleep; toast(state.forceSleep ? "Mode Tidur aktif." : "Pet bangun!"); }
+          else if (id === "day") {
+            state.dayOffset++;
+            state.lastDate = todayKey(state.dayOffset);
+            state.energy = MAX_ENERGY;
+            state.dailyXp = 0;
+            state.mysteryDone = false;
+            state.forceSleep = false;
+            state.bingoDaily = [];
+            state.bingoDailyLines = [];
+            state.bingoFullDone = false;
+            toast("Hari berganti! Energi & Bingo Harian direset.");
+          } else if (id === "allacc") {
+            state.ownedAcc = ACC.map(function (a) { return a.id; });
+            checkGearStickers();
+            toast("Semua " + ACC.length + " kostum & aksesoris terbuka!");
+          }
+          save(); closeModal(); render(); return;
+        }
+      });
+
+      /* =============== SAFE INIT =============== */
+      function init() {
+        try {
+          state = loadState();
+          render();
+        } catch (err) {
+          var app = document.getElementById("app");
+          if (app) {
+            app.innerHTML = '<div style="padding:24px;margin:20px;background:#FEE2E2;color:#991B1B;border:2px solid #FCA5A5;border-radius:18px;font-weight:700;">Terjadi kendala saat memuat: ' + esc(err && err.message ? err.message : err) + '</div>';
+          }
+        }
+      }
+
+      if (document.readyState !== "loading") init();
+      else document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
