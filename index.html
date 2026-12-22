@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pulau Ceria — Edisi Libur Panjang</title>
+  <title>Pulau Ceria v5 — Edisi Libur Panjang (Seimbang)</title>
   <style>
     :root {
       --cream: #FFFBF2;
@@ -423,6 +423,88 @@
     .a-flt { animation: flt 3s ease-in-out infinite; }
     .a-wob { animation: wob 1s ease-in-out infinite; transform-origin: center bottom; }
     .a-pls { animation: pls 1.3s ease-in-out infinite; }
+
+    /* v5 Balanced Mode & Enhancements */
+    .seg5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: #F1ECE1; padding: 4px; border-radius: 15px; }
+    .seg5 .sbtn { font-size: 10px; padding: 7px 2px; }
+    .hdr { gap: 4px; padding: 9px 10px; }
+    .hdr .ico-btn { width: 31px; height: 31px; font-size: 13px; flex-shrink: 0; }
+    .hdr .coin-chip { padding: 3px 8px; font-size: 11.5px; }
+    .boost-b {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(90deg, #FEF3C7, #FDE68A);
+      color: #B45309;
+      border: 1.5px solid #F59E0B;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .cap-b {
+      display: inline-flex;
+      align-items: center;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cap-b.full { background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C; }
+    .mini-thumb {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #F8FAFC, #F1F5F9);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .q-wrong { background: #FEE2E2 !important; border: 2px solid #EF4444 !important; color: #991B1B !important; opacity: 0.78 !important; }
+    .q-ok { background: #DCFCE7 !important; border: 2px solid #22C55E !important; color: #166534 !important; opacity: 1 !important; }
+    .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tri-pill {
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1.5px solid #CBD5E1;
+    }
+    .tri-pill.ok { background: #DCFCE7; color: #166534; border-color: #22C55E; }
+    .ang-range { width: 100%; accent-color: #0F766E; height: 28px; cursor: pointer; }
+    .wheel-wrap { position: relative; width: 220px; height: 220px; margin: 8px auto; }
+    .wheel-ptr {
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent;
+      border-top: 20px solid #E11D48; z-index: 3; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+    }
+    .wheel-disc {
+      width: 220px; height: 220px; border-radius: 50%; border: 5px solid #F59E0B;
+      transition: transform 2.4s cubic-bezier(0.18, 0.85, 0.25, 1);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.16);
+    }
+    .stat-bar { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+    .stat-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #F59E0B); border-radius: 999px; }
+    .sandbox-tag {
+      background: #EEF2FF; color: #4338CA; border: 1.5px solid #A5B4FC;
+      border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: 800; text-align: center;
+    }
+    .combo-chip {
+      background: linear-gradient(90deg, #FB7185, #F59E0B); color: #fff;
+      border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900;
+    }
+    .lock-note {
+      background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3;
+      border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 700; text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -459,8 +541,18 @@
         try { if (window.localStorage) window.localStorage.removeItem(k); } catch (e) {}
       }
 
+      if (!String.prototype.padStart) {
+        String.prototype.padStart = function (len, ch) {
+          var s = String(this); ch = ch || " ";
+          while (s.length < len) s = ch + s;
+          return s;
+        };
+      }
+      var GURU_PIN = "1234";
+      var MAX_PER_SUBJECT = 2;
       var audioCtx = null;
       function beep(freq, dur, delay) {
+        if (typeof state !== "undefined" && state && state.muted) return;
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
@@ -702,7 +794,10 @@
         { id: "salju_libur", n: "Kepingan Salju", s: "aura", r: "rare", p: 50, c1: "#E0F2FE", c2: "#38BDF8", t: "snow", nw: true },
         { id: "lampion_langit", n: "Lampion Langit", s: "aura", r: "epic", p: 85, c1: "#FB923C", c2: "#FDE047", t: "lanterns", nw: true },
         { id: "bintang_jatuh", n: "Hujan Bintang", s: "aura", r: "legendary", p: 135, c1: "#FDE047", c2: "#FFFFFF", t: "shooting", nw: true },
-        { id: "aura_pelangi", n: "Aura Pelangi", s: "aura", r: "epic", p: 95, c1: "#FB7185", c2: "#38BDF8", t: "rainbow_a", nw: true }
+        { id: "aura_pelangi", n: "Aura Pelangi", s: "aura", r: "epic", p: 95, c1: "#FB7185", c2: "#38BDF8", t: "rainbow_a", nw: true },
+        /* Baru v5: Item Rahasia Penyeimbang IPAS & B. Indonesia */
+        { id: "jas_lab", n: "Jas Lab Peneliti", s: "kostum", r: "limited", p: 0, secret: "Selesaikan 5 ronde Lab Sains", c1: "#FFFFFF", c2: "#38BDF8", t: "c_lab", nw: true },
+        { id: "kaca_detektif", n: "Kaca Pembesar Detektif", s: "samping", r: "limited", p: 0, secret: "Selesaikan 3 ronde B. Indonesia", c1: "#D97706", c2: "#BAE6FD", t: "magnifier", nw: true }
       ];
 
       var SKINS = [
@@ -909,94 +1004,146 @@
          Topik: Sudut (jenis & besar), Besar Sudut pada Jam, Pengolahan Data (Piktogram & Diagram Batang) */
       var MTK2_BANK = [
         /* --- Jenis Sudut (8 soal) --- */
-        { cat: "sudut", q: "Sudut yang besarnya kurang dari 90 derajat disebut sudut...", svg: angleSVG(45, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Ujungnya runcing seperti potongan pizza kecil." },
-        { cat: "sudut", q: "Perhatikan gambar! Sudut yang tepat 90 derajat disebut sudut...", svg: angleSVG(90, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 1, h: "Bentuknya tegak lurus seperti pojok buku tulis." },
-        { cat: "sudut", q: "Sudut 135 derajat pada gambar termasuk jenis sudut...", svg: angleSVG(135, "135°"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 2, h: "Besarnya di antara 90 derajat dan 180 derajat." },
-        { cat: "sudut", q: "Sudut 180 derajat yang membentuk garis lurus disebut sudut...", svg: angleSVG(180, "180°"), o: ["Lurus", "Tumpul", "Siku-siku", "Lancip"], a: 0, h: "Kedua kaki sudutnya membentuk satu garis mendatar." },
-        { cat: "sudut", q: "Sudut 220 derajat (lebih dari 180 derajat dan kurang dari 360 derajat) disebut sudut...", svg: angleSVG(220, "220°"), o: ["Lancip", "Tumpul", "Refleks", "Siku-siku"], a: 2, h: "Putarannya lebih lebar dari sudut lurus." },
-        { cat: "sudut", q: "Sudut sebesar 89 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Hati-hati! Apakah 89 masih kurang dari 90?" },
-        { cat: "sudut", q: "Sudut sebesar 91 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 2, h: "Sudah melewati 90 derajat meskipun hanya 1 derajat." },
-        { cat: "sudut", q: "Sudut yang terbentuk pada pojok pintu atau buku tulis adalah sudut...", o: ["Lancip (45°)", "Siku-siku (90°)", "Tumpul (120°)", "Lurus (180°)"], a: 1, h: "Kedua sisinya bertemu tegak lurus." },
+        { cat: "sudut", q: "Sudut yang besarnya kurang dari 90 derajat disebut sudut...", svg: angleSVG(45, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Ujungnya runcing seperti potongan pizza kecil.", f: "Rentang sudut lancip adalah antara 1° sampai 89°." },
+        { cat: "sudut", q: "Perhatikan gambar! Sudut yang tepat 90 derajat disebut sudut...", svg: angleSVG(90, "?"), o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 1, h: "Bentuknya tegak lurus seperti pojok buku tulis.", f: "Sudut siku-siku selalu tepat 90° (seperempat putaran)." },
+        { cat: "sudut", q: "Sudut 135 derajat pada gambar termasuk jenis sudut...", svg: angleSVG(135, "135°"), o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 2, h: "Besarnya di antara 90 derajat dan 180 derajat.", f: "90° < 135° < 180°, jadi termasuk sudut tumpul." },
+        { cat: "sudut", q: "Sudut 180 derajat yang membentuk garis lurus disebut sudut...", svg: angleSVG(180, "180°"), o: ["Lurus", "Tumpul", "Siku-siku", "Lancip"], a: 0, h: "Kedua kaki sudutnya membentuk satu garis mendatar.", f: "Sudut lurus tepat 180° atau setengah putaran penuh." },
+        { cat: "sudut", q: "Sudut 220 derajat (lebih dari 180 derajat dan kurang dari 360 derajat) disebut sudut...", svg: angleSVG(220, "220°"), o: ["Lancip", "Tumpul", "Refleks", "Siku-siku"], a: 2, h: "Putarannya lebih lebar dari sudut lurus.", f: "Sudut refleks berada di antara 181° sampai 359°." },
+        { cat: "sudut", q: "Sudut sebesar 89 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Lurus"], a: 0, h: "Hati-hati! Apakah 89 masih kurang dari 90?", f: "Karena 89° < 90°, tetap termasuk sudut lancip." },
+        { cat: "sudut", q: "Sudut sebesar 91 derajat termasuk jenis sudut...", o: ["Lancip", "Siku-siku", "Tumpul", "Refleks"], a: 2, h: "Sudah melewati 90 derajat meskipun hanya 1 derajat.", f: "Karena 91° > 90° dan < 180°, sudah masuk sudut tumpul." },
+        { cat: "sudut", q: "Sudut yang terbentuk pada pojok pintu atau buku tulis adalah sudut...", o: ["Lancip (45°)", "Siku-siku (90°)", "Tumpul (120°)", "Lurus (180°)"], a: 1, h: "Kedua sisinya bertemu tegak lurus.", f: "Bangun persegi panjang memiliki 4 sudut siku-siku (90°)." },
 
         /* --- Besar Sudut & Busur (8 soal) --- */
-        { cat: "sudut", q: "Besar sudut seperempat (1/4) putaran penuh adalah...", o: ["45 derajat", "90 derajat", "180 derajat", "360 derajat"], a: 1, h: "1 putaran penuh = 360°. Bagi 360 dengan 4." },
-        { cat: "sudut", q: "Besar sudut setengah (1/2) putaran penuh adalah...", o: ["90 derajat", "120 derajat", "180 derajat", "270 derajat"], a: 2, h: "Hitung 360° dibagi 2." },
-        { cat: "sudut", q: "Besar sudut satu putaran penuh adalah...", o: ["90 derajat", "180 derajat", "270 derajat", "360 derajat"], a: 3, h: "Seperti satu putaran jarum jam dari 12 kembali ke 12." },
-        { cat: "sudut", q: "Sudut siku-siku (90°) dibagi menjadi dua. Jika satu bagian 35°, besar sudut sisanya adalah...", o: ["45°", "55°", "65°", "145°"], a: 1, h: "Kurangkan 90° - 35°." },
-        { cat: "sudut", q: "Dua sudut membentuk garis lurus (180°). Jika satu sudut 65°, besar sudut pasangannya adalah...", o: ["25°", "105°", "115°", "125°"], a: 2, h: "Kurangkan 180° - 65°." },
-        { cat: "sudut", q: "Berapa besar sudut pelurus dari sudut 120° agar menjadi garis lurus?", o: ["40°", "60°", "80°", "150°"], a: 1, h: "Hitung 180° - 120°." },
-        { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(70, "?°", true), o: ["60°", "70°", "80°", "110°"], a: 1, h: "Mulai dari angka 0 di kanan, lalu ikuti garis merah." },
-        { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(130, "?°", true), o: ["50°", "120°", "130°", "150°"], a: 2, h: "Mulai dari 0 di kanan lalu melewati angka 90 dan 120." },
+        { cat: "sudut", q: "Besar sudut seperempat (1/4) putaran penuh adalah...", o: ["45 derajat", "90 derajat", "180 derajat", "360 derajat"], a: 1, h: "1 putaran penuh = 360°. Bagi 360 dengan 4.", f: "360° ÷ 4 = 90°." },
+        { cat: "sudut", q: "Besar sudut setengah (1/2) putaran penuh adalah...", o: ["90 derajat", "120 derajat", "180 derajat", "270 derajat"], a: 2, h: "Hitung 360° dibagi 2.", f: "360° ÷ 2 = 180°." },
+        { cat: "sudut", q: "Besar sudut satu putaran penuh adalah...", o: ["90 derajat", "180 derajat", "270 derajat", "360 derajat"], a: 3, h: "Seperti satu putaran jarum jam dari 12 kembali ke 12.", f: "Satu lingkaran penuh selalu bernilai 360°." },
+        { cat: "sudut", q: "Sudut siku-siku (90°) dibagi menjadi dua. Jika satu bagian 35°, besar sudut sisanya adalah...", o: ["45°", "55°", "65°", "145°"], a: 1, h: "Kurangkan 90° - 35°.", f: "90° − 35° = 55°." },
+        { cat: "sudut", q: "Dua sudut membentuk garis lurus (180°). Jika satu sudut 65°, besar sudut pasangannya adalah...", o: ["25°", "105°", "115°", "125°"], a: 2, h: "Kurangkan 180° - 65°.", f: "180° − 65° = 115°." },
+        { cat: "sudut", q: "Berapa besar sudut pelurus dari sudut 120° agar menjadi garis lurus?", o: ["40°", "60°", "80°", "150°"], a: 1, h: "Hitung 180° - 120°.", f: "180° − 120° = 60°." },
+        { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(70, "?°", true), o: ["60°", "70°", "80°", "110°"], a: 1, h: "Mulai dari angka 0 di kanan, lalu ikuti garis merah.", f: "Garis merah tepat sejajar tanda 70° dari nol kanan." },
+        { cat: "sudut", q: "Baca skala busur! Berapa besar sudut yang ditunjukkan garis merah?", svg: angleSVG(130, "?°", true), o: ["50°", "120°", "130°", "150°"], a: 2, h: "Mulai dari 0 di kanan lalu melewati angka 90 dan 120.", f: "Dari nol kanan melewati 90° lalu berhenti di 130°." },
 
         /* --- Besar Sudut pada Jam (10 soal) --- */
-        { cat: "jam", q: "Berapa besar sudut terkecil antara jarum pendek dan panjang pada pukul 03.00?", svg: clockSVG(3, 0), o: ["60°", "90°", "120°", "150°"], a: 1, h: "1 jarak angka = 30°. Dari 12 ke 3 ada 3 langkah (3 × 30°)." },
-        { cat: "jam", q: "Berapa besar sudut terkecil yang terbentuk pada pukul 02.00?", svg: clockSVG(2, 0), o: ["30°", "60°", "90°", "120°"], a: 1, h: "Jarak 12 ke 2 adalah 2 angka. Kalikan 2 × 30°." },
-        { cat: "jam", q: "Pada pukul 04.00, sudut yang terbentuk jarum jam adalah...", svg: clockSVG(4, 0), o: ["90° (siku-siku)", "120° (tumpul)", "150° (tumpul)", "60° (lancip)"], a: 1, h: "4 langkah × 30° = 120°. Lebih dari 90° berarti tumpul." },
-        { cat: "jam", q: "Berapa besar sudut pada pukul 06.00?", svg: clockSVG(6, 0), o: ["90°", "120°", "150°", "180°"], a: 3, h: "Jarum jam membentuk garis lurus (6 × 30°)." },
-        { cat: "jam", q: "Besar sudut terkecil pada pukul 01.00 adalah...", svg: clockSVG(1, 0), o: ["15°", "30°", "45°", "60°"], a: 1, h: "Lingkaran jam 360° dibagi 12 angka = 30° tiap 1 angka." },
-        { cat: "jam", q: "Berapa besar sudut TERKECIL antara dua jarum pada pukul 08.00?", svg: clockSVG(8, 0), o: ["90°", "120°", "150°", "240°"], a: 1, h: "Lihat sisi kuning yang pendek! Dari 8 ke 12 hanya 4 angka (4 × 30°)." },
-        { cat: "jam", q: "Berapa besar sudut TERKECIL yang terbentuk pada pukul 07.00?", svg: clockSVG(7, 0), o: ["120°", "150°", "180°", "210°"], a: 1, h: "Hitung jarak pendek dari angka 7 ke angka 12: ada 5 angka (5 × 30°)." },
-        { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 03.30?", svg: clockSVG(3, 30), o: ["60°", "75°", "90°", "105°"], a: 1, h: "Jarum pendek di tengah 3 dan 4 (15° dari 4). Tambah 4->5 (30°) + 5->6 (30°)." },
-        { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 09.30?", svg: clockSVG(9, 30), o: ["90°", "105°", "120°", "135°"], a: 1, h: "Dari 6 ke 9 = 90°, ditambah setengah angka (15°) karena menit di 30." },
-        { cat: "jam", q: "Berapa derajat pergeseran jarum jam saat berpindah dari angka 12 ke angka 5?", o: ["100°", "120°", "150°", "180°"], a: 2, h: "Ada 5 jarak angka. Kalikan 5 × 30°." },
+        { cat: "jam", q: "Berapa besar sudut terkecil antara jarum pendek dan panjang pada pukul 03.00?", svg: clockSVG(3, 0), o: ["60°", "90°", "120°", "150°"], a: 1, h: "1 jarak angka = 30°. Dari 12 ke 3 ada 3 langkah (3 × 30°).", f: "3 jarak angka × 30° = 90° (sudut siku-siku)." },
+        { cat: "jam", q: "Berapa besar sudut terkecil yang terbentuk pada pukul 02.00?", svg: clockSVG(2, 0), o: ["30°", "60°", "90°", "120°"], a: 1, h: "Jarak 12 ke 2 adalah 2 angka. Kalikan 2 × 30°.", f: "2 jarak angka × 30° = 60° (sudut lancip)." },
+        { cat: "jam", q: "Pada pukul 04.00, sudut yang terbentuk jarum jam adalah...", svg: clockSVG(4, 0), o: ["90° (siku-siku)", "120° (tumpul)", "150° (tumpul)", "60° (lancip)"], a: 1, h: "4 langkah × 30° = 120°. Lebih dari 90° berarti tumpul.", f: "4 jarak angka × 30° = 120° (sudut tumpul)." },
+        { cat: "jam", q: "Berapa besar sudut pada pukul 06.00?", svg: clockSVG(6, 0), o: ["90°", "120°", "150°", "180°"], a: 3, h: "Jarum jam membentuk garis lurus (6 × 30°).", f: "6 jarak angka × 30° = 180° (sudut lurus)." },
+        { cat: "jam", q: "Besar sudut terkecil pada pukul 01.00 adalah...", svg: clockSVG(1, 0), o: ["15°", "30°", "45°", "60°"], a: 1, h: "Lingkaran jam 360° dibagi 12 angka = 30° tiap 1 angka.", f: "1 jarak angka = 360° ÷ 12 = 30°." },
+        { cat: "jam", q: "Berapa besar sudut TERKECIL antara dua jarum pada pukul 08.00?", svg: clockSVG(8, 0), o: ["90°", "120°", "150°", "240°"], a: 1, h: "Lihat sisi kuning yang pendek! Dari 8 ke 12 hanya 4 angka (4 × 30°).", f: "Jarak pendek 8→12 = 4 angka; 4 × 30° = 120° (bukan 240°)." },
+        { cat: "jam", q: "Berapa besar sudut TERKECIL yang terbentuk pada pukul 07.00?", svg: clockSVG(7, 0), o: ["120°", "150°", "180°", "210°"], a: 1, h: "Hitung jarak pendek dari angka 7 ke angka 12: ada 5 angka (5 × 30°).", f: "Jarak pendek 7→12 = 5 angka; 5 × 30° = 150°." },
+        { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 03.30?", svg: clockSVG(3, 30), o: ["60°", "75°", "90°", "105°"], a: 1, h: "Jarum pendek di tengah 3 dan 4 (15° dari 4). Tambah 4->5 (30°) + 5->6 (30°).", f: "Jarum jam di 3,5 (105°), jarum menit di 6 (180°); selisih = 75°." },
+        { cat: "jam", q: "Tantangan! Berapa besar sudut terkecil pada pukul 09.30?", svg: clockSVG(9, 30), o: ["90°", "105°", "120°", "135°"], a: 1, h: "Dari 6 ke 9 = 90°, ditambah setengah angka (15°) karena menit di 30.", f: "Jarum jam di 9,5 (285°), jarum menit di 6 (180°); selisih = 105°." },
+        { cat: "jam", q: "Berapa derajat pergeseran jarum jam saat berpindah dari angka 12 ke angka 5?", o: ["100°", "120°", "150°", "180°"], a: 2, h: "Ada 5 jarak angka. Kalikan 5 × 30°.", f: "5 langkah × 30° = 150°." },
 
         /* --- Pengolahan Data: Piktogram (6 soal) --- */
-        { cat: "data", q: "Berdasarkan piktogram, berapa buku yang dipinjam pada hari Rabu?", svg: pictoSVG("Buku yang Dipinjam", "📘", "1 gambar 📘 = 5 buku", [{ lbl: "Senin", full: 4 }, { lbl: "Selasa", full: 3 }, { lbl: "Rabu", full: 5 }]), o: ["5 buku", "15 buku", "20 buku", "25 buku"], a: 3, h: "Hitung banyak gambar pada hari Rabu, lalu kalikan 5." },
-        { cat: "data", q: "Berapa jumlah SELURUH panen jeruk dari ketiga kebun?", svg: pictoSVG("Panen Jeruk", "🍊", "1 gambar 🍊 = 10 buah", [{ lbl: "Kebun A", full: 3 }, { lbl: "Kebun B", full: 5 }, { lbl: "Kebun C", full: 2 }]), o: ["10 buah", "50 buah", "90 buah", "100 buah"], a: 3, h: "Total gambar: 3 + 5 + 2 = 10 gambar. Kalikan dengan 10." },
-        { cat: "data", q: "Perhatikan gambar setengah! Berapa siswa yang berkunjung pada hari Selasa?", svg: pictoSVG("Pengunjung Perpustakaan", "👤", "1 penuh = 4 siswa · setengah = 2 siswa", [{ lbl: "Senin", full: 3 }, { lbl: "Selasa", full: 2, half: true }, { lbl: "Rabu", full: 4 }]), o: ["6 siswa", "8 siswa", "10 siswa", "12 siswa"], a: 2, h: "2 gambar penuh = 8 siswa. Tambah 1 gambar setengah = 2 siswa." },
-        { cat: "data", q: "Berdasarkan piktogram, berapa selisih siswa yang hobi Futsal dan Membaca?", svg: pictoSVG("Hobi Kelas 5", "⭐", "1 gambar ⭐ = 2 siswa", [{ lbl: "Futsal", full: 5 }, { lbl: "Membaca", full: 3 }, { lbl: "Melukis", full: 4 }]), o: ["2 siswa", "4 siswa", "6 siswa", "8 siswa"], a: 1, h: "Futsal = 5 × 2 = 10. Membaca = 3 × 2 = 6. Kurangkan 10 - 6." },
-        { cat: "data", q: "Pada piktogram, 1 gambar 🍦 mewakili 5 cone es krim. Jika terjual 30 cone, berapa gambar yang dibuat?", o: ["5 gambar", "6 gambar", "7 gambar", "25 gambar"], a: 1, h: "Bagi 30 dengan 5." },
-        { cat: "data", q: "Berapa selisih stiker milik Rani dan Dito?", svg: pictoSVG("Koleksi Stiker", "🌟", "1 penuh = 4 stiker · setengah = 2 stiker", [{ lbl: "Rani", full: 3, half: true }, { lbl: "Dito", full: 2 }, { lbl: "Sena", full: 3 }]), o: ["4 stiker", "6 stiker", "8 stiker", "10 stiker"], a: 1, h: "Rani = (3 × 4) + 2 = 14. Dito = 2 × 4 = 8. Hitung 14 - 8." },
+        { cat: "data", q: "Berdasarkan piktogram, berapa buku yang dipinjam pada hari Rabu?", svg: pictoSVG("Buku yang Dipinjam", "📘", "1 gambar 📘 = 5 buku", [{ lbl: "Senin", full: 4 }, { lbl: "Selasa", full: 3 }, { lbl: "Rabu", full: 5 }]), o: ["5 buku", "15 buku", "20 buku", "25 buku"], a: 3, h: "Hitung banyak gambar pada hari Rabu, lalu kalikan 5.", f: "5 gambar × 5 buku = 25 buku." },
+        { cat: "data", q: "Berapa jumlah SELURUH panen jeruk dari ketiga kebun?", svg: pictoSVG("Panen Jeruk", "🍊", "1 gambar 🍊 = 10 buah", [{ lbl: "Kebun A", full: 3 }, { lbl: "Kebun B", full: 5 }, { lbl: "Kebun C", full: 2 }]), o: ["10 buah", "50 buah", "90 buah", "100 buah"], a: 3, h: "Total gambar: 3 + 5 + 2 = 10 gambar. Kalikan dengan 10.", f: "(3 + 5 + 2) × 10 = 100 buah." },
+        { cat: "data", q: "Perhatikan gambar setengah! Berapa siswa yang berkunjung pada hari Selasa?", svg: pictoSVG("Pengunjung Perpustakaan", "👤", "1 penuh = 4 siswa · setengah = 2 siswa", [{ lbl: "Senin", full: 3 }, { lbl: "Selasa", full: 2, half: true }, { lbl: "Rabu", full: 4 }]), o: ["6 siswa", "8 siswa", "10 siswa", "12 siswa"], a: 2, h: "2 gambar penuh = 8 siswa. Tambah 1 gambar setengah = 2 siswa.", f: "2 penuh (8) + 1 setengah (2) = 10 siswa." },
+        { cat: "data", q: "Berdasarkan piktogram, berapa selisih siswa yang hobi Futsal dan Membaca?", svg: pictoSVG("Hobi Kelas 5", "⭐", "1 gambar ⭐ = 2 siswa", [{ lbl: "Futsal", full: 5 }, { lbl: "Membaca", full: 3 }, { lbl: "Melukis", full: 4 }]), o: ["2 siswa", "4 siswa", "6 siswa", "8 siswa"], a: 1, h: "Futsal = 5 × 2 = 10. Membaca = 3 × 2 = 6. Kurangkan 10 - 6.", f: "Futsal (10) − Membaca (6) = 4 siswa." },
+        { cat: "data", q: "Pada piktogram, 1 gambar 🍦 mewakili 5 cone es krim. Jika terjual 30 cone, berapa gambar yang dibuat?", o: ["5 gambar", "6 gambar", "7 gambar", "25 gambar"], a: 1, h: "Bagi 30 dengan 5.", f: "30 ÷ 5 = 6 gambar cone es krim." },
+        { cat: "data", q: "Berapa selisih stiker milik Rani dan Dito?", svg: pictoSVG("Koleksi Stiker", "🌟", "1 penuh = 4 stiker · setengah = 2 stiker", [{ lbl: "Rani", full: 3, half: true }, { lbl: "Dito", full: 2 }, { lbl: "Sena", full: 3 }]), o: ["4 stiker", "6 stiker", "8 stiker", "10 stiker"], a: 1, h: "Rani = (3 × 4) + 2 = 14. Dito = 2 × 4 = 8. Hitung 14 - 8.", f: "Rani (14) − Dito (8) = 6 stiker." },
 
         /* --- Pengolahan Data: Diagram Batang (6 soal) --- */
-        { cat: "data", q: "Berdasarkan diagram batang, berapa jumlah SELURUH siswa yang didata?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["40 siswa", "45 siswa", "50 siswa", "55 siswa"], a: 2, h: "Baca tiap batang (10 + 15 + 5 + 20) lalu jumlahkan." },
-        { cat: "data", q: "Dari diagram batang ini, buah apakah yang paling BANYAK disukai?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["Apel", "Jeruk", "Mangga", "Pisang"], a: 3, h: "Lihat batang yang paling tinggi." },
-        { cat: "data", q: "Berapa selisih hasil panen Padi dan Kedelai (dalam kg)?", svg: barSVG("Hasil Panen (kg)", 50, 10, [{ lbl: "Padi", val: 40, col: "#FBBF24" }, { lbl: "Jagung", val: 25, col: "#14B8A6" }, { lbl: "Kedelai", val: 15, col: "#A78BFA" }, { lbl: "Cabai", val: 30, col: "#FB7185" }]), o: ["15 kg", "20 kg", "25 kg", "30 kg"], a: 2, h: "Padi = 40 kg, Kedelai = 15 kg. Kurangkan 40 - 15." },
-        { cat: "data", q: "Pada hari apa pengunjung koperasi PALING SEDIKIT?", svg: barSVG("Pengunjung Koperasi", 40, 10, [{ lbl: "Sen", val: 20, col: "#38BDF8" }, { lbl: "Sel", val: 35, col: "#14B8A6" }, { lbl: "Rab", val: 15, col: "#FBBF24" }, { lbl: "Kam", val: 40, col: "#FB7185" }, { lbl: "Jum", val: 30, col: "#A78BFA" }]), o: ["Senin", "Selasa", "Rabu", "Jumat"], a: 2, h: "Cari batang yang paling pendek." },
-        { cat: "data", q: "Berapa jumlah poin lomba gabungan kelas 5B dan 5C?", svg: barSVG("Poin Lomba Kelas", 50, 10, [{ lbl: "5A", val: 30, col: "#38BDF8" }, { lbl: "5B", val: 45, col: "#14B8A6" }, { lbl: "5C", val: 35, col: "#FBBF24" }, { lbl: "5D", val: 20, col: "#FB7185" }]), o: ["65 poin", "75 poin", "80 poin", "85 poin"], a: 2, h: "5B = 45 (antara 40 dan 50), 5C = 35. Jumlahkan 45 + 35." },
-        { cat: "data", q: "Berapa lebih banyak jumlah Mobil daripada Bola?", svg: barSVG("Jumlah Mainan di Lemari", 16, 4, [{ lbl: "Bola", val: 8, col: "#38BDF8" }, { lbl: "Boneka", val: 12, col: "#F472B6" }, { lbl: "Robot", val: 6, col: "#A78BFA" }, { lbl: "Mobil", val: 14, col: "#F59E0B" }]), o: ["4 buah", "6 buah", "8 buah", "10 buah"], a: 1, h: "Mobil ada di tengah antara 12 dan 16 (14). Bola = 8. Kurangkan 14 - 8." }
+        { cat: "data", q: "Berdasarkan diagram batang, berapa jumlah SELURUH siswa yang didata?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["40 siswa", "45 siswa", "50 siswa", "55 siswa"], a: 2, h: "Baca tiap batang (10 + 15 + 5 + 20) lalu jumlahkan.", f: "10 + 15 + 5 + 20 = 50 siswa." },
+        { cat: "data", q: "Dari diagram batang ini, buah apakah yang paling BANYAK disukai?", svg: barSVG("Buah Favorit Kelas 5", 25, 5, [{ lbl: "Apel", val: 10, col: "#FB7185" }, { lbl: "Jeruk", val: 15, col: "#FBBF24" }, { lbl: "Mangga", val: 5, col: "#34D399" }, { lbl: "Pisang", val: 20, col: "#38BDF8" }]), o: ["Apel", "Jeruk", "Mangga", "Pisang"], a: 3, h: "Lihat batang yang paling tinggi.", f: "Pisang memiliki batang tertinggi yaitu 20 siswa." },
+        { cat: "data", q: "Berapa selisih hasil panen Padi dan Kedelai (dalam kg)?", svg: barSVG("Hasil Panen (kg)", 50, 10, [{ lbl: "Padi", val: 40, col: "#FBBF24" }, { lbl: "Jagung", val: 25, col: "#14B8A6" }, { lbl: "Kedelai", val: 15, col: "#A78BFA" }, { lbl: "Cabai", val: 30, col: "#FB7185" }]), o: ["15 kg", "20 kg", "25 kg", "30 kg"], a: 2, h: "Padi = 40 kg, Kedelai = 15 kg. Kurangkan 40 - 15.", f: "Padi (40 kg) − Kedelai (15 kg) = 25 kg." },
+        { cat: "data", q: "Pada hari apa pengunjung koperasi PALING SEDIKIT?", svg: barSVG("Pengunjung Koperasi", 40, 10, [{ lbl: "Sen", val: 20, col: "#38BDF8" }, { lbl: "Sel", val: 35, col: "#14B8A6" }, { lbl: "Rab", val: 15, col: "#FBBF24" }, { lbl: "Kam", val: 40, col: "#FB7185" }, { lbl: "Jum", val: 30, col: "#A78BFA" }]), o: ["Senin", "Selasa", "Rabu", "Jumat"], a: 2, h: "Cari batang yang paling pendek.", f: "Hari Rabu paling rendah yaitu 15 pengunjung." },
+        { cat: "data", q: "Berapa jumlah poin lomba gabungan kelas 5B dan 5C?", svg: barSVG("Poin Lomba Kelas", 50, 10, [{ lbl: "5A", val: 30, col: "#38BDF8" }, { lbl: "5B", val: 45, col: "#14B8A6" }, { lbl: "5C", val: 35, col: "#FBBF24" }, { lbl: "5D", val: 20, col: "#FB7185" }]), o: ["65 poin", "75 poin", "80 poin", "85 poin"], a: 2, h: "5B = 45 (antara 40 dan 50), 5C = 35. Jumlahkan 45 + 35.", f: "45 + 35 = 80 poin." },
+        { cat: "data", q: "Berapa lebih banyak jumlah Mobil daripada Bola?", svg: barSVG("Jumlah Mainan di Lemari", 16, 4, [{ lbl: "Bola", val: 8, col: "#38BDF8" }, { lbl: "Boneka", val: 12, col: "#F472B6" }, { lbl: "Robot", val: 6, col: "#A78BFA" }, { lbl: "Mobil", val: 14, col: "#F59E0B" }]), o: ["4 buah", "6 buah", "8 buah", "10 buah"], a: 1, h: "Mobil ada di tengah antara 12 dan 16 (14). Bola = 8. Kurangkan 14 - 8.", f: "Mobil (14) − Bola (8) = 6 buah." }
       ];
 
       /* Detektif Kata — Bahasa Indonesia Kelas 5 (32 soal)
          Topik: Makna Denotatif & Konotatif, Wawancara, Ide Pokok */
       var BINDO_BANK = [
         /* --- Denotatif & Konotatif (12 soal) --- */
-        { cat: "makna", q: "Makna kata yang sebenarnya sesuai arti di kamus disebut makna...", o: ["Denotatif", "Konotatif", "Kiasan", "Sinonim"], a: 0, h: "Ingat: D = Dasar / arti asli." },
-        { cat: "makna", q: "Makna kata kiasan atau bukan arti sebenarnya disebut makna...", o: ["Denotatif", "Konotatif", "Baku", "Lugas"], a: 1, h: "Ingat: K = Kiasan." },
-        { cat: "makna", q: "Saat pulang dari Bandung, Paman membawa buah tangan berupa bolu. Arti konotatif buah tangan adalah...", o: ["Buah yang dipegang", "Oleh-oleh", "Tangan yang manis", "Hadiah lomba"], a: 1, h: "Bukan buah sungguhan yang tumbuh di tangan!" },
-        { cat: "makna", q: "Manakah kalimat yang memakai makna DENOTATIF (sebenarnya)?", o: ["Rina memetik buah mangga yang sudah matang.", "Adik menjadi buah hati ayah dan ibu.", "Kabar itu menjadi buah bibir warga.", "Paman membawa buah tangan dari Bali."], a: 0, h: "Cari kalimat yang kata buah-nya benar-benar berarti buah tanaman." },
-        { cat: "makna", q: "Ayah banting tulang bekerja demi keluarga. Arti konotatif banting tulang adalah...", o: ["Jatuh dari tangga", "Bekerja keras", "Berolahraga pagi", "Mematahkan kayu"], a: 1, h: "Makna kiasan untuk usaha yang sangat sungguh-sungguh." },
-        { cat: "makna", q: "Manakah kalimat yang mengandung makna KONOTATIF (kiasan)?", o: ["Dina menjadi bintang kelas karena selalu tekun belajar.", "Bintang bersinar terang di langit malam.", "Tangan kanan Beni terluka saat jatuh.", "Ibu memetik bunga mawar merah di taman."], a: 0, h: "Mungkinkah seorang murid benar-benar benda langit di angkasa?" },
-        { cat: "makna", q: "Meskipun sering juara, Rafa tetap rendah hati. Arti ungkapan rendah hati adalah...", o: ["Tidak sombong", "Pendiam sekali", "Mudah sedih", "Badannya pendek"], a: 0, h: "Sifat terpuji saat memiliki prestasi." },
-        { cat: "makna", q: "Tangan kanan Beni terkilir saat bermain bola. Makna tangan kanan dalam kalimat itu adalah...", o: ["Denotatif (anggota tubuh sebenarnya)", "Konotatif (orang kepercayaan)", "Ungkapan sedih", "Kalimat perintah"], a: 0, h: "Apakah benar-benar tangan sebelah kanan yang terkilir?" },
-        { cat: "makna", q: "Pak Hasan adalah tangan kanan pemilik toko itu. Arti konotatif tangan kanan adalah...", o: ["Tangan yang kuat", "Orang kepercayaan", "Pegawai baru", "Penjaga pintu"], a: 1, h: "Orang yang selalu membantu dan dipercaya." },
-        { cat: "makna", q: "Setelah lama sepi pembeli, toko itu akhirnya gulung tikar. Arti gulung tikar adalah...", o: ["Membersihkan lantai", "Bangkrut atau tutup usaha", "Pindah ke desa", "Membuka cabang baru"], a: 1, h: "Kiasan yang dipakai saat sebuah usaha berhenti berjualan." },
-        { cat: "makna", q: "Rania yang kutu buku itu selalu membawa novel ke taman. Arti kutu buku adalah...", o: ["Hewan di rak buku", "Sangat gemar membaca", "Penjual buku bekas", "Suka merobek kertas"], a: 1, h: "Seseorang yang hampir selalu akrab dengan buku." },
-        { cat: "makna", q: "Saat menghadapi masalah sulit, kita sebaiknya tetap kepala dingin. Arti kepala dingin adalah...", o: ["Terkena air es", "Tenang dan tidak marah", "Pusing berat", "Suka melamun"], a: 1, h: "Lawan dari sifat cepat emosi atau panas hati." },
+        { cat: "makna", q: "Makna kata yang sebenarnya sesuai arti di kamus disebut makna...", o: ["Denotatif", "Konotatif", "Kiasan", "Sinonim"], a: 0, h: "Ingat: D = Dasar / arti asli.", f: "Denotatif = arti lurus/dasar sesuai kamus (KBBI)." },
+        { cat: "makna", q: "Makna kata kiasan atau bukan arti sebenarnya disebut makna...", o: ["Denotatif", "Konotatif", "Baku", "Lugas"], a: 1, h: "Ingat: K = Kiasan.", f: "Konotatif = arti kiasan yang bergantung pada konteks." },
+        { cat: "makna", q: "Saat pulang dari Bandung, Paman membawa buah tangan berupa bolu. Arti konotatif buah tangan adalah...", o: ["Buah yang dipegang", "Oleh-oleh", "Tangan yang manis", "Hadiah lomba"], a: 1, h: "Bukan buah sungguhan yang tumbuh di tangan!", f: "Buah tangan adalah ungkapan untuk oleh-oleh." },
+        { cat: "makna", q: "Manakah kalimat yang memakai makna DENOTATIF (sebenarnya)?", o: ["Rina memetik buah mangga yang sudah matang.", "Adik menjadi buah hati ayah dan ibu.", "Kabar itu menjadi buah bibir warga.", "Paman membawa buah tangan dari Bali."], a: 0, h: "Cari kalimat yang kata buah-nya benar-benar berarti buah tanaman.", f: "Kata \"buah mangga\" merujuk pada buah asli tanaman." },
+        { cat: "makna", q: "Ayah banting tulang bekerja demi keluarga. Arti konotatif banting tulang adalah...", o: ["Jatuh dari tangga", "Bekerja keras", "Berolahraga pagi", "Mematahkan kayu"], a: 1, h: "Makna kiasan untuk usaha yang sangat sungguh-sungguh.", f: "Banting tulang = bekerja sangat keras." },
+        { cat: "makna", q: "Manakah kalimat yang mengandung makna KONOTATIF (kiasan)?", o: ["Dina menjadi bintang kelas karena selalu tekun belajar.", "Bintang bersinar terang di langit malam.", "Tangan kanan Beni terluka saat jatuh.", "Ibu memetik bunga mawar merah di taman."], a: 0, h: "Mungkinkah seorang murid benar-benar benda langit di angkasa?", f: "Bintang kelas = siswa yang paling berprestasi." },
+        { cat: "makna", q: "Meskipun sering juara, Rafa tetap rendah hati. Arti ungkapan rendah hati adalah...", o: ["Tidak sombong", "Pendiam sekali", "Mudah sedih", "Badannya pendek"], a: 0, h: "Sifat terpuji saat memiliki prestasi.", f: "Rendah hati = tidak sombong (lawan dari tinggi hati)." },
+        { cat: "makna", q: "Tangan kanan Beni terkilir saat bermain bola. Makna tangan kanan dalam kalimat itu adalah...", o: ["Denotatif (anggota tubuh sebenarnya)", "Konotatif (orang kepercayaan)", "Ungkapan sedih", "Kalimat perintah"], a: 0, h: "Apakah benar-benar tangan sebelah kanan yang terkilir?", f: "Merujuk langsung ke bagian tubuh tangan sebelah kanan." },
+        { cat: "makna", q: "Pak Hasan adalah tangan kanan pemilik toko itu. Arti konotatif tangan kanan adalah...", o: ["Tangan yang kuat", "Orang kepercayaan", "Pegawai baru", "Penjaga pintu"], a: 1, h: "Orang yang selalu membantu dan dipercaya.", f: "Tangan kanan (kiasan) = orang kepercayaan." },
+        { cat: "makna", q: "Setelah lama sepi pembeli, toko itu akhirnya gulung tikar. Arti gulung tikar adalah...", o: ["Membersihkan lantai", "Bangkrut atau tutup usaha", "Pindah ke desa", "Membuka cabang baru"], a: 1, h: "Kiasan yang dipakai saat sebuah usaha berhenti berjualan.", f: "Gulung tikar = usaha tutup atau bangkrut." },
+        { cat: "makna", q: "Rania yang kutu buku itu selalu membawa novel ke taman. Arti kutu buku adalah...", o: ["Hewan di rak buku", "Sangat gemar membaca", "Penjual buku bekas", "Suka merobek kertas"], a: 1, h: "Seseorang yang hampir selalu akrab dengan buku.", f: "Kutu buku = orang yang sangat hobi membaca." },
+        { cat: "makna", q: "Saat menghadapi masalah sulit, kita sebaiknya tetap kepala dingin. Arti kepala dingin adalah...", o: ["Terkena air es", "Tenang dan tidak marah", "Pusing berat", "Suka melamun"], a: 1, h: "Lawan dari sifat cepat emosi atau panas hati.", f: "Kepala dingin = tetap tenang dan tidak mudah marah." },
 
         /* --- Wawancara (10 soal) --- */
-        { cat: "wawancara", q: "Orang yang bertugas mengajukan pertanyaan dalam kegiatan wawancara disebut...", o: ["Pewawancara", "Narasumber", "Penulis", "Penonton"], a: 0, h: "Kata kerjanya adalah mewawancarai." },
-        { cat: "wawancara", q: "Orang yang memberi jawaban atau informasi dalam wawancara disebut...", o: ["Pewawancara", "Narasumber", "Moderator", "Penyair"], a: 1, h: "Artinya: sumber dari informasi/cerita." },
-        { cat: "wawancara", q: "Dalam rumus kata tanya ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana), huruf K berarti...", o: ["Kapan", "Ke mana", "Kenapa", "Kelompok"], a: 0, h: "Digunakan untuk menanyakan waktu kejadian." },
-        { cat: "wawancara", q: "Untuk menanyakan ALASAN suatu peristiwa terjadi, kata tanya yang tepat adalah...", o: ["Mengapa", "Siapa", "Kapan", "Di mana"], a: 0, h: "Jawabannya biasanya diawali kata 'karena'." },
-        { cat: "wawancara", q: "Untuk menanyakan CARA atau proses membuat sesuatu, kita menggunakan kata tanya...", o: ["Bagaimana", "Siapa", "Berapa", "Kapan"], a: 0, h: "Cocok saat menanyakan langkah-langkah kegiatan." },
-        { cat: "wawancara", q: "Pertanyaan yang paling tepat untuk mewawancarai seorang dokter hewan adalah...", o: ["Bagaimana cara merawat kucing agar tetap sehat?", "Berapa harga tiket bioskop hari ini?", "Siapa pencetak gol di pertandingan tadi?", "Kapan jadwal keberangkatan kereta api?"], a: 0, h: "Pertanyaan harus sesuai bidang keahlian narasumber." },
-        { cat: "wawancara", q: "Sikap sopan yang dilakukan SEBELUM memulai wawancara adalah...", o: ["Mengucapkan salam, mengenalkan diri, dan meminta izin", "Langsung bertanya tanpa menyapa", "Memotong pembicaraan narasumber", "Bermain HP sambil menunggu"], a: 0, h: "Narasumber akan senang bila dihargai sejak awal." },
-        { cat: "wawancara", q: "Hal penting yang dilakukan SAAT wawancara agar informasi tidak terlupa adalah...", o: ["Mencatat atau merekam jawaban dengan izin", "Menebak-nebak jawaban sendiri", "Menghafal semua tanpa mencatat", "Pergi sebelum selesai"], a: 0, h: "Siapkan buku catatan atau alat rekam." },
-        { cat: "wawancara", q: "Hal yang wajib dilakukan SETELAH wawancara selesai adalah...", o: ["Mengucapkan terima kasih dan berpamitan sopan", "Langsung pergi begitu saja", "Menertawakan jawaban narasumber", "Menyimpan catatan tanpa dibaca"], a: 0, h: "Hargai waktu yang sudah diberikan narasumber." },
-        { cat: "wawancara", q: "Untuk menanyakan TEMPAT narasumber bekerja, kata tanya yang tepat adalah...", o: ["Di mana", "Mengapa", "Siapa", "Kapan"], a: 0, h: "Huruf D dalam rumus ADIKSIMBA." },
+        { cat: "wawancara", q: "Orang yang bertugas mengajukan pertanyaan dalam kegiatan wawancara disebut...", o: ["Pewawancara", "Narasumber", "Penulis", "Penonton"], a: 0, h: "Kata kerjanya adalah mewawancarai.", f: "Penanya = pewawancara; penjawab = narasumber." },
+        { cat: "wawancara", q: "Orang yang memberi jawaban atau informasi dalam wawancara disebut...", o: ["Pewawancara", "Narasumber", "Moderator", "Penyair"], a: 1, h: "Artinya: sumber dari informasi/cerita.", f: "Narasumber adalah sumber fakta atau cerita." },
+        { cat: "wawancara", q: "Dalam rumus kata tanya ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana), huruf K berarti...", o: ["Kapan", "Ke mana", "Kenapa", "Kelompok"], a: 0, h: "Digunakan untuk menanyakan waktu kejadian.", f: "ADIKSIMBA: Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana." },
+        { cat: "wawancara", q: "Untuk menanyakan ALASAN suatu peristiwa terjadi, kata tanya yang tepat adalah...", o: ["Mengapa", "Siapa", "Kapan", "Di mana"], a: 0, h: "Jawabannya biasanya diawali kata 'karena'.", f: "Mengapa/kenapa dipakai untuk mencari sebab atau alasan." },
+        { cat: "wawancara", q: "Untuk menanyakan CARA atau proses membuat sesuatu, kita menggunakan kata tanya...", o: ["Bagaimana", "Siapa", "Berapa", "Kapan"], a: 0, h: "Cocok saat menanyakan langkah-langkah kegiatan.", f: "Bagaimana menanyakan proses, keadaan, atau langkah." },
+        { cat: "wawancara", q: "Pertanyaan yang paling tepat untuk mewawancarai seorang dokter hewan adalah...", o: ["Bagaimana cara merawat kucing agar tetap sehat?", "Berapa harga tiket bioskop hari ini?", "Siapa pencetak gol di pertandingan tadi?", "Kapan jadwal keberangkatan kereta api?"], a: 0, h: "Pertanyaan harus sesuai bidang keahlian narasumber.", f: "Topik kesehatan hewan sesuai profesi dokter hewan." },
+        { cat: "wawancara", q: "Sikap sopan yang dilakukan SEBELUM memulai wawancara adalah...", o: ["Mengucapkan salam, mengenalkan diri, dan meminta izin", "Langsung bertanya tanpa menyapa", "Memotong pembicaraan narasumber", "Bermain HP sambil menunggu"], a: 0, h: "Narasumber akan senang bila dihargai sejak awal.", f: "Etika awal: salam, perkenalan, jelaskan tujuan, dan minta izin." },
+        { cat: "wawancara", q: "Hal penting yang dilakukan SAAT wawancara agar informasi tidak terlupa adalah...", o: ["Mencatat atau merekam jawaban dengan izin", "Menebak-nebak jawaban sendiri", "Menghafal semua tanpa mencatat", "Pergi sebelum selesai"], a: 0, h: "Siapkan buku catatan atau alat rekam.", f: "Catatan atau rekaman membantu menjaga keakuratan laporan." },
+        { cat: "wawancara", q: "Hal yang wajib dilakukan SETELAH wawancara selesai adalah...", o: ["Mengucapkan terima kasih dan berpamitan sopan", "Langsung pergi begitu saja", "Menertawakan jawaban narasumber", "Menyimpan catatan tanpa dibaca"], a: 0, h: "Hargai waktu yang sudah diberikan narasumber.", f: "Akhiri wawancara dengan terima kasih dan salam perpisahan." },
+        { cat: "wawancara", q: "Untuk menanyakan TEMPAT narasumber bekerja, kata tanya yang tepat adalah...", o: ["Di mana", "Mengapa", "Siapa", "Kapan"], a: 0, h: "Huruf D dalam rumus ADIKSIMBA.", f: "Di mana digunakan untuk menanyakan lokasi/tempat." },
 
         /* --- Ide Pokok (10 soal) --- */
-        { cat: "ide", q: "Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut...", o: ["Ide pokok", "Kalimat penjelas", "Kata hubung", "Tanda baca"], a: 0, h: "Disebut juga gagasan pokok atau pikiran utama." },
-        { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AWAL paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Campuran", "Narasi"], a: 0, h: "Ingat: D = Depan (awal)." },
-        { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AKHIR paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Deskriptif", "Persuasif"], a: 1, h: "Kalimat utamanya berisi simpulan di bagian belakang." },
-        { cat: "ide", q: "Bacalah: 'Membaca 15 menit saat liburan memberi banyak manfaat. Kosakata bertambah, imajinasi berkembang, dan pikiran segar.' Ide pokoknya adalah...", o: ["Manfaat membaca saat liburan", "Daftar harga buku cerita", "Jadwal tidur selama libur", "Cara menyimpan buku di lemari"], a: 0, h: "Lihat inti yang dijelaskan pada kalimat pertama." },
-        { cat: "ide", q: "Bacalah: 'Indonesia memiliki beragam rumah adat. Di Sumatra Barat ada Rumah Gadang, di Jawa ada Joglo, dan di Papua ada Honai.' Ide pokoknya adalah...", o: ["Keberagaman rumah adat di Indonesia", "Bahan pembuat atap rumah", "Sejarah Kerajaan Majapahit", "Nama provinsi di pulau Jawa"], a: 0, h: "Semua kalimat contoh membicarakan rumah adat daerah." },
-        { cat: "ide", q: "Bacalah: 'Olahraga pagi menyehatkan badan. Joging membuat jantung kuat. Peregangan menjaga tubuh tetap lentur.' Kalimat utamanya adalah...", o: ["Olahraga pagi menyehatkan badan.", "Joging membuat jantung kuat.", "Peregangan menjaga tubuh tetap lentur.", "Tubuh membutuhkan istirahat malam."], a: 0, h: "Cari kalimat paling umum yang mencakup kedua kalimat lain." },
-        { cat: "ide", q: "Bacalah: 'Sampah plastik sulit terurai tanah. Sungai sering tersumbat oleh sampah. Oleh karena itu, kita harus mengurangi penggunaan plastik.' Ide pokoknya adalah...", o: ["Ajakan mengurangi penggunaan plastik", "Cara membuat mainan dari kayu", "Warna plastik yang disukai", "Jenis ikan yang hidup di sungai"], a: 0, h: "Perhatikan kalimat simpulan di akhir paragraf (induktif)." },
-        { cat: "ide", q: "Bacalah: 'Setiap pagi Dina merapikan kasur. Ia menyapu kamar dan mencuci piring sendiri. Sungguh, Dina adalah anak yang mandiri.' Ide pokoknya adalah...", o: ["Dina adalah anak yang mandiri", "Jenis sabun untuk mencuci piring", "Harga tempat tidur baru", "Jadwal pelajaran di sekolah"], a: 0, h: "Kalimat terakhir menyimpulkan sikap Dina." },
-        { cat: "ide", q: "Kalimat yang bertugas merinci atau memberi contoh untuk mendukung kalimat utama disebut...", o: ["Kalimat penjelas", "Kalimat utama", "Ide pokok", "Judul bacaan"], a: 0, h: "Biasanya berisi rincian, bukti, atau contoh." },
-        { cat: "ide", q: "Bacalah: 'Menanam pohon di sekitar rumah sangat berguna. Pohon menghasilkan oksigen segar. Akar pohon juga membantu menyerap air hujan.' Ide pokoknya adalah...", o: ["Kegunaan menanam pohon di sekitar rumah", "Cara menjual buah di pasar", "Jenis tanah di pegunungan", "Bahaya musim kemarau panjang"], a: 0, h: "Kalimat kedua dan ketiga menjelaskan manfaat pohon." }
+        { cat: "ide", q: "Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut...", o: ["Ide pokok", "Kalimat penjelas", "Kata hubung", "Tanda baca"], a: 0, h: "Disebut juga gagasan pokok atau pikiran utama.", f: "Satu paragraf yang baik hanya memiliki satu ide pokok." },
+        { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AWAL paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Campuran", "Narasi"], a: 0, h: "Ingat: D = Depan (awal).", f: "Ingat: D = Deduktif = Depan (awal paragraf)." },
+        { cat: "ide", q: "Paragraf yang kalimat utamanya berada di AKHIR paragraf disebut paragraf...", o: ["Deduktif", "Induktif", "Deskriptif", "Persuasif"], a: 1, h: "Kalimat utamanya berisi simpulan di bagian belakang.", f: "Paragraf induktif menyajikan rincian dulu, simpulan di akhir." },
+        { cat: "ide", q: "Bacalah: 'Membaca 15 menit saat liburan memberi banyak manfaat. Kosakata bertambah, imajinasi berkembang, dan pikiran segar.' Ide pokoknya adalah...", o: ["Manfaat membaca saat liburan", "Daftar harga buku cerita", "Jadwal tidur selama libur", "Cara menyimpan buku di lemari"], a: 0, h: "Lihat inti yang dijelaskan pada kalimat pertama.", f: "Kalimat pertama langsung menyatakan manfaat membaca." },
+        { cat: "ide", q: "Bacalah: 'Indonesia memiliki beragam rumah adat. Di Sumatra Barat ada Rumah Gadang, di Jawa ada Joglo, dan di Papua ada Honai.' Ide pokoknya adalah...", o: ["Keberagaman rumah adat di Indonesia", "Bahan pembuat atap rumah", "Sejarah Kerajaan Majapahit", "Nama provinsi di pulau Jawa"], a: 0, h: "Semua kalimat contoh membicarakan rumah adat daerah.", f: "Semua kalimat pendukung memberi contoh rumah adat Nusantara." },
+        { cat: "ide", q: "Bacalah: 'Olahraga pagi menyehatkan badan. Joging membuat jantung kuat. Peregangan menjaga tubuh tetap lentur.' Kalimat utamanya adalah...", o: ["Olahraga pagi menyehatkan badan.", "Joging membuat jantung kuat.", "Peregangan menjaga tubuh tetap lentur.", "Tubuh membutuhkan istirahat malam."], a: 0, h: "Cari kalimat paling umum yang mencakup kedua kalimat lain.", f: "Joging & peregangan adalah contoh rincian dari kalimat pertama." },
+        { cat: "ide", q: "Bacalah: 'Sampah plastik sulit terurai tanah. Sungai sering tersumbat oleh sampah. Oleh karena itu, kita harus mengurangi penggunaan plastik.' Ide pokoknya adalah...", o: ["Ajakan mengurangi penggunaan plastik", "Cara membuat mainan dari kayu", "Warna plastik yang disukai", "Jenis ikan yang hidup di sungai"], a: 0, h: "Perhatikan kalimat simpulan di akhir paragraf (induktif).", f: "Simpulan ajakan di akhir (\"Oleh karena itu...\") jadi ide pokok." },
+        { cat: "ide", q: "Bacalah: 'Setiap pagi Dina merapikan kasur. Ia menyapu kamar dan mencuci piring sendiri. Sungguh, Dina adalah anak yang mandiri.' Ide pokoknya adalah...", o: ["Dina adalah anak yang mandiri", "Jenis sabun untuk mencuci piring", "Harga tempat tidur baru", "Jadwal pelajaran di sekolah"], a: 0, h: "Kalimat terakhir menyimpulkan sikap Dina.", f: "Kalimat penutup menyimpulkan sifat mandiri Dina." },
+        { cat: "ide", q: "Kalimat yang bertugas merinci atau memberi contoh untuk mendukung kalimat utama disebut...", o: ["Kalimat penjelas", "Kalimat utama", "Ide pokok", "Judul bacaan"], a: 0, h: "Biasanya berisi rincian, bukti, atau contoh.", f: "Kalimat penjelas berfungsi memperjelas kalimat utama." },
+        { cat: "ide", q: "Bacalah: 'Menanam pohon di sekitar rumah sangat berguna. Pohon menghasilkan oksigen segar. Akar pohon juga membantu menyerap air hujan.' Ide pokoknya adalah...", o: ["Kegunaan menanam pohon di sekitar rumah", "Cara menjual buah di pasar", "Jenis tanah di pegunungan", "Bahaya musim kemarau panjang"], a: 0, h: "Kalimat kedua dan ketiga menjelaskan manfaat pohon.", f: "Oksigen dan resapan air adalah rincian kegunaan pohon." }
+      ];
+
+
+      /* v5: Pasangkan Kiasan (12 pasang ungkapan B. Indonesia) */
+      var IDIOM_PAIRS = [
+        { u: "Buah tangan", m: "Oleh-oleh" },
+        { u: "Banting tulang", m: "Bekerja keras" },
+        { u: "Kutu buku", m: "Gemar membaca" },
+        { u: "Rendah hati", m: "Tidak sombong" },
+        { u: "Kepala dingin", m: "Tenang & sabar" },
+        { u: "Tangan kanan", m: "Orang kepercayaan" },
+        { u: "Gulung tikar", m: "Bangkrut / tutup usaha" },
+        { u: "Bintang kelas", m: "Murid berprestasi" },
+        { u: "Buah hati", m: "Anak kesayangan" },
+        { u: "Buah bibir", m: "Bahan pembicaraan" },
+        { u: "Angkat kaki", m: "Pergi dari suatu tempat" },
+        { u: "Lapang dada", m: "Sabar dan ikhlas" }
+      ];
+
+      /* v5: Kilat Benar / Salah (12 kartu cepat campur 3 mapel) */
+      var TF_BANK = [
+        { subj: "ipas", q: "Cahaya matahari dapat menembus benda bening seperti kaca jernih.", a: true, f: "Kayu dan tembok adalah benda gelap yang menghalangi cahaya." },
+        { subj: "ipas", q: "Bunyi dapat merambat dengan cepat di ruang hampa luar angkasa.", a: false, f: "Bunyi membutuhkan medium (padat, cair, atau gas) untuk merambat." },
+        { subj: "ipas", q: "Spion mobil memakai cermin cembung agar pandangan ke belakang lebih luas.", a: true, f: "Bagian belakang sendok besi juga bekerja mirip cermin cembung!" },
+        { subj: "ipas", q: "Pada rantai makanan Padi -> Belalang -> Katak, belalang adalah produsen.", a: false, f: "Produsen selalu tumbuhan hijau (padi); belalang adalah konsumen tingkat 1." },
+        { subj: "bindo", q: "Kalimat 'Paman membawa buah tangan dari Bali' memakai makna denotatif.", a: false, f: "Buah tangan bermakna oleh-oleh, sehingga termasuk makna konotatif (kiasan)." },
+        { subj: "bindo", q: "Dalam rumus ADIKSIMBA, kata tanya 'Kapan' digunakan untuk menanyakan waktu.", a: true, f: "A=Apa, D=Di mana, K=Kapan, S=Siapa, M=Mengapa, Ba=Bagaimana." },
+        { subj: "bindo", q: "Paragraf induktif memiliki kalimat utama di bagian akhir paragraf.", a: true, f: "Ingat: Deduktif di Depan (awal), Induktif di akhir (simpulan)." },
+        { subj: "bindo", q: "Orang yang memberi jawaban dalam wawancara disebut pewawancara.", a: false, f: "Pemberi jawaban disebut narasumber; penanya disebut pewawancara." },
+        { subj: "mtk", q: "Sudut sebesar 91 derajat termasuk jenis sudut tumpul.", a: true, f: "Sudut tumpul bernilai lebih dari 90° dan kurang dari 180°." },
+        { subj: "mtk", q: "Besar sudut terkecil jarum jam pada pukul 03.00 adalah 120 derajat.", a: false, f: "Dari angka 12 ke 3 ada 3 langkah: 3 × 30° = 90° (siku-siku)." },
+        { subj: "mtk", q: "Pada piktogram berskala 1 bintang = 5 siswa, 4 bintang berarti 20 siswa.", a: true, f: "Kalikan jumlah gambar dengan skala: 4 × 5 = 20 siswa." },
+        { subj: "mtk", q: "Besar sudut lurus sama dengan setengah putaran penuh (180 derajat).", a: true, f: "Satu putaran penuh = 360°; setengahnya = 180°." }
+      ];
+
+      /* v5: Hadiah Roda Keberuntungan Harian */
+      var WHEEL_PRIZES = [
+        { lbl: "+20 Koin", type: "coin", val: 20, col: "#FDE68A" },
+        { lbl: "+20 XP", type: "xp", val: 20, col: "#BAE6FD" },
+        { lbl: "+35 Koin", type: "coin", val: 35, col: "#BBF7D0" },
+        { lbl: "+1 Hati", type: "heart", val: 1, col: "#FECDD3" },
+        { lbl: "+50 Koin", type: "coin", val: 50, col: "#DDD6FE" },
+        { lbl: "+30 XP", type: "xp", val: 30, col: "#FED7AA" }
+      ];
+
+      var PET_LINES = [
+        "Semangat liburan, {u}! Yuk jelajahi 3 pulau hari ini!",
+        "Teka-teki: Aku punya jarum tapi tak bisa menjahit. Apa hayo? (Jam!)",
+        "Fakta seru: cahaya bergerak 300.000 km tiap detik!",
+        "Cek Buku Ungkapan Detektif & Album Fakta Sains di tombol piala!",
+        "Istirahat mata sebentar yuk: pandang benda jauh 20 detik!",
+        "Trik cepat kuadrat akhiran 5: 25² = (2×3) tempel 25 = 625!"
       ];
 
       /* Bingo Harian 3x3 — Pool 28 Kebiasaan Sehat & Anak Mandiri */
@@ -1054,7 +1201,10 @@
         { id: "streak3", n: "Rajin Harian", i: "🔥", d: "Streak Bingo 3 hari" },
         { id: "gaya", n: "Kolektor Gaya", i: "🛍️", d: "Miliki 5 aksesoris/kostum" },
         { id: "kostum10", n: "Sultan Pulau", i: "💎", d: "Miliki 10 aksesoris/kostum" },
-        { id: "legend", n: "Juara Liburan", i: "🏆", d: "Capai wujud Legendaris" }
+        { id: "legend", n: "Juara Liburan", i: "🏆", d: "Capai wujud Legendaris" },
+        { id: "triathlon", n: "Juara 3 Pulau", i: "🧭", d: "Klaim Peti Misi 3 Pulau" },
+        { id: "kata3", n: "Detektif Ulung", i: "🔎", d: "Selesaikan 3 ronde B. Indonesia" },
+        { id: "sains5", n: "Ilmuwan Cilik", i: "🧪", d: "Selesaikan 5 ronde Lab Sains" }
       ];
 
       /* =============== STATE =============== */
@@ -1088,7 +1238,14 @@
           onb: false, user: "", species: "kucing", pet: "Mochi",
           coins: 50, xp: 0, hatched: false,
           energy: MAX_ENERGY, dailyXp: 0, lastDate: todayKey(0), dayOffset: 0, forceSleep: false,
-          mysteryDone: false, sainsRounds: 0,
+          mysteryDone: false, sainsRounds: 0, bindoRounds: 0, muted: false,
+          dailyPlayed: { mtk: 0, ipas: 0, bindo: 0, campur: 0 },
+          dailyDone: { mtk: false, ipas: false, bindo: false },
+          triathlonClaimed: false,
+          wheelDone: false, wheelBonus: 0,
+          cravingClaimed: false,
+          idiomsMastered: [], sainsFacts: [],
+          stats: { rounds: { mtk: 0, ipas: 0, bindo: 0, campur: 0 }, firstTry: {}, missed: [] },
           ownedAcc: [],
           eq: { kostum: null, kepala: null, wajah: null, punggung: null, teman: null, samping: null, aura: null },
           ownedSkins: ["alami"], skin: "alami",
@@ -1102,33 +1259,48 @@
           stickers: ["mulai"]
         };
       }
+      function resetDailyFields(s) {
+        s.energy = MAX_ENERGY;
+        s.dailyXp = 0;
+        s.mysteryDone = false;
+        s.forceSleep = false;
+        s.bingoDaily = [];
+        s.bingoDailyLines = [];
+        s.bingoFullDone = false;
+        s.dailyPlayed = { mtk: 0, ipas: 0, bindo: 0, campur: 0 };
+        s.dailyDone = { mtk: false, ipas: false, bindo: false };
+        s.triathlonClaimed = false;
+        s.wheelDone = false;
+        s.cravingClaimed = false;
+      }
       function normalizeState(p) {
         var def = makeDefaultState();
-        var s = Object.assign({}, def, p || {}, { eq: Object.assign({}, def.eq, (p && p.eq) || {}) });
-        if (!Array.isArray(s.bingo)) s.bingo = [];
-        if (!Array.isArray(s.bingoLines)) s.bingoLines = [];
-        if (!Array.isArray(s.bingoDaily)) s.bingoDaily = [];
-        if (!Array.isArray(s.bingoDailyLines)) s.bingoDailyLines = [];
-        if (!Array.isArray(s.ownedAcc)) s.ownedAcc = [];
+        var s = Object.assign({}, def, p || {}, {
+          eq: Object.assign({}, def.eq, (p && p.eq) || {}),
+          dailyPlayed: Object.assign({}, def.dailyPlayed, (p && p.dailyPlayed) || {}),
+          dailyDone: Object.assign({}, def.dailyDone, (p && p.dailyDone) || {}),
+          stats: {
+            rounds: Object.assign({}, def.stats.rounds, (p && p.stats && p.stats.rounds) || {}),
+            firstTry: Object.assign({}, (p && p.stats && p.stats.firstTry) || {}),
+            missed: (p && p.stats && Array.isArray(p.stats.missed)) ? p.stats.missed : []
+          }
+        });
+        ["bingo", "bingoLines", "bingoDaily", "bingoDailyLines", "ownedAcc", "squares", "redeemed", "idiomsMastered", "sainsFacts"].forEach(function (k) {
+          if (!Array.isArray(s[k])) s[k] = [];
+        });
         if (!Array.isArray(s.ownedSkins)) s.ownedSkins = ["alami"];
         if (!Array.isArray(s.ownedBg)) s.ownedBg = ["pantai"];
-        if (!Array.isArray(s.squares)) s.squares = [];
         if (!Array.isArray(s.stickers)) s.stickers = ["mulai"];
-        if (!Array.isArray(s.redeemed)) s.redeemed = [];
-        /* Migrasi aman jumlah Bingo lama -> bingoTotal */
         if (!p || typeof p.bingoTotal !== "number") s.bingoTotal = s.bingo.length;
         if (!p || typeof p.bingoLinesTotal !== "number") s.bingoLinesTotal = s.bingoLines.length;
+        if (typeof s.sainsRounds !== "number") s.sainsRounds = 0;
+        if (typeof s.bindoRounds !== "number") s.bindoRounds = 0;
+        if (typeof s.wheelBonus !== "number") s.wheelBonus = 0;
         var tk = todayKey(s.dayOffset);
         var yk = todayKey(s.dayOffset - 1);
         if (s.lastDate !== tk) {
           s.lastDate = tk;
-          s.energy = MAX_ENERGY;
-          s.dailyXp = 0;
-          s.mysteryDone = false;
-          s.forceSleep = false;
-          s.bingoDaily = [];
-          s.bingoDailyLines = [];
-          s.bingoFullDone = false;
+          resetDailyFields(s);
         }
         if (s.bingoLastLineDate && s.bingoLastLineDate !== tk && s.bingoLastLineDate !== yk) {
           s.bingoStreak = 0;
@@ -1175,11 +1347,150 @@
       var shopSlot = "sorotan";
       var mtkTopic = "all";
       var bindoTopic = "all";
+      var matchTier = 1;
       var game = null;
       var tryItem = null;
       var petBubble = "";
+      var petLineIdx = 0;
       var resetConfirm = false;
+      var guruUnlocked = false;
+      var wheelSpinning = false;
+      var wheelAngle = 0;
+      var wheelMsg = "";
       var draft = { user: "", species: "kucing", pet: "Mochi" };
+
+      function subjLabel(k) {
+        if (k === "mtk") return "Matematika";
+        if (k === "ipas") return "IPAS";
+        if (k === "bindo") return "B. Indonesia";
+        return "Jelajah 3 Pulau";
+      }
+      function getBoostSubject() {
+        var r = state.stats && state.stats.rounds ? state.stats.rounds : {};
+        var arr = [["mtk", r.mtk || 0], ["ipas", r.ipas || 0], ["bindo", r.bindo || 0]];
+        arr.sort(function (a, b) { return a[1] - b[1]; });
+        if (arr[0][1] === arr[2][1]) {
+          /* Jika masih sama rata, soroti mapel yang belum dimainkan hari ini */
+          var notDone = arr.filter(function (x) { return !state.dailyDone[x[0]]; });
+          if (notDone.length === 0 || notDone.length === 3) return "";
+          return notDone[0][0];
+        }
+        var ties = arr.filter(function (x) { return x[1] === arr[0][1]; });
+        var unplayed = ties.filter(function (x) { return !state.dailyDone[x[0]]; });
+        return (unplayed[0] || ties[0])[0];
+      }
+      function canStartSubject(subj) {
+        if (isSleeping() || state.energy <= 0) {
+          sSoft();
+          toast("Energi harian habis! Lanjut besok atau buka Sandbox.");
+          return false;
+        }
+        if (subj !== "campur" && (state.dailyPlayed[subj] || 0) >= MAX_PER_SUBJECT) {
+          sSoft();
+          toast("Kuota " + subjLabel(subj) + " hari ini 2/2! Yuk coba mapel lain atau Jelajah 3 Pulau.");
+          return false;
+        }
+        return true;
+      }
+      function recordFirstTry(topicKey, isOk) {
+        if (!topicKey) return;
+        if (!state.stats.firstTry[topicKey]) state.stats.firstTry[topicKey] = { ok: 0, n: 0 };
+        state.stats.firstTry[topicKey].n++;
+        if (isOk) state.stats.firstTry[topicKey].ok++;
+      }
+      function markMissed(qKey, missed) {
+        if (!qKey) return;
+        var idx = state.stats.missed.indexOf(qKey);
+        if (missed && idx === -1) state.stats.missed.push(qKey);
+        if (!missed && idx !== -1) state.stats.missed.splice(idx, 1);
+      }
+      function pickPrioritized(items, count) {
+        /* Prioritaskan soal yang pernah salah, lalu belum pernah dikuasai (Sains), lalu acak */
+        var missed = items.filter(function (it) { return it.qKey && state.stats.missed.indexOf(it.qKey) !== -1; });
+        var unseen = items.filter(function (it) {
+          if (it.qKey && state.stats.missed.indexOf(it.qKey) !== -1) return false;
+          if (typeof it.sainsIdx === "number" && state.sainsFacts.indexOf(it.sainsIdx) === -1) return true;
+          return false;
+        });
+        var rest = items.filter(function (it) {
+          return missed.indexOf(it) === -1 && unseen.indexOf(it) === -1;
+        });
+        missed.sort(function () { return Math.random() - 0.5; });
+        unseen.sort(function () { return Math.random() - 0.5; });
+        rest.sort(function () { return Math.random() - 0.5; });
+        return missed.concat(unseen, rest).slice(0, count);
+      }
+      function unlockIdiomsFromText(txt) {
+        var low = String(txt || "").toLowerCase();
+        var added = 0;
+        IDIOM_PAIRS.forEach(function (p) {
+          if (low.indexOf(p.u.toLowerCase()) !== -1 && state.idiomsMastered.indexOf(p.u) === -1) {
+            state.idiomsMastered.push(p.u);
+            added++;
+          }
+        });
+        if (added > 0) toast("Buku Ungkapan Detektif +" + added + "!");
+      }
+      function finishSubjectRound(subj) {
+        if (subj !== "campur") {
+          state.dailyPlayed[subj] = (state.dailyPlayed[subj] || 0) + 1;
+          state.dailyDone[subj] = true;
+          state.stats.rounds[subj] = (state.stats.rounds[subj] || 0) + 1;
+        } else {
+          state.dailyPlayed.campur = (state.dailyPlayed.campur || 0) + 1;
+          state.dailyDone.mtk = true;
+          state.dailyDone.ipas = true;
+          state.dailyDone.bindo = true;
+          state.stats.rounds.campur = (state.stats.rounds.campur || 0) + 1;
+        }
+        if (subj === "ipas") {
+          unlockSticker("sains");
+          state.sainsRounds++;
+          if (state.sainsRounds >= 2) unlockAcc("kacamata_cahaya", "Kacamata Cahaya Neon");
+          if (state.sainsRounds >= 5) { unlockSticker("sains5"); unlockAcc("jas_lab", "Jas Lab Peneliti"); }
+        }
+        if (subj === "bindo") {
+          unlockSticker("kata");
+          state.bindoRounds++;
+          if (state.bindoRounds >= 3) { unlockSticker("kata3"); unlockAcc("kaca_detektif", "Kaca Pembesar Detektif"); }
+        }
+        if (subj === "mtk") {
+          /* stiker spesifik dibuka di pemanggil */
+        }
+      }
+      function getDailyCraving() {
+        return seededShuffle(CARE_ITEMS, "CRV_" + todayKey(state.dayOffset))[0];
+      }
+      function careQuote(c) {
+        var rem = Math.max(0, DAILY_XP_CAP - state.dailyXp);
+        var gain = Math.min(c.xp, rem);
+        var cost = gain === 0 ? 0 : (gain < c.xp ? Math.max(1, Math.round(c.cost * (gain / c.xp))) : c.cost);
+        return { gain: gain, cost: cost, rem: rem };
+      }
+      function calcClockAngle(hr, min) {
+        var mDeg = (min % 60) * 6;
+        var hDeg = (hr % 12) * 30 + (min % 60) * 0.5;
+        var diff = Math.abs(mDeg - hDeg) % 360;
+        return diff > 180 ? 360 - diff : diff;
+      }
+      function checkDayRollover() {
+        if (state && state.onb && state.lastDate !== todayKey(state.dayOffset)) {
+          state.lastDate = todayKey(state.dayOffset);
+          resetDailyFields(state);
+          game = null;
+          save(); render();
+          toast("Hari baru dimulai! Energi & Misi 3 Pulau direset.");
+        }
+      }
+      function fmtTopicLabel(k) {
+        var m = {
+          kali: "Perkalian", sudut: "Sudut & Busur", jam: "Sudut Jam",
+          data: "Piktogram & Batang", ipas: "Lab Sains (IPAS)",
+          makna: "Makna Kata", wawancara: "Wawancara", ide: "Ide Pokok",
+          angle_build: "Bangun Sudut", clock_build: "Putar Jam", tf: "Benar / Salah"
+        };
+        return m[k] || k;
+      }
 
       function getStage() {
         if (!state.hatched) return STAGES[0];
@@ -1301,13 +1612,13 @@
           case "c_batik": return '<rect x="102" y="152" width="96" height="56" rx="22" fill="' + c1 + '" stroke="#78350F" stroke-width="3"/><polygon points="150,162 162,176 150,190 138,176" fill="none" stroke="' + c2 + '" stroke-width="3"/><circle cx="122" cy="176" r="6" fill="none" stroke="' + c2 + '" stroke-width="2.5"/><circle cx="178" cy="176" r="6" fill="none" stroke="' + c2 + '" stroke-width="2.5"/><circle cx="150" cy="176" r="3" fill="' + c2 + '"/>';
           case "c_sweater": return '<rect x="102" y="152" width="96" height="56" rx="24" fill="' + c1 + '" stroke="#E11D48" stroke-width="3"/><polyline points="108,176 122,166 136,176 150,166 164,176 178,166 192,176" fill="none" stroke="' + c2 + '" stroke-width="4"/><line x1="112" y1="194" x2="188" y2="194" stroke="#14B8A6" stroke-width="4"/>';
           case "c_bunny": return '<ellipse cx="150" cy="180" rx="54" ry="34" fill="' + c1 + '" stroke="#EC4899" stroke-width="3"/><ellipse cx="150" cy="184" rx="24" ry="20" fill="' + c2 + '"/><circle cx="150" cy="156" r="8" fill="#FFFFFF" stroke="#EC4899" stroke-width="2"/>';
+          case "c_lab": return '<path d="M98 152 L202 152 L214 212 Q150 220 86 212 Z" fill="' + c1 + '" stroke="#94A3B8" stroke-width="3"/><polygon points="136,152 150,184 164,152" fill="' + c2 + '"/><line x1="150" y1="184" x2="150" y2="212" stroke="#94A3B8" stroke-width="2"/><rect x="166" y="176" width="22" height="16" rx="3" fill="#E0F2FE" stroke="' + c2 + '" stroke-width="2"/><line x1="173" y1="171" x2="173" y2="180" stroke="#0EA5E9" stroke-width="3"/><line x1="180" y1="173" x2="180" y2="180" stroke="#EF4444" stroke-width="3"/>';
           default: return "";
         }
       }
 
       function renderAccLayer(it, sleep) {
         if (!it) return "";
-        if (it.s === "kepala" && sleep) return "";
         var c1 = it.c1 || "#F59E0B", c2 = it.c2 || "#FEF08A";
         switch (it.t) {
           /* Kepala */
@@ -1382,6 +1693,8 @@
           case "icecream": return '<polygon points="222,172 246,172 234,202" fill="#D97706"/><circle cx="234" cy="166" r="12" fill="' + c1 + '"/><circle cx="234" cy="152" r="9" fill="' + c2 + '"/><circle cx="234" cy="142" r="4" fill="#EF4444"/>';
           case "sparkler": return '<line x1="226" y1="202" x2="242" y2="142" stroke="#94A3B8" stroke-width="4"/><circle cx="242" cy="140" r="14" fill="none" stroke="' + c2 + '" stroke-width="3" stroke-dasharray="4 4"/><circle cx="242" cy="140" r="6" fill="' + c1 + '"/>';
           case "trophy": return '<rect x="224" y="188" width="22" height="8" rx="2" fill="' + c2 + '"/><rect x="232" y="176" width="6" height="12" fill="' + c1 + '"/><path d="M218 150 H252 Q250 178 235 178 Q220 178 218 150 Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/>';
+
+          case "magnifier": return '<line x1="228" y1="184" x2="248" y2="206" stroke="' + c1 + '" stroke-width="8" stroke-linecap="round"/><circle cx="222" cy="168" r="18" fill="' + c2 + '" fill-opacity="0.55" stroke="' + c1 + '" stroke-width="5"/><path d="M213 160 Q220 154 229 158" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>';
 
           /* Aura */
           case "spark": return '<circle cx="48" cy="86" r="5" fill="' + c1 + '"/><circle cx="252" cy="122" r="6" fill="' + c2 + '"/><circle cx="60" cy="196" r="4" fill="' + c1 + '"/>';
@@ -1471,13 +1784,28 @@
         if (eq.kepala) front += renderAccLayer(getAccById(eq.kepala), sleep);
         if (eq.teman) front += renderAccLayer(getAccById(eq.teman), sleep);
         if (eq.samping) front += renderAccLayer(getAccById(eq.samping), sleep);
-        var zzz = sleep ? '<path d="M112 86 Q146 38 190 78 Z" fill="#6366F1" stroke="#312E81" stroke-width="2"/><text x="206" y="64" fill="#FDE047" font-weight="900" font-size="22" style="animation:zzz 2s infinite">Zzz</text>' : "";
-        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
+        var hasHead = !!(eq.kepala && getAccById(eq.kepala));
+        var zzz = sleep ? ((!hasHead ? '<path d="M112 86 Q146 38 190 78 Z" fill="#6366F1" stroke="#312E81" stroke-width="2"/>' : "") + '<text x="206" y="64" fill="#FDE047" font-weight="900" font-size="22" style="animation:zzz 2s infinite">Zzz</text>') : "";
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 300 270">' +
           '<ellipse cx="150" cy="226" rx="64" ry="14" fill="rgba(0,0,0,0.14)"/>' +
           back +
           '<g transform="translate(150,148) scale(' + sc + ') translate(-150,-148)" style="filter:' + sk.f + '">' + body + '</g>' +
           kostumSvg +
           front + zzz + '</svg>';
+      }
+
+      function miniAccSVG(it) {
+        if (!it) return "";
+        var inner = it.s === "kostum" ? renderKostumLayer(it) : renderAccLayer(it, false);
+        var vb = "20 40 260 180";
+        if (it.s === "kostum") vb = "70 140 160 88";
+        else if (it.s === "kepala") vb = "76 14 148 112";
+        else if (it.s === "wajah") vb = "88 86 124 78";
+        else if (it.s === "punggung") vb = "42 74 216 140";
+        else if (it.s === "teman") vb = "14 70 96 148";
+        else if (it.s === "samping") vb = "198 118 74 102";
+        else if (it.s === "aura") vb = "16 40 268 188";
+        return '<div class="mini-thumb"><svg width="68" height="48" viewBox="' + vb + '">' + inner + '</svg></div>';
       }
 
       /* =============== RENDERING =============== */
@@ -1519,7 +1847,8 @@
         return '<div class="hdr">' +
           '<div class="row"><span class="b" style="color:#0F766E">' + esc(state.user) + '</span>' +
           '<span class="chip" style="background:#E6F8F5;color:#047857">Hari ' + holidayDay() + '/' + TOTAL_HOLIDAY_DAYS + '</span></div>' +
-          '<div class="row"><span class="coin-chip">&#11088; ' + state.coins + '</span>' +
+          '<div class="row" style="gap:5px"><span class="coin-chip">&#11088; ' + state.coins + '</span>' +
+          '<button type="button" class="ico-btn" data-action="toggle-mute" title="Suara">' + (state.muted ? "&#128263;" : "&#128266;") + '</button>' +
           '<button type="button" class="ico-btn" data-action="open-kol" title="Koleksi">&#127942;</button>' +
           '<button type="button" class="ico-btn" data-action="open-info" title="Info">i</button></div></div>';
       }
@@ -1537,10 +1866,16 @@
         var rdy = canHatch();
         var pct = st.id === 4 ? 100 : Math.min(100, Math.round(((state.xp - st.min) / (st.max - st.min)) * 100));
         var hearts = "";
-        for (var i = 0; i < MAX_ENERGY; i++) hearts += i < state.energy ? "&#10084;&#65039;" : "&#129293;";
+        var totalSlots = Math.max(MAX_ENERGY, state.energy);
+        for (var i = 0; i < totalSlots; i++) {
+          if (i >= MAX_ENERGY) hearts += "&#128150;";
+          else hearts += i < state.energy ? "&#10084;&#65039;" : "&#129293;";
+        }
         var eq = Object.assign({}, state.eq);
         if (tryItem) eq[tryItem.s] = tryItem.id;
-        var bub = petBubble || (sleep ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : (rdy ? "Krek... ketuk aku untuk menetas!" : "Halo " + state.user + "! Yuk main dan rawat aku!"));
+        var bst = getBoostSubject();
+        var defBub = bst ? ("Hari ini aku penasaran sama " + subjLabel(bst) + "! Ada bonus 2x Koin lho!") : ("Halo " + state.user + "! Yuk jelajah 3 pulau hari ini!");
+        var bub = petBubble || (sleep ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : (rdy ? "Krek... ketuk aku untuk menetas!" : defBub));
         var dark = sleep || state.bg === "angkasa" || state.bg === "kota" || state.bg === "tahunbaru";
         return '<div class="stage ' + (mini ? "stage-mini" : "") + '">' +
           bgSVG(state.bg, sleep) +
@@ -1559,14 +1894,25 @@
         var sleep = isSleeping();
         var rdy = canHatch();
         var st = getStage();
+        var crv = getDailyCraving();
+        var spinCnt = (state.wheelDone ? 0 : 1) + (state.wheelBonus || 0);
         var h = stageBlock(false);
         if (rdy) h += '<button type="button" class="btn btn-sun btn-full a-pls" style="padding:14px;font-size:15px" data-action="hatch">Ketuk Telur untuk Menetas!</button>';
         if (st.id === 4) h += '<button type="button" class="btn btn-purple btn-full" data-action="open-card">Lihat &amp; Simpan Kartu Legendaris</button>';
+        h += '<button type="button" class="btn ' + (spinCnt > 0 ? "btn-sun" : "btn-white") + ' btn-full sm" data-action="open-wheel">&#127905; Roda Keberuntungan Harian (' + spinCnt + ' putaran)</button>';
+        if (!state.cravingClaimed && !sleep) {
+          h += '<div class="card xs b ctr" style="background:#FFFBEB;border-color:#FCD34D;color:#92400E;padding:9px">Keinginan ' + esc(state.pet) + ' hari ini: <b>' + crv.icon + ' ' + crv.name + '</b> (Bonus +10 Koin!)</div>';
+        }
         h += '<div class="card"><div class="row-b xs b" style="margin-bottom:8px"><span>XP Hari Ini: ' + state.dailyXp + '/' + DAILY_XP_CAP + '</span><span class="mut">' + (sleep ? "Mode Tidur Lembut" : "Siap dirawat!") + '</span></div>' +
           '<div class="g2">' + CARE_ITEMS.map(function (c) {
-            return '<button type="button" ' + (sleep ? "disabled" : "") + ' class="btn btn-soft col" style="padding:11px 8px;gap:2px" data-action="care" data-id="' + c.id + '">' +
-              '<span style="font-size:24px">' + c.icon + '</span><span class="sm b">' + c.name + (c.nw ? '<span class="new-dot">BARU</span>' : '') + '</span>' +
-              '<span class="xs b" style="color:#059669">+' + c.xp + ' XP</span><span class="xs b" style="color:#B45309">&#11088; ' + c.cost + '</span></button>';
+            var q = careQuote(c);
+            var isCrv = !state.cravingClaimed && crv.id === c.id;
+            var dis = sleep || q.gain === 0;
+            return '<button type="button" ' + (dis ? "disabled" : "") + ' class="btn btn-soft col" style="padding:11px 8px;gap:2px;' + (isCrv && !dis ? "border-color:#F59E0B;background:#FFFBEB;" : "") + '" data-action="care" data-id="' + c.id + '">' +
+              '<span style="font-size:24px">' + c.icon + '</span>' +
+              '<span class="sm b">' + c.name + (c.nw ? '<span class="new-dot">BARU</span>' : '') + (isCrv && !dis ? '<span class="new-dot" style="background:#F59E0B">FAV</span>' : '') + '</span>' +
+              '<span class="xs b" style="color:#059669">+' + q.gain + ' XP' + (q.gain < c.xp && q.gain > 0 ? ' (pas sisa)' : '') + '</span>' +
+              '<span class="xs b" style="color:#B45309">&#11088; ' + q.cost + '</span></button>';
           }).join("") + '</div></div>';
         return h;
       }
@@ -1608,7 +1954,7 @@
           }).join("") + '</div></div>';
         } else {
           h += '<button type="button" ' + (state.mysteryDone ? "disabled" : "") + ' class="btn btn-purple btn-full" style="padding:14px" data-action="mystery">Kotak Kado Misteri ' + (state.mysteryDone ? "(Sudah dibuka hari ini)" : "(50 Koin · Anti-Zonk!)") + '</button>';
-          h += '<div class="card col"><div class="b sm">Kode Hadiah Guru</div><div class="row"><input id="code-in" class="inp" placeholder="Contoh: HOLIDAY21" style="text-transform:uppercase"><button type="button" class="btn btn-teal" data-action="redeem">Klaim</button></div><p class="xs mut">Kode aktif: LIBUR2026, TAHUNBARU, JUARA30, PULAUCERIA, HOLIDAY21, PESTA2027</p></div>';
+          h += '<div class="card col"><div class="b sm">Kode Hadiah Guru</div><div class="row"><input id="code-in" class="inp" placeholder="Masukkan kode dari guru" style="text-transform:uppercase"><button type="button" class="btn btn-teal" data-action="redeem">Klaim</button></div><p class="xs mut">Minta kode hadiah spesial dari guru atau orang tua ya!</p></div>';
         }
         return h;
       }
@@ -1621,6 +1967,7 @@
         var locked = !!it.secret && !own;
         return '<div class="icard ' + (eq ? "eq" : "") + ' ' + (tr ? "tr" : "") + ' ' + (locked ? "lk" : "") + '" data-action="tap-acc" data-id="' + it.id + '" data-price="' + price + '">' +
           '<div class="row-b"><span class="chip ' + r.cls + '" style="font-size:9px;padding:2px 6px">' + (badge || r.label) + '</span><span class="xs mut">' + it.s + '</span></div>' +
+          miniAccSVG(it) +
           '<div class="xs b">' + it.n + (it.nw && !own ? '<span class="new-dot">BARU</span>' : '') + '</div>' +
           '<div class="xs b" style="color:' + (own ? "#0F766E" : locked ? "#64748B" : "#B45309") + '">' +
           (own ? (eq ? "Dipakai" : "Pasang") : locked ? it.secret : "&#11088; " + price + " · Coba") + '</div></div>';
@@ -1629,69 +1976,209 @@
       function viewMain() {
         if (game) return viewGame();
         if (isSleeping()) {
-          return '<div class="card ctr" style="background:#1E1B4B;color:#fff;border-color:#312E81">' +
+          return '<div class="card ctr col" style="background:#1E1B4B;color:#fff;border-color:#312E81">' +
             '<div style="font-size:38px">&#128564;&#127769;</div>' +
-            '<p class="sm" style="margin-top:8px;color:#E0E7FF">Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya! Kamu tetap bisa buka <b>Toko/Lemari</b>, <b>Bingo Harian</b>, dan <b>Koleksi</b>.</p>' +
-            '<div class="g2" style="margin-top:12px"><button type="button" class="btn btn-teal sm" data-action="tab" data-id="bingo">Buka Bingo</button><button type="button" class="btn btn-sun sm" data-action="tab" data-id="toko">Lemari Pet</button></div></div>';
+            '<p class="sm" style="color:#E0E7FF">Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya! Kamu tetap bisa buka <b>Toko/Lemari</b>, <b>Bingo Harian</b>, dan <b>Koleksi</b>.</p>' +
+            '<div class="g2"><button type="button" class="btn btn-teal sm" data-action="tab" data-id="bingo">Buka Bingo</button><button type="button" class="btn btn-sun sm" data-action="tab" data-id="toko">Lemari Pet</button></div>' +
+            '<div style="border-top:1px dashed #4F46E5;padding-top:10px;margin-top:4px">' +
+              '<div class="xs b" style="color:#C7D2FE;margin-bottom:6px">Mode Sandbox Gratis (0 Energi · 0 Hadiah)</div>' +
+              '<div class="g2">' +
+                '<button type="button" class="btn btn-white xs" data-action="play-sandbox" data-id="angle">&#128208; Utak-atik Busur</button>' +
+                '<button type="button" class="btn btn-white xs" data-action="play-sandbox" data-id="clock">&#128338; Utak-atik Jam</button>' +
+              '</div>' +
+            '</div></div>';
         }
-        return '<div class="card"><h2 style="font-size:18px;color:#0F766E">Zona Main Kelas 5</h2><p class="xs mut">3 soal singkat per sesi · Anti-takut salah · Memakai 1 Hati Energi</p></div>' +
-          '<div class="card col" style="background:#FFFBEB;border-color:#FCD34D">' +
-            '<div class="b" style="color:#92400E">&#9889; Arena Perkalian &amp; Kuadrat (1x1 - 30x30)</div>' +
-            '<div class="xs mut">Buku Sakti Kuadrat terbuka: ' + state.squares.length + '/30</div>' +
-            '<div class="g3">' +
-              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="1">1-10</button>' +
-              '<button type="button" class="btn btn-white xs" data-action="play-mult" data-id="2">11-20</button>' +
-              '<button type="button" class="btn btn-sun xs" data-action="play-mult" data-id="3">21-30</button>' +
+        var mDone = !!state.dailyDone.mtk, iDone = !!state.dailyDone.ipas, bDone = !!state.dailyDone.bindo;
+        var triCnt = (mDone ? 1 : 0) + (iDone ? 1 : 0) + (bDone ? 1 : 0);
+        var triReady = triCnt === 3 && !state.triathlonClaimed;
+        var mPlay = state.dailyPlayed.mtk || 0, iPlay = state.dailyPlayed.ipas || 0, bPlay = state.dailyPlayed.bindo || 0;
+        var mFull = mPlay >= MAX_PER_SUBJECT, iFull = iPlay >= MAX_PER_SUBJECT, bFull = bPlay >= MAX_PER_SUBJECT;
+        var boost = getBoostSubject();
+
+        function badges(subj, playCnt, isFull) {
+          return '<div class="row" style="gap:4px;flex-wrap:wrap">' +
+            (boost === subj ? '<span class="boost-b">&#128293; 2&times; Koin</span>' : '') +
+            '<span class="cap-b ' + (isFull ? "full" : "") + '">' + playCnt + '/' + MAX_PER_SUBJECT + '</span>' +
+          '</div>';
+        }
+
+        return '<div class="card col" style="gap:8px">' +
+          '<div class="row-b"><h2 style="font-size:17px;color:#0F766E">Zona Main Seimbang</h2><span class="chip" style="background:#E6F8F5;color:#047857">Maks 2/mapel</span></div>' +
+          '<p class="xs mut">Pilih bebas dengan kuota <b>2 hati per mapel/hari</b>. Coba ketiganya untuk membuka Peti Bonus!</p>' +
+          '<div style="background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:9px" class="col">' +
+            '<div class="row-b xs b"><span>&#127873; Peti Misi 3 Pulau</span><span style="color:#0F766E">' + triCnt + '/3 Mapel</span></div>' +
+            '<div class="tri-grid">' +
+              '<div class="tri-pill ' + (mDone ? "ok" : "") + '">' + (mDone ? "&#10003; " : "") + 'MTK</div>' +
+              '<div class="tri-pill ' + (iDone ? "ok" : "") + '">' + (iDone ? "&#10003; " : "") + 'IPAS</div>' +
+              '<div class="tri-pill ' + (bDone ? "ok" : "") + '">' + (bDone ? "&#10003; " : "") + 'B. Indo</div>' +
             '</div>' +
-            '<button type="button" class="btn btn-teal xs btn-full" data-action="play-match">Mini-Game: Pasangkan Kartu Kuadrat</button>' +
+            (state.triathlonClaimed ? '<div class="ctr xs b" style="color:#15803D">&#10003; Peti 3 Pulau sudah diklaim hari ini!</div>' :
+              triReady ? '<button type="button" class="btn btn-sun btn-full sm a-pls" data-action="claim-tri">Buka Peti! (+40 Koin &amp; +1 Roda)</button>' :
+              '<div class="xs mut ctr">Hadiah peti: <b>+40 Koin</b> + <b>1 putaran Roda</b></div>') +
           '</div>' +
-          '<div class="card col">' +
-            '<div class="row"><span style="font-size:28px">&#128208;</span><div><div class="b">Matematika Semester 2</div><div class="xs mut">Sudut, besar sudut jam, piktogram &amp; diagram batang (38 soal)</div></div></div>' +
-            '<div class="g4">' +
-              '<button type="button" class="tchip ' + (mtkTopic === "all" ? "teal" : "") + '" data-action="mtk-topic" data-id="all">Campur</button>' +
-              '<button type="button" class="tchip ' + (mtkTopic === "sudut" ? "teal" : "") + '" data-action="mtk-topic" data-id="sudut">Sudut</button>' +
-              '<button type="button" class="tchip ' + (mtkTopic === "jam" ? "teal" : "") + '" data-action="mtk-topic" data-id="jam">Jam</button>' +
-              '<button type="button" class="tchip ' + (mtkTopic === "data" ? "teal" : "") + '" data-action="mtk-topic" data-id="data">Data</button>' +
+        '</div>' +
+
+        /* Mode Campur Spesial: Jelajah 3 Pulau & Kilat Benar/Salah */
+        '<div class="card col" style="background:linear-gradient(135deg,#ECFDF5,#EEF2FF);border-color:#5EEAD4">' +
+          '<div class="row-b"><div class="b" style="color:#0F766E">&#129517; Mode Campur (Bebas Kuota)</div><span class="chip" style="background:#FFFFFF;color:#0F766E">+15 Bonus</span></div>' +
+          '<div class="xs mut">Tidak mengurangi kuota 2/mapel. <b>Jelajah 3 Pulau</b> langsung mengisi centang MTK + IPAS + B. Indo!</div>' +
+          '<div class="g2">' +
+            '<button type="button" class="btn btn-teal sm" data-action="play-tri">Jelajah 3 Pulau<br><span style="font-size:10px;opacity:0.9">1+1+1 · +15 Koin</span></button>' +
+            '<button type="button" class="btn btn-sky sm" data-action="play-tf">Kilat Benar/Salah<br><span style="font-size:10px;opacity:0.9">6 kartu cepat</span></button>' +
+          '</div>' +
+        '</div>' +
+
+        /* MATEMATIKA: Arena Perkalian & Pasangkan Kuadrat 3 Tier */
+        '<div class="card col" style="background:#FFFBEB;border-color:#FCD34D;' + (mFull ? "opacity:0.86;" : "") + '">' +
+          '<div class="row-b"><div class="b" style="color:#92400E">&#9889; Arena Perkalian &amp; Kuadrat</div>' + badges("mtk", mPlay, mFull) + '</div>' +
+          '<div class="xs mut">Buku Sakti Kuadrat: <b>' + state.squares.length + '/30</b> · Pilih level lalu main!</div>' +
+          (mFull ? '<div class="lock-note">Kuota Matematika hari ini 2/2 — yuk coba IPAS, B. Indo, atau Jelajah 3 Pulau!</div>' : '') +
+          '<div class="g3">' +
+            '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-white xs" data-action="play-mult" data-id="1">Kuis 1-10</button>' +
+            '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-white xs" data-action="play-mult" data-id="2">Kuis 11-20</button>' +
+            '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-sun xs" data-action="play-mult" data-id="3">Kuis 21-30</button>' +
+          '</div>' +
+          '<div class="row-b xs b" style="margin-top:2px"><span>Tier Pasangkan Kuadrat:</span>' +
+            '<div class="row" style="gap:4px">' +
+              '<button type="button" class="tchip ' + (matchTier === 1 ? "teal" : "") + '" style="padding:3px 7px" data-action="match-tier" data-id="1">1-10</button>' +
+              '<button type="button" class="tchip ' + (matchTier === 2 ? "teal" : "") + '" style="padding:3px 7px" data-action="match-tier" data-id="2">11-20</button>' +
+              '<button type="button" class="tchip ' + (matchTier === 3 ? "teal" : "") + '" style="padding:3px 7px" data-action="match-tier" data-id="3">21-30</button>' +
             '</div>' +
-            '<button type="button" class="btn btn-teal btn-full sm" data-action="play-bank" data-id="mtk2">Mulai Matematika Smstr 2</button>' +
           '</div>' +
-          '<div class="card col">' +
-            '<div class="row"><span style="font-size:28px">&#128373;</span><div><div class="b">Detektif Kata (B. Indonesia)</div><div class="xs mut">Denotatif/konotatif, wawancara &amp; ide pokok (32 soal)</div></div></div>' +
-            '<div class="g4">' +
-              '<button type="button" class="tchip ' + (bindoTopic === "all" ? "purple" : "") + '" data-action="bindo-topic" data-id="all">Campur</button>' +
-              '<button type="button" class="tchip ' + (bindoTopic === "makna" ? "purple" : "") + '" data-action="bindo-topic" data-id="makna">Makna</button>' +
-              '<button type="button" class="tchip ' + (bindoTopic === "wawancara" ? "purple" : "") + '" data-action="bindo-topic" data-id="wawancara">Wawancara</button>' +
-              '<button type="button" class="tchip ' + (bindoTopic === "ide" ? "purple" : "") + '" data-action="bindo-topic" data-id="ide">Ide Pokok</button>' +
-            '</div>' +
-            '<button type="button" class="btn btn-purple btn-full sm" data-action="play-bank" data-id="bindo">Mulai Detektif Kata</button>' +
+          '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-teal xs btn-full" data-action="play-match">Pasangkan Kartu Kuadrat (' + (matchTier === 1 ? "1-10" : matchTier === 2 ? "11-20" : "21-30") + ')</button>' +
+        '</div>' +
+
+        /* MATEMATIKA Semester 2 + Interaktif Bangun Sudut & Putar Jam */
+        '<div class="card col" style="' + (mFull ? "opacity:0.86;" : "") + '">' +
+          '<div class="row-b"><div class="row"><span style="font-size:26px">&#128208;</span><div><div class="b">Matematika Semester 2</div><div class="xs mut">Sudut, jam &amp; data (38 soal)</div></div></div>' + badges("mtk", mPlay, mFull) + '</div>' +
+          '<div class="g4">' +
+            '<button type="button" class="tchip ' + (mtkTopic === "all" ? "teal" : "") + '" data-action="mtk-topic" data-id="all">Campur</button>' +
+            '<button type="button" class="tchip ' + (mtkTopic === "sudut" ? "teal" : "") + '" data-action="mtk-topic" data-id="sudut">Sudut</button>' +
+            '<button type="button" class="tchip ' + (mtkTopic === "jam" ? "teal" : "") + '" data-action="mtk-topic" data-id="jam">Jam</button>' +
+            '<button type="button" class="tchip ' + (mtkTopic === "data" ? "teal" : "") + '" data-action="mtk-topic" data-id="data">Data</button>' +
           '</div>' +
-          '<button type="button" class="card row" style="width:100%;text-align:left;cursor:pointer" data-action="play-bank" data-id="sains"><span style="font-size:30px">&#128300;</span><div><div class="b">Lab Sains Mini (IPAS)</div><div class="xs mut">Cahaya, cermin, mata, bunyi, telinga &amp; ekosistem (24 soal)</div></div></button>';
+          '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-teal btn-full sm" data-action="play-bank" data-id="mtk2">Mulai Kuis MTK Smstr 2</button>' +
+          '<div class="g2">' +
+            '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-soft xs" data-action="play-angle">&#128207; Bangun Sudut</button>' +
+            '<button type="button" ' + (mFull ? "disabled" : "") + ' class="btn btn-soft xs" data-action="play-clock">&#128338; Putar Jam</button>' +
+          '</div>' +
+        '</div>' +
+
+        /* BAHASA INDONESIA + Pasangkan Kiasan */
+        '<div class="card col" style="' + (bFull ? "opacity:0.86;" : "") + '">' +
+          '<div class="row-b"><div class="row"><span style="font-size:26px">&#128373;</span><div><div class="b">Detektif Kata (B. Indonesia)</div><div class="xs mut">Ronde: <b>' + state.bindoRounds + '/3</b> · Ungkapan: <b>' + state.idiomsMastered.length + '/' + IDIOM_PAIRS.length + '</b></div></div></div>' + badges("bindo", bPlay, bFull) + '</div>' +
+          (bFull ? '<div class="lock-note">Kuota B. Indonesia hari ini 2/2 — yuk coba mapel lain atau Jelajah 3 Pulau!</div>' : '<div class="xs mut">&#128270; 3 ronde buka item rahasia <b>Kaca Pembesar Detektif</b>!</div>') +
+          '<div class="g4">' +
+            '<button type="button" class="tchip ' + (bindoTopic === "all" ? "purple" : "") + '" data-action="bindo-topic" data-id="all">Campur</button>' +
+            '<button type="button" class="tchip ' + (bindoTopic === "makna" ? "purple" : "") + '" data-action="bindo-topic" data-id="makna">Makna</button>' +
+            '<button type="button" class="tchip ' + (bindoTopic === "wawancara" ? "purple" : "") + '" data-action="bindo-topic" data-id="wawancara">Wawancara</button>' +
+            '<button type="button" class="tchip ' + (bindoTopic === "ide" ? "purple" : "") + '" data-action="bindo-topic" data-id="ide">Ide Pokok</button>' +
+          '</div>' +
+          '<div class="g2">' +
+            '<button type="button" ' + (bFull ? "disabled" : "") + ' class="btn btn-purple sm" data-action="play-bank" data-id="bindo">Kuis Detektif</button>' +
+            '<button type="button" ' + (bFull ? "disabled" : "") + ' class="btn btn-soft sm" data-action="play-idiom" style="border-color:#DDD6FE;color:#5B21B6">Pasangkan Kiasan</button>' +
+          '</div>' +
+        '</div>' +
+
+        /* IPAS: Lab Sains Mini */
+        '<div class="card col" style="' + (iFull ? "opacity:0.86;" : "") + '">' +
+          '<div class="row-b"><div class="row"><span style="font-size:26px">&#128300;</span><div><div class="b">Lab Sains Mini (IPAS)</div><div class="xs mut">Ronde: <b>' + state.sainsRounds + '/5</b> · Fakta: <b>' + state.sainsFacts.length + '/' + SAINS_BANK.length + '</b></div></div></div>' + badges("ipas", iPlay, iFull) + '</div>' +
+          (iFull ? '<div class="lock-note">Kuota IPAS hari ini 2/2 — yuk coba mapel lain atau Jelajah 3 Pulau!</div>' : '<div class="xs mut">&#129404; 2 ronde: <b>Kacamata Neon</b> · 5 ronde: <b>Jas Lab Peneliti</b>!</div>') +
+          '<button type="button" ' + (iFull ? "disabled" : "") + ' class="btn btn-sky btn-full sm" data-action="play-bank" data-id="sains">Mulai Lab Sains Mini</button>' +
+        '</div>';
       }
 
       function viewGame() {
         if (game.done) {
-          return '<div class="card ctr col" style="padding:24px"><div style="font-size:44px">&#127881;</div><h2 style="color:#0F766E">Sesi Selesai!</h2><div class="coin-chip" style="margin:4px auto">&#11088; +' + game.earn + ' Koin</div><p class="xs mut">Energi tersisa: ' + state.energy + '/' + MAX_ENERGY + ' hati</p><div class="g2" style="margin-top:8px"><button type="button" class="btn btn-teal" data-action="exit-game">Pilih Game</button><button type="button" class="btn btn-sun" data-action="tab" data-id="pet">Rawat Pet</button></div></div>';
+          return '<div class="card ctr col" style="padding:24px"><div style="font-size:44px">&#127881;</div><h2 style="color:#0F766E">Sesi Selesai!</h2>' +
+            '<div class="coin-chip" style="margin:4px auto">&#11088; +' + game.earn + ' Koin</div>' +
+            (game.bonusNote ? '<div class="xs b" style="color:#0F766E">' + esc(game.bonusNote) + '</div>' : '') +
+            '<p class="xs mut">Energi tersisa: ' + state.energy + ' hati</p>' +
+            '<div class="g2" style="margin-top:8px"><button type="button" class="btn btn-teal" data-action="exit-game">Pilih Game</button><button type="button" class="btn btn-sun" data-action="tab" data-id="pet">Rawat Pet</button></div></div>';
         }
-        if (game.type === "match") {
-          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">Pasangkan Kuadrat</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + game.matched.length + '/4</span></div>' +
-            '<div class="card"><div class="g2">' + game.cards.map(function (c, i) {
+        if (game.type === "match" || game.type === "idiom") {
+          var isIdiom = game.type === "idiom";
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + game.matched.length + '/4</span></div>' +
+            (game.boost ? '<div class="ctr"><span class="boost-b">&#128293; Bonus 2&times; Koin Aktif!</span></div>' : '') +
+            '<div class="card col"><p class="xs mut ctr">' + (isIdiom ? 'Pasangkan ungkapan dengan makna kiasannya!' : 'Pasangkan perkalian kembar dengan hasilnya!') + '</p><div class="g2">' + game.cards.map(function (c, i) {
               var ok = game.matched.indexOf(c.val) !== -1;
               var sel = game.pick === i;
-              return '<button type="button" ' + (ok ? "disabled" : "") + ' class="btn ' + (ok ? "btn-teal" : sel ? "btn-sun" : "btn-soft") + '" style="padding:16px 8px" data-action="match-tap" data-id="' + i + '">' + c.txt + '</button>';
+              return '<button type="button" ' + (ok ? "disabled" : "") + ' class="btn ' + (ok ? "btn-teal" : sel ? "btn-sun" : "btn-soft") + '" style="padding:14px 7px;font-size:' + (isIdiom ? "12px" : "14px") + ';line-height:1.25;min-height:54px" data-action="match-tap" data-id="' + i + '">' + esc(c.txt) + '</button>';
             }).join("") + '</div></div>';
         }
+        if (game.type === "angle_build") {
+          var ch = game.sandbox ? null : game.chs[game.idx];
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span>' +
+            '<span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.sandbox ? "Sandbox" : (game.idx + 1) + "/" + game.chs.length) + '</span></div>' +
+            (game.sandbox ? '<div class="sandbox-tag">Mode Sandbox Gratis · Geser bebas untuk belajar busur (0 energi, 0 hadiah)</div>' : '') +
+            '<div class="card col">' +
+              (ch ? '<p class="b" style="font-size:15px;text-align:center">' + esc(ch.prompt) + '</p>' : '<p class="b ctr" style="font-size:14px">Utak-atik sudut &amp; lihat jenisnya!</p>') +
+              '<div id="ang-svg-wrap">' + angleSVG(game.deg, game.deg + "°", true) + '</div>' +
+              '<div class="ctr b sm" id="ang-readout" style="color:#0F766E">' + game.deg + '° · ' + (game.deg < 90 ? "Sudut Lancip" : game.deg === 90 ? "Sudut Siku-siku" : "Sudut Tumpul") + '</div>' +
+              '<input id="ang-slider" class="ang-range" type="range" min="10" max="175" step="5" value="' + game.deg + '">' +
+              '<div class="g2"><button type="button" class="btn btn-white sm" data-action="ang-step" data-id="-5">&minus;5°</button><button type="button" class="btn btn-white sm" data-action="ang-step" data-id="5">+5°</button></div>' +
+              (!game.sandbox ? (!game.ans ? '<button type="button" class="btn btn-teal btn-full" data-action="check-angle">Cek Sudut!</button>' :
+                '<div style="background:#DCFCE7;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#166534">' + esc(ch.explain) + '</div>' +
+                '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.chs.length - 1 ? "Selesai" : "Tantangan Berikutnya") + '</button>') : '') +
+            '</div>';
+        }
+        if (game.type === "clock_build") {
+          var chC = game.sandbox ? null : game.chs[game.idx];
+          var curAng = calcClockAngle(game.hr, game.min);
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span>' +
+            '<span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.sandbox ? "Sandbox" : (game.idx + 1) + "/" + game.chs.length) + '</span></div>' +
+            (game.sandbox ? '<div class="sandbox-tag">Mode Sandbox Gratis · Putar jarum jam sesukamu (0 energi, 0 hadiah)</div>' : '') +
+            '<div class="card col">' +
+              (chC ? '<p class="b ctr" style="font-size:15px">' + esc(chC.prompt) + '</p>' : '<p class="b ctr" style="font-size:14px">Putar jarum &amp; lihat sudut terkecilnya!</p>') +
+              clockSVG(game.hr, game.min) +
+              (game.sandbox || game.ans ? '<div class="ctr b sm" style="color:#0F766E">Sudut terkecil: ' + curAng + '°</div>' : '<div class="ctr xs mut">Pukul ' + String(game.hr).padStart(2, "0") + '.' + String(game.min).padStart(2, "0") + ' (tebak sudutnya tanpa melihat!)</div>') +
+              '<div class="g3">' +
+                '<button type="button" class="btn btn-white xs" data-action="clk-step" data-id="-60">&minus;1 Jam</button>' +
+                '<button type="button" class="btn btn-white xs" data-action="clk-step" data-id="30">+30 Mnt</button>' +
+                '<button type="button" class="btn btn-white xs" data-action="clk-step" data-id="60">+1 Jam</button>' +
+              '</div>' +
+              (!game.sandbox ? (!game.ans ? '<button type="button" class="btn btn-teal btn-full" data-action="check-clock">Cek Sudut Jam!</button>' :
+                '<div style="background:#DCFCE7;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#166534">' + esc(chC.explain) + '</div>' +
+                '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.chs.length - 1 ? "Selesai" : "Tantangan Berikutnya") + '</button>') : '') +
+            '</div>';
+        }
+        if (game.type === "tf") {
+          var qt = game.qs[game.idx];
+          return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.idx + 1) + '/' + game.qs.length + '</span></div>' +
+            '<div class="card col">' +
+              '<div class="row-b"><span class="chip" style="background:#EEF2FF;color:#4338CA">' + subjLabel(qt.subj) + '</span>' + (game.combo >= 2 ? '<span class="combo-chip">Combo &times;' + Math.min(3, game.combo) + '</span>' : '') + '</div>' +
+              '<p class="b" style="font-size:16px;line-height:1.45;text-align:center;padding:8px 0">' + esc(qt.q) + '</p>' +
+              '<div class="g2">' +
+                '<button type="button" ' + (game.ans ? "disabled" : "") + ' class="btn ' + (game.ans ? (qt.a === true ? "q-ok" : "btn-white") : "btn-teal") + '" style="padding:18px 8px;font-size:16px" data-action="answer-tf" data-id="1">&#10003; BENAR</button>' +
+                '<button type="button" ' + (game.ans ? "disabled" : "") + ' class="btn ' + (game.ans ? (qt.a === false ? "q-ok" : "btn-white") : "btn-coral") + '" style="padding:18px 8px;font-size:16px" data-action="answer-tf" data-id="0">&#10007; SALAH</button>' +
+              '</div>' +
+              (game.ans ? '<div style="background:#E0F2FE;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#0C4A6E">' + (game.tfRight ? "Tepat! " : "Belum tepat! ") + esc(qt.f) + '</div>' +
+                '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.qs.length - 1 ? "Selesai" : "Kartu Berikutnya") + '</button>' : '') +
+            '</div>';
+        }
         var q = game.qs[game.idx];
+        var qSubj = q.subj || game.subj;
+        var isBoostQ = getBoostSubject() === qSubj;
         return '<div class="row-b"><button type="button" class="btn btn-white xs" data-action="exit-game">Kembali</button><span class="b sm">' + esc(game.title) + '</span><span class="chip" style="background:#E6F8F5;color:#0F766E">' + (game.idx + 1) + '/' + game.qs.length + '</span></div>' +
           '<div class="card col">' +
+          '<div class="row-b">' +
+            (game.type === "tri" ? '<span class="chip" style="background:#EEF2FF;color:#4338CA">' + subjLabel(q.subj) + '</span>' : '<span class="xs mut b">' + fmtTopicLabel(q.catKey || game.subj) + '</span>') +
+            '<div class="row" style="gap:4px">' + (isBoostQ ? '<span class="boost-b">&#128293; 2&times;</span>' : '') + (game.combo >= 2 ? '<span class="combo-chip">Combo &times;' + Math.min(3, game.combo) + '</span>' : '') + '</div>' +
+          '</div>' +
           '<p class="b" style="font-size:15px;line-height:1.42">' + esc(q.q) + '</p>' +
           (q.svg || '') +
           (game.hint ? '<div style="background:#FEF3C7;border:2px solid #FCD34D;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#78350F">Petunjuk: ' + esc(q.h) + '</div>' : '') +
           '<div class="col">' + q.o.map(function (opt, i) {
-            var st = game.ans ? (i === q.a ? "background:#DCFCE7;border-color:#22C55E;color:#166534" : "opacity:0.45") : "";
-            return '<button type="button" ' + (game.ans ? "disabled" : "") + ' class="btn btn-soft" style="justify-content:flex-start;text-align:left;' + st + '" data-action="answer" data-id="' + i + '">' + esc(opt) + '</button>';
+            var isWrong = game.wrong && game.wrong.indexOf(i) !== -1;
+            var cls = "btn btn-soft";
+            if (game.ans && i === q.a) cls = "btn q-ok";
+            else if (isWrong) cls = "btn q-wrong";
+            var dis = game.ans || isWrong;
+            var op = (game.ans && i !== q.a && !isWrong) ? "opacity:0.45;" : "";
+            return '<button type="button" ' + (dis ? "disabled" : "") + ' class="' + cls + '" style="justify-content:flex-start;text-align:left;' + op + '" data-action="answer" data-id="' + i + '">' + esc(opt) + '</button>';
           }).join("") + '</div>' +
           (!game.ans ? '<button type="button" class="btn btn-sun btn-full xs" data-action="use-hint">Buka Petunjuk (+10 koin bila benar)</button>' :
-            (q.f ? '<div style="background:#E0F2FE;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#0C4A6E">Fakta Seru: ' + esc(q.f) + '</div>' : '') +
+            (q.f ? '<div style="background:#E0F2FE;border-radius:12px;padding:9px;font-size:12px;font-weight:700;color:#0C4A6E">' + (qSubj === "ipas" ? "Fakta Seru: " : "Penjelasan: ") + esc(q.f) + '</div>' : '') +
             '<button type="button" class="btn btn-teal btn-full" data-action="next-q">' + (game.idx === game.qs.length - 1 ? "Selesai" : "Lanjut") + '</button>') + '</div>';
       }
 
@@ -1727,6 +2214,29 @@
       /* =============== MODALS =============== */
       function closeModal() { document.getElementById("modals").innerHTML = ""; resetConfirm = false; }
 
+      function openWheel() {
+        var spinCnt = (state.wheelDone ? 0 : 1) + (state.wheelBonus || 0);
+        var stops = [];
+        var step = 360 / WHEEL_PRIZES.length;
+        WHEEL_PRIZES.forEach(function (pr, i) {
+          stops.push(pr.col + " " + (i * step) + "deg " + ((i + 1) * step) + "deg");
+        });
+        var labels = WHEEL_PRIZES.map(function (pr, i) {
+          var a = (i * step + step / 2) - 90;
+          var rad = a * Math.PI / 180;
+          var x = 110 + 70 * Math.cos(rad);
+          var y = 110 + 70 * Math.sin(rad);
+          return '<div style="position:absolute;left:' + Math.round(x - 28) + 'px;top:' + Math.round(y - 9) + 'px;width:56px;text-align:center;font-size:10.5px;font-weight:900;color:#1E293B;pointer-events:none">' + pr.lbl + '</div>';
+        }).join("");
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox ctr col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Roda Keberuntungan</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<p class="xs mut">1 putaran gratis tiap hari! Selesaikan Misi 3 Pulau untuk +1 putaran ekstra.</p>' +
+          '<div class="wheel-wrap"><div class="wheel-ptr"></div><div id="wheel-disc" class="wheel-disc" style="position:relative;background:conic-gradient(' + stops.join(",") + ');transform:rotate(' + wheelAngle + 'deg)">' + labels + '<div style="position:absolute;left:94px;top:94px;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #F59E0B;display:flex;align-items:center;justify-content:center;font-size:14px">&#11088;</div></div></div>' +
+          (wheelMsg ? '<div class="b sm" style="background:#DCFCE7;color:#166534;padding:8px;border-radius:12px">' + esc(wheelMsg) + '</div>' : '') +
+          '<button type="button" ' + (spinCnt <= 0 || wheelSpinning ? "disabled" : "") + ' class="btn btn-sun btn-full" data-action="spin-wheel">' + (wheelSpinning ? "Berputar..." : spinCnt > 0 ? "Putar Sekarang! (" + spinCnt + " sisa)" : "Putaran hari ini habis") + '</button>' +
+          '</div></div>';
+      }
+
       function openKoleksi(sub) {
         var active = sub || "kuadrat";
         var body = "";
@@ -1736,22 +2246,37 @@
             var ok = state.squares.indexOf(n) !== -1;
             cells += '<button type="button" class="btn ' + (ok ? "btn-sun" : "btn-soft") + ' col" style="padding:7px 2px;gap:1px" data-action="sq-info" data-id="' + n + '"><span class="xs">' + n + 'x' + n + '</span><span class="xs">' + (ok ? n * n : "?") + '</span></button>';
           }
-          body = '<div class="row-b xs b" style="margin-bottom:8px"><span>Buku Sakti Kuadrat</span><span>' + state.squares.length + '/30</span></div><div class="g5">' + cells + '</div>';
+          body = '<div class="row-b xs b" style="margin-bottom:4px"><span>Buku Sakti Kuadrat</span><span>' + state.squares.length + '/30</span></div><div class="g5">' + cells + '</div>';
+        } else if (active === "ungkapan") {
+          body = '<div class="row-b xs b" style="margin-bottom:4px"><span>Buku Ungkapan Detektif</span><span>' + state.idiomsMastered.length + '/' + IDIOM_PAIRS.length + '</span></div>' +
+            '<div class="g2">' + IDIOM_PAIRS.map(function (p) {
+              var ok = state.idiomsMastered.indexOf(p.u) !== -1;
+              return '<div class="card" style="padding:9px;background:' + (ok ? "#F5F3FF" : "#F8FAFC") + ';border-color:' + (ok ? "#A78BFA" : "#E2E8F0") + ';opacity:' + (ok ? 1 : 0.65) + '"><div class="xs b" style="color:#5B21B6">' + (ok ? esc(p.u) : "???") + '</div><div class="xs mut" style="margin-top:3px">' + (ok ? esc(p.m) : "Mainkan Pasangkan Kiasan!") + '</div></div>';
+            }).join("") + '</div>';
+        } else if (active === "sains") {
+          body = '<div class="row-b xs b" style="margin-bottom:4px"><span>Album Fakta Sains</span><span>' + state.sainsFacts.length + '/' + SAINS_BANK.length + '</span></div>' +
+            '<div class="col" style="gap:7px">' + SAINS_BANK.map(function (sb, i) {
+              var ok = state.sainsFacts.indexOf(i) !== -1;
+              return '<div class="card" style="padding:9px;background:' + (ok ? "#E0F2FE" : "#F8FAFC") + ';border-color:' + (ok ? "#38BDF8" : "#E2E8F0") + ';opacity:' + (ok ? 1 : 0.65) + '"><div class="xs b" style="color:#0369A1">Fakta #' + (i + 1) + '</div><div class="xs" style="margin-top:2px">' + (ok ? esc(sb.f) : "Jawab soal Sains untuk membuka fakta ini!") + '</div></div>';
+            }).join("") + '</div>';
         } else if (active === "evolusi") {
           body = '<div class="col">' + STAGES.map(function (st) {
             var ok = st.id === 0 || (state.hatched && state.xp >= st.min);
             return '<div class="card row"><div class="' + (ok ? "" : "sil") + '" style="width:62px;height:62px;border-radius:14px;background:#E6F8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + petSVG(state.species, st.id, {}, false, "alami", 56) + '</div><div><div class="b sm">' + (ok ? (st.id === 4 ? SPECIES[state.species].legend : st.name) : "??? (Siluet Misteri)") + '</div><div class="xs b" style="color:#B45309">Syarat: ' + st.min + ' XP</div><div class="xs mut">' + st.clue + '</div></div></div>';
           }).join("") + '</div>';
         } else {
-          body = '<div class="g2">' + STICKERS.map(function (s) {
-            var ok = state.stickers.indexOf(s.id) !== -1;
-            return '<div class="card ctr" style="opacity:' + (ok ? 1 : 0.55) + '"><div style="font-size:26px">' + (ok ? s.i : "&#128274;") + '</div><div class="xs b" style="margin-top:4px">' + s.n + '</div><div class="xs mut">' + s.d + '</div></div>';
-          }).join("") + '</div>';
+          body = '<div class="row-b xs b" style="margin-bottom:4px"><span>Stiker Pulau Ceria</span><span>' + state.stickers.length + '/' + STICKERS.length + '</span></div>' +
+            '<div class="g2">' + STICKERS.map(function (s) {
+              var ok = state.stickers.indexOf(s.id) !== -1;
+              return '<div class="card ctr" style="opacity:' + (ok ? 1 : 0.55) + '"><div style="font-size:26px">' + (ok ? s.i : "&#128274;") + '</div><div class="xs b" style="margin-top:4px">' + s.n + '</div><div class="xs mut">' + s.d + '</div></div>';
+            }).join("") + '</div>';
         }
         document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
           '<div class="row-b"><h3 style="color:#0F766E">Koleksi Pulau Ceria</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
-          '<div class="seg3">' +
+          '<div class="seg5">' +
             '<button type="button" class="sbtn ' + (active === "kuadrat" ? "active" : "") + '" data-action="kol-sub" data-id="kuadrat">Kuadrat</button>' +
+            '<button type="button" class="sbtn ' + (active === "ungkapan" ? "active" : "") + '" data-action="kol-sub" data-id="ungkapan">Kiasan</button>' +
+            '<button type="button" class="sbtn ' + (active === "sains" ? "active" : "") + '" data-action="kol-sub" data-id="sains">Sains</button>' +
             '<button type="button" class="sbtn ' + (active === "evolusi" ? "active" : "") + '" data-action="kol-sub" data-id="evolusi">Evolusi</button>' +
             '<button type="button" class="sbtn ' + (active === "stiker" ? "active" : "") + '" data-action="kol-sub" data-id="stiker">Stiker</button>' +
           '</div>' + body + '</div></div>';
@@ -1760,16 +2285,16 @@
       function openInfo() {
         var backup = "";
         try { backup = "PCV4-" + btoa(unescape(encodeURIComponent(JSON.stringify(state)))); } catch (e) {}
-        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
-          '<div class="row-b"><h3 style="color:#0F766E">Info &amp; Mode Uji Guru</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
-          '<div style="background:#E6F8F5;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.45"><b>Catatan Orang Tua:</b> Website ini pendamping liburan santai (21 Des 2026 - 10 Jan 2027), bukan penilaian rapor. Buka di Chrome/Safari agar progres tersimpan aman di perangkat.</div>' +
-          '<div class="col" style="gap:5px"><div class="b sm">Kode Cadangan Progres (PCV4)</div>' +
-            '<textarea id="bk-out" class="inp" rows="2" readonly style="font-size:10px">' + esc(backup) + '</textarea>' +
-            '<button type="button" class="btn btn-teal xs" data-action="copy-bk">Salin Kode</button>' +
-            '<textarea id="bk-in" class="inp" rows="2" placeholder="Tempel kode PCV4-... di sini" style="font-size:10px"></textarea>' +
-            '<button type="button" class="btn btn-sky xs" data-action="load-bk">Pulihkan Progres</button>' +
-          '</div>' +
-          '<div style="background:#F1F5F9;border-radius:14px;padding:10px"><div class="b xs" style="margin-bottom:6px">Mode Uji Guru (Pratinjau)</div>' +
+        var rnd = state.stats && state.stats.rounds ? state.stats.rounds : {};
+        var ftKeys = state.stats && state.stats.firstTry ? Object.keys(state.stats.firstTry) : [];
+        var accRows = ftKeys.length ? ftKeys.map(function (k) {
+          var v = state.stats.firstTry[k];
+          var pct = v.n > 0 ? Math.round((v.ok / v.n) * 100) : 0;
+          return '<div><div class="row-b xs b"><span>' + fmtTopicLabel(k) + '</span><span>' + v.ok + '/' + v.n + ' (' + pct + '%)</span></div><div class="stat-bar"><div class="stat-fill" style="width:' + pct + '%"></div></div></div>';
+        }).join("") : '<div class="xs mut">Belum ada data latihan tercatat.</div>';
+        var guruBlock = guruUnlocked ? (
+          '<div style="background:#F1F5F9;border-radius:14px;padding:10px">' +
+            '<div class="row-b" style="margin-bottom:6px"><div class="b xs">Mode Uji Guru (Terbuka)</div><button type="button" class="btn btn-white xs" style="padding:3px 8px" data-action="lock-guru">Kunci</button></div>' +
             '<div class="g2">' +
               '<button type="button" class="btn btn-white xs" data-action="dev" data-id="coin">+100 Koin</button>' +
               '<button type="button" class="btn btn-white xs" data-action="dev" data-id="xp60">+60 XP</button>' +
@@ -1780,7 +2305,32 @@
               '<button type="button" class="btn btn-sun xs" style="grid-column:span 2" data-action="dev" data-id="allacc">Buka Semua ' + ACC.length + ' Kostum &amp; Aksesoris</button>' +
             '</div>' +
             '<button type="button" class="btn btn-coral btn-full xs" style="margin-top:8px" data-action="reset-data">' + (resetConfirm ? "Ketuk Lagi untuk Hapus Data!" : "Reset Data") + '</button>' +
-          '</div></div></div>';
+          '</div>'
+        ) : (
+          '<div style="background:#F1F5F9;border-radius:14px;padding:10px" class="col">' +
+            '<div class="b xs">&#128274; Mode Uji Guru (Dilindungi PIN)</div>' +
+            '<div class="row"><input id="pin-in" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4 digit"><button type="button" class="btn btn-teal xs" data-action="unlock-guru">Buka</button></div>' +
+          '</div>'
+        );
+        document.getElementById("modals").innerHTML = '<div class="mbg" data-action="close-bg"><div class="mbox col">' +
+          '<div class="row-b"><h3 style="color:#0F766E">Info &amp; Laporan Belajar</h3><button type="button" class="ico-btn" data-action="close-m">x</button></div>' +
+          '<div style="background:#E6F8F5;border-radius:14px;padding:11px;font-size:12px;line-height:1.45"><b>Catatan Orang Tua:</b> Website ini pendamping liburan santai (21 Des 2026 - 10 Jan 2027), bukan penilaian rapor. Buka di Chrome/Safari agar progres tersimpan aman di perangkat.</div>' +
+          '<div class="card col" style="padding:10px;gap:6px">' +
+            '<div class="b sm">Ringkasan Ronde Belajar</div>' +
+            '<div class="g4">' +
+              '<div class="ctr" style="background:#FFFBEB;border-radius:10px;padding:6px 2px"><div class="b sm" style="color:#92400E">' + (rnd.mtk || 0) + '</div><div class="xs mut">MTK</div></div>' +
+              '<div class="ctr" style="background:#E0F2FE;border-radius:10px;padding:6px 2px"><div class="b sm" style="color:#0369A1">' + (rnd.ipas || 0) + '</div><div class="xs mut">IPAS</div></div>' +
+              '<div class="ctr" style="background:#F5F3FF;border-radius:10px;padding:6px 2px"><div class="b sm" style="color:#5B21B6">' + (rnd.bindo || 0) + '</div><div class="xs mut">B.Indo</div></div>' +
+              '<div class="ctr" style="background:#ECFDF5;border-radius:10px;padding:6px 2px"><div class="b sm" style="color:#047857">' + (rnd.campur || 0) + '</div><div class="xs mut">Campur</div></div>' +
+            '</div>' +
+            '<div class="b xs" style="margin-top:4px">Akurasi Percobaan Pertama per Topik</div>' + accRows +
+          '</div>' +
+          '<div class="col" style="gap:5px"><div class="b sm">Kode Cadangan Progres (PCV4)</div>' +
+            '<textarea id="bk-out" class="inp" rows="2" readonly style="font-size:10px">' + esc(backup) + '</textarea>' +
+            '<button type="button" class="btn btn-teal xs" data-action="copy-bk">Salin Kode</button>' +
+            '<textarea id="bk-in" class="inp" rows="2" placeholder="Tempel kode PCV4-... di sini" style="font-size:10px"></textarea>' +
+            '<button type="button" class="btn btn-sky xs" data-action="load-bk">Pulihkan Progres</button>' +
+          '</div>' + guruBlock + '</div></div>';
       }
 
       function openLegendCard() {
@@ -1801,39 +2351,61 @@
       function downloadCardPNG() {
         try {
           var c = document.createElement("canvas");
-          c.width = 640; c.height = 420;
+          c.width = 640; c.height = 460;
           var ctx = c.getContext("2d");
-          var grd = ctx.createLinearGradient(0, 0, 640, 420);
+          var grd = ctx.createLinearGradient(0, 0, 640, 460);
           grd.addColorStop(0, "#312E81");
           grd.addColorStop(1, "#0F766E");
           ctx.fillStyle = grd;
-          ctx.fillRect(0, 0, 640, 420);
+          ctx.fillRect(0, 0, 640, 460);
           ctx.strokeStyle = "#FACC15";
           ctx.lineWidth = 8;
-          ctx.strokeRect(18, 18, 604, 384);
+          ctx.strokeRect(18, 18, 604, 424);
           ctx.fillStyle = "#FDE047";
-          ctx.font = "bold 20px sans-serif";
+          ctx.font = "bold 19px sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("PULAU CERIA · KARTU LEGENDARIS", 320, 74);
+          ctx.fillText("PULAU CERIA · KARTU LEGENDARIS", 320, 62);
           ctx.fillStyle = "#FFFFFF";
-          ctx.font = "bold 46px sans-serif";
-          ctx.fillText(state.pet, 320, 148);
+          ctx.font = "bold 38px sans-serif";
+          ctx.fillText(state.pet, 320, 108);
           ctx.fillStyle = "#CCFBF1";
-          ctx.font = "bold 24px sans-serif";
-          ctx.fillText(SPECIES[state.species].legend, 320, 192);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "bold 26px sans-serif";
-          ctx.fillText("Pemilik: " + state.user, 320, 270);
           ctx.font = "bold 20px sans-serif";
-          ctx.fillText("Buku Sakti Kuadrat: " + state.squares.length + "/30", 320, 320);
-          ctx.fillText("Bingo: " + state.bingoTotal + " kotak  ·  Stiker: " + state.stickers.length + "/" + STICKERS.length, 320, 356);
-          var link = document.createElement("a");
-          link.download = "kartu-legendaris-" + (state.pet || "pet").toLowerCase().replace(/\s+/g, "-") + ".png";
-          link.href = c.toDataURL("image/png");
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          toast("Kartu berhasil diunduh!");
+          ctx.fillText(SPECIES[state.species].legend, 320, 136);
+
+          function finishDownload() {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 24px sans-serif";
+            ctx.fillText("Pemilik: " + state.user, 320, 358);
+            ctx.font = "bold 18px sans-serif";
+            ctx.fillText("Kuadrat: " + state.squares.length + "/30  ·  Kiasan: " + state.idiomsMastered.length + "/" + IDIOM_PAIRS.length + "  ·  Sains: " + state.sainsFacts.length + "/" + SAINS_BANK.length, 320, 392);
+            ctx.fillText("Bingo: " + state.bingoTotal + " kotak  ·  Stiker: " + state.stickers.length + "/" + STICKERS.length, 320, 420);
+            try {
+              var link = document.createElement("a");
+              link.download = "kartu-legendaris-" + (state.pet || "pet").toLowerCase().replace(/\s+/g, "-") + ".png";
+              link.href = c.toDataURL("image/png");
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              toast("Kartu berhasil diunduh!");
+            } catch (err) {
+              toast("Gunakan screenshot layar untuk menyimpan kartu.");
+            }
+          }
+
+          var svgMarkup = petSVG(state.species, 4, state.eq, false, state.skin, 210);
+          var blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+          var url = (window.URL || window.webkitURL).createObjectURL(blob);
+          var img = new Image();
+          img.onload = function () {
+            try { ctx.drawImage(img, 215, 146, 210, 189); } catch (e) {}
+            try { (window.URL || window.webkitURL).revokeObjectURL(url); } catch (e) {}
+            finishDownload();
+          };
+          img.onerror = function () {
+            try { (window.URL || window.webkitURL).revokeObjectURL(url); } catch (e) {}
+            finishDownload();
+          };
+          img.src = url;
         } catch (e) {
           toast("Gunakan screenshot layar untuk menyimpan kartu.");
         }
@@ -1843,6 +2415,13 @@
       document.addEventListener("input", function (ev) {
         if (ev.target.id === "inp-user") draft.user = ev.target.value;
         if (ev.target.id === "inp-pet") draft.pet = ev.target.value;
+        if (ev.target.id === "ang-slider" && game && game.type === "angle_build") {
+          game.deg = Number(ev.target.value);
+          var w = document.getElementById("ang-svg-wrap");
+          var r = document.getElementById("ang-readout");
+          if (w) w.innerHTML = angleSVG(game.deg, game.deg + "°", true);
+          if (r) r.textContent = game.deg + "° · " + (game.deg < 90 ? "Sudut Lancip" : game.deg === 90 ? "Sudut Siku-siku" : "Sudut Tumpul");
+        }
       });
 
       document.addEventListener("click", function (ev) {
@@ -1867,8 +2446,76 @@
         if (act === "tab") { tab = id; game = null; sPop(); render(); return; }
         if (act === "toko-sub") { tokoSub = id; sPop(); render(); return; }
         if (act === "shop-slot") { shopSlot = id; sPop(); render(); return; }
+        if (act === "toggle-mute") { state.muted = !state.muted; save(); if (!state.muted) sPop(); render(); return; }
         if (act === "mtk-topic") { mtkTopic = id; sPop(); render(); return; }
         if (act === "bindo-topic") { bindoTopic = id; sPop(); render(); return; }
+        if (act === "match-tier") { matchTier = Number(id); sPop(); render(); return; }
+        if (act === "open-wheel") { wheelMsg = ""; sPop(); openWheel(); return; }
+        if (act === "spin-wheel") {
+          if (wheelSpinning) return;
+          var sc = (state.wheelDone ? 0 : 1) + (state.wheelBonus || 0);
+          if (sc <= 0) { sSoft(); toast("Putaran hari ini sudah habis!"); return; }
+          if (!state.wheelDone) state.wheelDone = true;
+          else state.wheelBonus = Math.max(0, state.wheelBonus - 1);
+          wheelSpinning = true;
+          var pickI = Math.floor(Math.random() * WHEEL_PRIZES.length);
+          var pr = WHEEL_PRIZES[pickI];
+          var stepW = 360 / WHEEL_PRIZES.length;
+          /* Pointer di atas (0 deg): putar segmen pickI ke tengah atas */
+          var targetMod = (360 - (pickI * stepW + stepW / 2)) % 360;
+          var curMod = wheelAngle % 360;
+          wheelAngle += 1440 + ((targetMod - curMod + 360) % 360);
+          var disc = document.getElementById("wheel-disc");
+          if (disc) disc.style.transform = "rotate(" + wheelAngle + "deg)";
+          sPop();
+          setTimeout(function () {
+            wheelSpinning = false;
+            if (pr.type === "coin") {
+              state.coins += pr.val;
+              wheelMsg = "Yeay! Dapat +" + pr.val + " Koin!";
+            } else if (pr.type === "xp") {
+              var remW = Math.max(0, DAILY_XP_CAP - state.dailyXp);
+              if (remW > 0 && !isSleeping()) {
+                var gW = Math.min(pr.val, remW);
+                var oldSW = getStage().id;
+                state.xp += gW; state.dailyXp += gW;
+                if (getStage().id > oldSW) { burst(75); toast("Evolusi ke tahap " + getStage().name + "!"); }
+                if (state.hatched && state.xp >= 700) unlockSticker("legend");
+                wheelMsg = "Mantap! Dapat +" + gW + " XP untuk pet-mu!";
+              } else {
+                state.coins += 25;
+                wheelMsg = "XP hari ini penuh! Diganti +25 Koin!";
+              }
+            } else {
+              if (!isSleeping() || (state.energy <= 0 && !state.forceSleep && state.dailyXp < DAILY_XP_CAP)) {
+                if (state.energy < MAX_ENERGY + 1) {
+                  state.energy++;
+                  wheelMsg = "Bonus spesial! +1 Hati Energi!";
+                } else {
+                  state.coins += 30;
+                  wheelMsg = "Hati sudah penuh! Diganti +30 Koin!";
+                }
+              } else {
+                state.coins += 30;
+                wheelMsg = "Pet sedang istirahat! Diganti +30 Koin!";
+              }
+            }
+            save(); sWin(); burst(55); toast(wheelMsg); render();
+            if (document.getElementById("wheel-disc")) openWheel();
+          }, 2450);
+          return;
+        }
+        if (act === "claim-tri") {
+          if (state.triathlonClaimed) return;
+          if (!state.dailyDone.mtk || !state.dailyDone.ipas || !state.dailyDone.bindo) {
+            sSoft(); toast("Selesaikan MTK, IPAS, dan B. Indonesia dulu ya!"); return;
+          }
+          state.triathlonClaimed = true;
+          state.coins += 40;
+          state.wheelBonus = (state.wheelBonus || 0) + 1;
+          unlockSticker("triathlon");
+          save(); sWin(); burst(90); toast("Peti 3 Pulau Terbuka! +40 Koin & +1 Putaran Roda!"); render(); return;
+        }
         if (act === "open-kol") { sPop(); openKoleksi("kuadrat"); return; }
         if (act === "kol-sub") { sPop(); openKoleksi(id); return; }
         if (act === "open-info") { sPop(); openInfo(); return; }
@@ -1876,9 +2523,15 @@
         if (act === "dl-card") { downloadCardPNG(); return; }
         if (act === "tap-pet") {
           sPop();
-          petBubble = isSleeping() ? "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!" : "Semangat liburan, " + state.user + "!";
+          if (isSleeping()) {
+            petBubble = "Huaaah... aku kenyang belajar hari ini! Besok pagi kita main lagi, ya!";
+          } else {
+            var ln = PET_LINES[petLineIdx % PET_LINES.length];
+            petLineIdx++;
+            petBubble = ln.replace("{u}", state.user);
+          }
           render();
-          setTimeout(function () { petBubble = ""; }, 2600);
+          setTimeout(function () { petBubble = ""; }, 3400);
           return;
         }
         if (act === "hatch") {
@@ -1892,14 +2545,23 @@
         if (act === "care") {
           var c = CARE_ITEMS.find(function (x) { return x.id === id; });
           if (!c || isSleeping()) return;
-          if (state.coins < c.cost) { sSoft(); toast("Koin belum cukup! Main kuis atau Bingo yuk."); return; }
+          var cq = careQuote(c);
+          if (cq.gain <= 0) { sSoft(); toast("XP harian sudah penuh! Istirahat yuk."); return; }
+          if (state.coins < cq.cost) { sSoft(); toast("Koin belum cukup! Main kuis atau Bingo yuk."); return; }
           var oldSt = getStage().id;
-          var gain = Math.min(c.xp, DAILY_XP_CAP - state.dailyXp);
-          state.coins -= c.cost;
-          state.xp += gain;
-          state.dailyXp += gain;
-          petBubble = c.msg;
+          var crv = getDailyCraving();
+          state.coins -= cq.cost;
+          state.xp += cq.gain;
+          state.dailyXp += cq.gain;
+          var bonusTxt = "";
+          if (!state.cravingClaimed && crv.id === c.id) {
+            state.cravingClaimed = true;
+            state.coins += 10;
+            bonusTxt = " (Favorit +10 Koin!)";
+          }
+          petBubble = c.msg + bonusTxt;
           sGood();
+          if (bonusTxt) toast("Keinginan terpenuhi! +10 Koin bonus!");
           if (getStage().id > oldSt) { sWin(); burst(75); toast("Evolusi ke tahap " + getStage().name + "!"); }
           if (state.hatched && state.xp >= 700) unlockSticker("legend");
           save(); render(); return;
@@ -1972,6 +2634,7 @@
           save(); sWin(); burst(65); toast(r.txt); render(); return;
         }
         if (act === "play-mult") {
+          if (!canStartSubject("mtk")) return;
           var lv = Number(id);
           var qs = [];
           for (var i = 0; i < 3; i++) {
@@ -1982,22 +2645,26 @@
             var pr = a * b;
             var op = makeNumOpts(pr).map(String);
             qs.push({
+              subj: "mtk", catKey: "kali", qKey: "kali_" + a + "x" + b,
               q: (i === 1 && a === b) ? ("Tebak angka misteri: ? x ? = " + pr + " (angka sama)") : ("Berapa hasil " + a + " x " + b + " ?"),
               o: (i === 1 && a === b) ? makeNumOpts(a).map(String) : op,
               a: (i === 1 && a === b) ? -1 : op.indexOf(String(pr)),
               h: (a === b ? squareHint(a) : "Pecah puluhan dan satuan supaya mudah."),
+              f: (a === b ? (a + " × " + a + " = " + pr + " (kartu kuadrat!)") : (a + " × " + b + " = " + pr)),
               sq: (a === b ? a : null),
               rawA: (i === 1 && a === b) ? String(a) : null
             });
             if (qs[i].a === -1) qs[i].a = qs[i].o.indexOf(qs[i].rawA);
           }
-          game = { type: "kali", title: "Arena Perkalian", qs: qs, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          game = { type: "kali", subj: "mtk", title: "Arena Perkalian", qs: qs, idx: 0, earn: 0, hint: false, ans: false, wrong: [], triedQ: false, combo: 0, done: false };
           sPop(); render(); return;
         }
         if (act === "play-match") {
+          if (!canStartSubject("mtk")) return;
+          var baseM = matchTier === 1 ? 1 : matchTier === 2 ? 11 : 21;
           var nums = [];
           while (nums.length < 4) {
-            var k = Math.floor(Math.random() * 20) + 2;
+            var k = Math.floor(Math.random() * 10) + baseM;
             if (nums.indexOf(k) === -1) nums.push(k);
           }
           var cards = [];
@@ -2006,7 +2673,19 @@
             cards.push({ txt: String(n * n), val: n });
           });
           cards.sort(function () { return Math.random() - 0.5; });
-          game = { type: "match", title: "Pasangkan Kuadrat", cards: cards, pick: null, matched: [], earn: 0, done: false };
+          game = { type: "match", subj: "mtk", boost: getBoostSubject() === "mtk", title: "Pasangkan Kuadrat", cards: cards, pick: null, matched: [], earn: 0, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "play-idiom") {
+          if (!canStartSubject("bindo")) return;
+          var poolI = IDIOM_PAIRS.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 4);
+          var cardsI = [];
+          poolI.forEach(function (p) {
+            cardsI.push({ txt: p.u, val: p.u });
+            cardsI.push({ txt: p.m, val: p.u });
+          });
+          cardsI.sort(function () { return Math.random() - 0.5; });
+          game = { type: "idiom", subj: "bindo", boost: getBoostSubject() === "bindo", title: "Pasangkan Kiasan", cards: cardsI, pick: null, matched: [], earn: 0, done: false };
           sPop(); render(); return;
         }
         if (act === "match-tap") {
@@ -2017,16 +2696,25 @@
           var c2 = game.cards[idx];
           if (c1.val === c2.val) {
             game.matched.push(c1.val);
-            game.earn += 12;
-            state.coins += 12;
-            if (state.squares.indexOf(c1.val) === -1) state.squares.push(c1.val);
-            sGood(); toast("Cocok! +12 Koin");
+            var mRew = game.boost ? 24 : 12;
+            game.earn += mRew;
+            state.coins += mRew;
+            if (game.type === "match") {
+              if (state.squares.indexOf(c1.val) === -1) state.squares.push(c1.val);
+              sGood(); toast("Cocok! +" + mRew + " Koin");
+            } else {
+              if (state.idiomsMastered.indexOf(c1.val) === -1) state.idiomsMastered.push(c1.val);
+              sGood(); toast("Pas! +" + mRew + " Koin · Buku Ungkapan +1!");
+            }
             if (game.matched.length === 4) {
               game.done = true;
               state.energy = Math.max(0, state.energy - 1);
-              unlockSticker("kali");
-              if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
-              if (state.squares.length >= 30) unlockSticker("kuad30");
+              finishSubjectRound(game.subj);
+              if (game.type === "match") {
+                unlockSticker("kali");
+                if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
+                if (state.squares.length >= 30) unlockSticker("kuad30");
+              }
               save(); burst(55);
             }
           } else {
@@ -2036,29 +2724,141 @@
           render(); return;
         }
         if (act === "play-bank") {
-          var src;
-          var title;
+          var subj = id === "sains" ? "ipas" : id === "bindo" ? "bindo" : "mtk";
+          if (!canStartSubject(subj)) return;
+          var srcB, titleB;
           if (id === "sains") {
-            src = SAINS_BANK;
-            title = "Lab Sains Mini";
+            srcB = SAINS_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "ipas", catKey: "ipas", qKey: "sains_" + i, sainsIdx: i }); });
+            titleB = "Lab Sains Mini";
           } else if (id === "bindo") {
-            src = bindoTopic === "all" ? BINDO_BANK : BINDO_BANK.filter(function (x) { return x.cat === bindoTopic; });
+            srcB = BINDO_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "bindo", catKey: x.cat, qKey: "bindo_" + i }); })
+              .filter(function (x) { return bindoTopic === "all" || x.cat === bindoTopic; });
             var bNames = { all: "Detektif Kata", makna: "Denotatif & Konotatif", wawancara: "Wawancara", ide: "Ide Pokok" };
-            title = bNames[bindoTopic] || "Detektif Kata";
+            titleB = bNames[bindoTopic] || "Detektif Kata";
           } else {
-            src = mtkTopic === "all" ? MTK2_BANK : MTK2_BANK.filter(function (x) { return x.cat === mtkTopic; });
+            srcB = MTK2_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "mtk", catKey: x.cat, qKey: "mtk2_" + i }); })
+              .filter(function (x) { return mtkTopic === "all" || x.cat === mtkTopic; });
             var mNames = { all: "Matematika Smstr 2", sudut: "Sudut & Busur", jam: "Sudut pada Jam", data: "Piktogram & Batang" };
-            title = mNames[mtkTopic] || "Matematika Smstr 2";
+            titleB = mNames[mtkTopic] || "Matematika Smstr 2";
           }
-          var qs2 = src.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 3).map(shuffleQ);
-          game = { type: id, title: title, qs: qs2, idx: 0, earn: 0, hint: false, ans: false, done: false };
+          var qs2 = pickPrioritized(srcB, 3).map(shuffleQ);
+          game = { type: id, subj: subj, title: titleB, qs: qs2, idx: 0, earn: 0, hint: false, ans: false, wrong: [], triedQ: false, combo: 0, done: false };
           sPop(); render(); return;
+        }
+        if (act === "play-tri") {
+          if (!canStartSubject("campur")) return;
+          var mPool = MTK2_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "mtk", catKey: x.cat, qKey: "mtk2_" + i }); });
+          var iPool = SAINS_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "ipas", catKey: "ipas", qKey: "sains_" + i, sainsIdx: i }); });
+          var bPool = BINDO_BANK.map(function (x, i) { return Object.assign({}, x, { subj: "bindo", catKey: x.cat, qKey: "bindo_" + i }); });
+          var qTri = [pickPrioritized(mPool, 1)[0], pickPrioritized(iPool, 1)[0], pickPrioritized(bPool, 1)[0]].map(shuffleQ);
+          game = { type: "tri", subj: "campur", title: "Jelajah 3 Pulau", qs: qTri, idx: 0, earn: 0, hint: false, ans: false, wrong: [], triedQ: false, combo: 0, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "play-tf") {
+          if (!canStartSubject("campur")) return;
+          var tPool = TF_BANK.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 6);
+          game = { type: "tf", subj: "campur", title: "Kilat Benar/Salah", qs: tPool, idx: 0, earn: 0, ans: false, tfRight: false, combo: 0, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "answer-tf") {
+          var qt = game.qs[game.idx];
+          var pick = id === "1";
+          var okTf = pick === qt.a;
+          game.ans = true;
+          game.tfRight = okTf;
+          recordFirstTry("tf", okTf);
+          if (okTf) {
+            game.combo = (game.combo || 0) + 1;
+            var rewTf = 10 + (game.combo >= 3 ? 6 : game.combo >= 2 ? 3 : 0);
+            state.coins += rewTf; game.earn += rewTf;
+            sGood(); toast("Benar! +" + rewTf + " Koin");
+          } else {
+            game.combo = 0;
+            sSoft(); toast("Belum tepat! Baca penjelasannya ya.");
+          }
+          save(); render(); return;
+        }
+        if (act === "play-angle" || (act === "play-sandbox" && id === "angle")) {
+          var sbA = act === "play-sandbox";
+          if (!sbA && !canStartSubject("mtk")) return;
+          var aPool = [
+            { target: 45, prompt: "Geser busur untuk membentuk sudut lancip 45°!", explain: "45° adalah setengah dari sudut siku-siku (90° ÷ 2)." },
+            { target: 90, prompt: "Geser busur hingga tepat membentuk sudut siku-siku (90°)!", explain: "90° selalu tegak lurus seperti pojok buku tulis." },
+            { target: 120, prompt: "Buat sudut tumpul sebesar 120°!", explain: "120° berada di antara 90° dan 180°, termasuk tumpul." },
+            { target: 60, prompt: "Buat sudut lancip sebesar 60°!", explain: "60° lebih kecil dari 90° (lancip)." },
+            { target: 135, prompt: "Buat sudut tumpul sebesar 135°!", explain: "135° = 90° + 45° (sudut tumpul)." }
+          ].sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+          game = { type: "angle_build", subj: "mtk", sandbox: sbA, title: sbA ? "Sandbox Busur" : "Bangun Sudut", deg: 30, chs: aPool, idx: 0, earn: 0, ans: false, triedQ: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "ang-step") {
+          if (!game || game.type !== "angle_build") return;
+          game.deg = Math.max(10, Math.min(175, game.deg + Number(id)));
+          sPop(); render(); return;
+        }
+        if (act === "check-angle") {
+          var chA = game.chs[game.idx];
+          var diffA = Math.abs(game.deg - chA.target);
+          if (diffA <= 5) {
+            recordFirstTry("angle_build", !game.triedQ);
+            var rA = (game.triedQ ? 10 : 15) * (getBoostSubject() === "mtk" ? 2 : 1);
+            state.coins += rA; game.earn += rA; game.ans = true;
+            save(); sGood(); toast("Tepat! (" + game.deg + "°) +" + rA + " Koin"); render();
+          } else {
+            game.triedQ = true;
+            sSoft(); toast(game.deg < chA.target ? "Terlalu kecil, besarkan sudutnya!" : "Terlalu besar, kecilkan sedikit!"); render();
+          }
+          return;
+        }
+        if (act === "play-clock" || (act === "play-sandbox" && id === "clock")) {
+          var sbC = act === "play-sandbox";
+          if (!sbC && !canStartSubject("mtk")) return;
+          var cPool = [
+            { target: 90, prompt: "Putar jarum agar membentuk sudut 90° (siku-siku)!", explain: "Contoh: pukul 03.00 atau 09.00 membentuk 90° (3 × 30°)." },
+            { target: 180, prompt: "Putar jarum agar membentuk sudut lurus 180°!", explain: "Pukul 06.00 membentuk garis lurus 180° (6 × 30°)." },
+            { target: 60, prompt: "Putar jarum agar membentuk sudut lancip 60°!", explain: "Contoh: pukul 02.00 atau 10.00 berjarak 2 angka (2 × 30°)." },
+            { target: 120, prompt: "Putar jarum agar membentuk sudut tumpul 120°!", explain: "Contoh: pukul 04.00 atau 08.00 berjarak 4 angka (4 × 30°)." },
+            { target: 150, prompt: "Putar jarum agar membentuk sudut 150°!", explain: "Contoh: pukul 05.00 atau 07.00 berjarak 5 angka (5 × 30°)." }
+          ].sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+          game = { type: "clock_build", subj: "mtk", sandbox: sbC, title: sbC ? "Sandbox Jam" : "Putar Jam", hr: 1, min: 0, chs: cPool, idx: 0, earn: 0, ans: false, triedQ: false, done: false };
+          sPop(); render(); return;
+        }
+        if (act === "clk-step") {
+          if (!game || game.type !== "clock_build") return;
+          var tot = (game.hr * 60 + game.min + Number(id) + 720) % 720;
+          game.hr = Math.floor(tot / 60) || 12;
+          game.min = tot % 60;
+          sPop(); render(); return;
+        }
+        if (act === "check-clock") {
+          var chK = game.chs[game.idx];
+          var curA = calcClockAngle(game.hr, game.min);
+          if (curA === chK.target) {
+            recordFirstTry("clock_build", !game.triedQ);
+            var rK = (game.triedQ ? 10 : 15) * (getBoostSubject() === "mtk" ? 2 : 1);
+            state.coins += rK; game.earn += rK; game.ans = true;
+            save(); sGood(); toast("Hebat! Sudutnya tepat " + curA + "° · +" + rK + " Koin"); render();
+          } else {
+            game.triedQ = true;
+            sSoft(); toast("Sekarang sudutnya " + curA + "° — target " + chK.target + "°. Putar lagi ya!"); render();
+          }
+          return;
         }
         if (act === "use-hint") { game.hint = true; sPop(); render(); return; }
         if (act === "answer") {
           var q = game.qs[game.idx];
-          if (Number(id) === q.a) {
-            var rew = game.hint ? 10 : 15;
+          var picked = Number(id);
+          if (picked === q.a) {
+            var qSub = q.subj || game.subj;
+            var isFirst = !game.triedQ;
+            recordFirstTry(q.catKey || qSub, isFirst);
+            markMissed(q.qKey, false);
+            if (isFirst) game.combo = (game.combo || 0) + 1;
+            else game.combo = 0;
+            var baseR = game.hint ? 10 : 15;
+            var comboB = game.combo >= 3 ? 10 : (game.combo >= 2 ? 5 : 0);
+            var mult = getBoostSubject() === qSub ? 2 : 1;
+            var rew = (baseR + comboB) * mult;
             state.coins += rew;
             game.earn += rew;
             game.ans = true;
@@ -2068,26 +2868,41 @@
               if (state.squares.length >= 15) { unlockSticker("kuad15"); unlockAcc("baret_mtk", "Baret Matematika Emas"); }
               if (state.squares.length >= 30) unlockSticker("kuad30");
             }
-            save(); sGood(); toast("Benar! +" + rew + " Koin"); render();
+            if (typeof q.sainsIdx === "number" && state.sainsFacts.indexOf(q.sainsIdx) === -1) {
+              state.sainsFacts.push(q.sainsIdx);
+              toast("Album Fakta Sains +1!");
+            }
+            if (qSub === "bindo" && q.catKey === "makna") unlockIdiomsFromText(q.q);
+            save(); sGood(); toast("Benar! +" + rew + " Koin" + (mult === 2 ? " (2x Boost!)" : "")); render();
           } else {
-            game.hint = true; sSoft(); toast("Hampir tepat! Lihat petunjuk lalu coba lagi ya."); render();
+            if (!game.triedQ) recordFirstTry(q.catKey || q.subj || game.subj, false);
+            game.triedQ = true;
+            game.combo = 0;
+            markMissed(q.qKey, true);
+            if (!game.wrong) game.wrong = [];
+            if (game.wrong.indexOf(picked) === -1) game.wrong.push(picked);
+            game.hint = true; sSoft(); toast("Hampir tepat! Lihat petunjuk lalu coba opsi lain."); render();
           }
           return;
         }
         if (act === "next-q") {
-          if (game.idx < game.qs.length - 1) { game.idx++; game.hint = false; game.ans = false; sPop(); render(); }
-          else {
+          var lenQ = (game.type === "angle_build" || game.type === "clock_build") ? game.chs.length : game.qs.length;
+          if (game.idx < lenQ - 1) {
+            game.idx++; game.hint = false; game.ans = false; game.wrong = []; game.triedQ = false; game.tfRight = false;
+            if (game.type === "angle_build") game.deg = 30;
+            sPop(); render();
+          } else {
             game.done = true;
             state.energy = Math.max(0, state.energy - 1);
-            if (game.type === "kali") unlockSticker("kali");
-            if (game.type === "mtk2") unlockSticker("mtk2");
-            if (game.type === "bindo") unlockSticker("kata");
-            if (game.type === "sains") {
-              unlockSticker("sains");
-              state.sainsRounds++;
-              if (state.sainsRounds >= 2) unlockAcc("kacamata_cahaya", "Kacamata Cahaya Neon");
+            if (game.type === "tri") {
+              state.coins += 15;
+              game.earn += 15;
+              game.bonusNote = "Termasuk +15 Koin Bonus Jelajah 3 Pulau! Centang MTK + IPAS + B. Indo terisi!";
             }
-            save(); burst(50); render();
+            finishSubjectRound(game.subj);
+            if (game.type === "kali") unlockSticker("kali");
+            if (game.type === "mtk2" || game.type === "angle_build" || game.type === "clock_build") unlockSticker("mtk2");
+            save(); burst(55); render();
           }
           return;
         }
@@ -2157,9 +2972,27 @@
           return;
         }
         if (act === "copy-bk") {
-          try { var bo = document.getElementById("bk-out"); if (bo) { bo.select(); document.execCommand("copy"); } toast("Kode disalin!"); } catch (e) { toast("Tahan teks untuk menyalin."); }
+          var bo = document.getElementById("bk-out");
+          var btxt = bo ? bo.value : "";
+          function fallbackCopy() {
+            try { if (bo) { bo.select(); document.execCommand("copy"); toast("Kode disalin!"); } }
+            catch (e) { toast("Tahan teks untuk menyalin."); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(btxt).then(function () { toast("Kode disalin!"); }, fallbackCopy);
+          } else fallbackCopy();
           return;
         }
+        if (act === "unlock-guru") {
+          var pinEl = document.getElementById("pin-in");
+          if (pinEl && pinEl.value.trim() === GURU_PIN) {
+            guruUnlocked = true; sGood(); toast("Mode Uji Guru terbuka!"); openInfo();
+          } else {
+            sSoft(); toast("PIN salah! Hubungi guru/orang tua.");
+          }
+          return;
+        }
+        if (act === "lock-guru") { guruUnlocked = false; sPop(); openInfo(); return; }
         if (act === "load-bk") {
           try {
             var val = document.getElementById("bk-in").value.trim().replace(/^PCV4-/, "");
@@ -2189,14 +3022,8 @@
           else if (id === "day") {
             state.dayOffset++;
             state.lastDate = todayKey(state.dayOffset);
-            state.energy = MAX_ENERGY;
-            state.dailyXp = 0;
-            state.mysteryDone = false;
-            state.forceSleep = false;
-            state.bingoDaily = [];
-            state.bingoDailyLines = [];
-            state.bingoFullDone = false;
-            toast("Hari berganti! Energi & Bingo Harian direset.");
+            resetDailyFields(state);
+            toast("Hari berganti! Energi, Kuota, Roda, Peti 3 Pulau & Bingo direset.");
           } else if (id === "allacc") {
             state.ownedAcc = ACC.map(function (a) { return a.id; });
             checkGearStickers();
@@ -2207,6 +3034,10 @@
       });
 
       /* =============== SAFE INIT =============== */
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) checkDayRollover();
+      });
+
       function init() {
         try {
           state = loadState();
